@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨水屏阅读器点对点适配 · Studio</title>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get('theme');
+  var t = (q === 'light' || q === 'dark') ? q : null;
+  if (!t) { try { t = localStorage.getItem('mrz-studio-theme'); } catch (e) {} }
+  if (t !== 'light' && t !== 'dark') t = 'light';
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- ═══════════ 顶部工具栏 ═══════════ -->
+  <header class="topbar">
+    <div class="tb-leading">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2.6" width="14" height="18.8" rx="3.4"/>
+          <path d="M9 7.2h6M9 10.8h4"/>
+          <circle cx="12" cy="16.6" r="1.25" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div class="tb-title">
+        <div class="tb-title-row">
+          <h1>文件库</h1>
+          <span class="ver-chip" id="verChip">Studio</span>
+        </div>
+        <div class="tb-sub" id="tbSub">还没有文件 · 添加或拖入 EPUB / ZIP / PDF / MOBI</div>
+      </div>
+    </div>
+
+    <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="工作模块">
+      <span class="mode-thumb" aria-hidden="true"></span>
+      <button class="mode-btn on" data-mode="comic" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="15" height="17" rx="2.4"/><path d="M8 8h7M8 12h7M8 16h4"/></svg>
+        漫画
+      </button>
+      <button class="mode-btn" data-mode="novel" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5c2.6-1.1 5.1-1.1 7.5.4 2.4-1.5 4.9-1.5 7.5-.4v12.4c-2.6-1.1-5.1-1.1-7.5.4-2.4-1.5-4.9-1.5-7.5-.4V5.5z"/><path d="M12 5.9v12.4"/></svg>
+        轻小说
+      </button>
+    </div>
+
+    <div class="top-actions">
+      <button class="env-pill" id="envBtn" title="查看外部工具状态">
+        <span class="env-dots" id="envDots"><i class="ed ed-ok"></i><i class="ed ed-ok"></i><i class="ed ed-ok"></i></span>
+        <span id="envText">外部工具</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" title="切换浅色 / 深色" aria-label="切换主题">
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2.8 12h2.1M19.1 12h2.1M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.2A8.3 8.3 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="btn btn-quiet tb-clear hidden" id="btnClear" title="清空列表">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V5.2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M6.6 7l.8 12a1.7 1.7 0 0 0 1.7 1.6h5.8a1.7 1.7 0 0 0 1.7-1.6l.8-12"/></svg>
+        清空
+      </button>
+      <button class="btn btn-ghost" id="btnAddFolder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h3.7l2 2.1h7a2.1 2.1 0 0 1 2.1 2.1v8.1a2.1 2.1 0 0 1-2.1 2.1H5.7a2.2 2.2 0 0 1-2.2-2.2V7.2z"/></svg>
+        添加文件夹
+      </button>
+      <button class="btn btn-primary" id="btnAddFiles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        添加文件
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════ 主体 ═══════════ -->
+  <main class="layout">
+    <section class="workspace">
+      <!-- 概览卡片 -->
+      <div class="stats hidden" id="stats"></div>
+
+      <!-- 文件列表 -->
+      <div class="card list-card" id="listCard">
+        <!-- 空状态 -->
+        <div class="empty" id="emptyState">
+          <div class="hero">
+            <div class="hero-art" aria-hidden="true">
+              <svg viewBox="0 0 240 150" fill="none">
+                <defs>
+                  <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="var(--accent)"/>
+                    <stop offset="1" stop-color="var(--accent-2)"/>
+                  </linearGradient>
+                  <linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="var(--accent)" stop-opacity=".16"/>
+                    <stop offset="1" stop-color="var(--accent)" stop-opacity=".03"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="124" cy="136" rx="72" ry="8" fill="var(--text)" opacity=".07"/>
+                <rect x="76" y="12" width="96" height="122" rx="14" fill="var(--panel)" stroke="var(--line-2)" stroke-width="1.5"/>
+                <rect x="84" y="20" width="80" height="106" rx="7" fill="var(--panel-2)"/>
+                <rect x="90" y="26" width="31" height="56" rx="4" fill="url(#hg2)" stroke="var(--accent)" stroke-opacity=".45" stroke-width="1.3"/>
+                <path d="M95 68c5-12 9-6 12-14 2-5 5-6 9-3v26H95z" fill="var(--accent)" opacity=".28"/>
+                <circle cx="112" cy="40" r="5" fill="var(--accent-2)" opacity=".55"/>
+                <rect x="125" y="26" width="33" height="26" rx="4" fill="url(#hg2)" stroke="var(--accent)" stroke-opacity=".45" stroke-width="1.3"/>
+                <rect x="125" y="56" width="33" height="26" rx="4" fill="url(#hg2)" stroke="var(--accent)" stroke-opacity=".45" stroke-width="1.3"/>
+                <path d="M129 64h25M129 70h25M129 76h18" stroke="var(--accent)" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M90 93h68M90 101h68M90 109h44" stroke="var(--text-2)" stroke-opacity=".32" stroke-width="2.4" stroke-linecap="round"/>
+                <g transform="translate(168 22)">
+                  <rect x="-2" y="-2" width="38" height="38" rx="11" fill="url(#hg1)"/>
+                  <path d="M9 18.5l5 5 9-11" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <g fill="var(--accent)" opacity=".5">
+                  <rect x="44" y="42" width="5" height="5" rx="1.2"/><rect x="54" y="52" width="5" height="5" rx="1.2" opacity=".7"/><rect x="42" y="64" width="5" height="5" rx="1.2" opacity=".4"/>
+                </g>
+                <g fill="var(--accent-2)" opacity=".55">
+                  <rect x="188" y="80" width="5" height="5" rx="1.2"/><rect x="198" y="90" width="5" height="5" rx="1.2" opacity=".7"/><rect x="186" y="100" width="5" height="5" rx="1.2" opacity=".4"/>
+                </g>
+                <path d="M58 24l2.2 5 5 2.2-5 2.2-2.2 5-2.2-5-5-2.2 5-2.2z" fill="var(--accent-2)" opacity=".65"/>
+                <path d="M196 44l1.6 3.6 3.6 1.6-3.6 1.6-1.6 3.6-1.6-3.6-3.6-1.6 3.6-1.6z" fill="var(--accent)" opacity=".5"/>
+              </svg>
+            </div>
+            <h2>从书库开始，给每一页找对像素</h2>
+            <p>添加漫画或轻小说，先扫描判断哪些书需要重采样，再一键按你的设备分辨率出片——阅读器不再自己缩放，字和线条也就不会再糊。</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" id="heroAddFiles">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                添加文件
+              </button>
+              <button class="btn btn-ghost btn-lg" id="heroAddFolder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h3.7l2 2.1h7a2.1 2.1 0 0 1 2.1 2.1v8.1a2.1 2.1 0 0 1-2.1 2.1H5.7a2.2 2.2 0 0 1-2.2-2.2V7.2z"/></svg>
+                添加文件夹
+              </button>
+            </div>
+            <div class="fmt-chips">
+              <span>EPUB</span><span>ZIP / CBZ</span><span>PDF</span><span>MOBI / AZW3</span>
+            </div>
+            <div class="drag-note">也可以把文件或文件夹直接拖进窗口</div>
+          </div>
+        </div>
+
+        <!-- 列表 -->
+        <div class="table-wrap hidden" id="tableWrap">
+          <div class="table-head" id="tableHead"></div>
+          <div class="table-scroll" id="tableScroll">
+            <div id="tableBody"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 日志 -->
+      <div class="card log-card" id="logCard">
+        <div class="log-head" id="logHead">
+          <div class="log-title">
+            <span class="log-live"></span>
+            运行日志
+            <span class="log-count" id="logCount"></span>
+          </div>
+          <button class="icon-btn icon-btn-sm" id="btnLogToggle" title="折叠 / 展开日志" aria-label="折叠日志">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="log-body" id="logBody"><div class="log-empty">运行日志会显示在这里。</div></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 右侧设置（单页全部可见） ═══════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="insp-scroll" id="inspScroll">
+
+      <div class="insp-pane" id="paneTarget">
+
+      <!-- 目标：漫画 -->
+      <div class="card side-card" id="cardTargetComic">
+        <div class="sc-head">
+          <div class="sc-title-row">
+            <span class="sc-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>
+            </span>
+            <span class="sc-title">目标设备</span>
+          </div>
+          <div class="seg mini" id="comicModeSeg">
+            <button data-mode="auto" class="on">型号库</button>
+            <button data-mode="manual">手动</button>
+          </div>
+        </div>
+
+        <div id="comicAutoBox">
+          <div class="field">
+            <span>品牌 / 型号</span>
+            <div class="dev-pick">
+              <select id="brandSel" class="ctl"></select>
+              <select id="modelSel" class="ctl"></select>
+            </div>
+          </div>
+          <div class="dev-box">
+            <div class="dev-top">
+              <div class="mini-screen" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="dev-info">
+                <div class="dev-res"><span id="devW">1440</span><i>×</i><span id="devH">1920</span></div>
+                <div class="dev-meta" id="devMeta"></div>
+              </div>
+            </div>
+            <div class="dev-note" id="devNote"></div>
+            <div class="dev-warn hidden" id="devUncertain">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8.5v5M12 16.6v.2"/><path d="M10.3 4.2L2.8 17.4A2 2 0 0 0 4.5 20.4h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/></svg>
+              该型号参数待核，建议以设备实测为准
+            </div>
+          </div>
+        </div>
+
+        <div id="comicManualBox" class="hidden">
+          <label class="field">
+            <span>按常见机型快速填写</span>
+            <select id="presetSel" class="ctl"></select>
+          </label>
+          <div class="field-row">
+            <label class="field grow">
+              <span>宽</span>
+              <div class="unit-wrap"><input id="wInput" class="ctl num" type="number" inputmode="numeric" min="100" max="20000"><em>px</em></div>
+            </label>
+            <span class="times">×</span>
+            <label class="field grow">
+              <span>高</span>
+              <div class="unit-wrap"><input id="hInput" class="ctl num" type="number" inputmode="numeric" min="100" max="20000"><em>px</em></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="preview-line">
+          <span class="preview-text" id="comicSummary">等比撑满 1440×1920，不裁切</span>
+          <code class="code" id="comicSuffix">_1920高</code>
+        </div>
+      </div>
+
+      <!-- 目标：轻小说 -->
+      <div class="card side-card hidden" id="cardTargetNovel">
+        <div class="sc-head">
+          <div class="sc-title-row">
+            <span class="sc-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5h8.6a3 3 0 0 1 3 3V20H8.5a3 3 0 0 1-3-3V4.5z"/><path d="M9.5 8.6h4.6M9.5 12.2h4.6"/></svg>
+            </span>
+            <span class="sc-title">屏幕与版心</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label class="field grow">
+            <span>屏幕宽</span>
+            <div class="unit-wrap"><input id="nvW" class="ctl num" type="number" inputmode="numeric" min="200" max="20000"><em>px</em></div>
+          </label>
+          <span class="times">×</span>
+          <label class="field grow">
+            <span>屏幕高</span>
+            <div class="unit-wrap"><input id="nvH" class="ctl num" type="number" inputmode="numeric" min="200" max="20000"><em>px</em></div>
+          </label>
+        </div>
+
+        <div class="field">
+          <div class="range-head">
+            <span>版心宽</span>
+            <span class="val-chip" id="nvColChip">1300 px</span>
+          </div>
+          <div class="col-controls">
+            <input id="nvCol" class="ctl num" type="number" inputmode="numeric" min="100" max="20000">
+            <input id="nvColRange" class="range" type="range" min="200" max="1440" step="1">
+          </div>
+        </div>
+
+        <div class="screen-mock" id="screenMock" title="按实际比例显示的版心占位">
+          <div class="col-band" id="colBand"><span id="colBandText">版心 1300 px</span></div>
+        </div>
+        <div class="sc-sub" id="nvRatioText">版心占屏宽 90.3%，左右各留 70 px</div>
+        <div class="sc-warn hidden" id="nvWarn">版心宽不能大于屏幕宽。</div>
+
+        <div class="calib-row">
+          <button class="btn btn-ghost btn-sm" id="btnTestPage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2v10.4M8 10.8l4 4 4-4"/><path d="M5 19.2h14"/></svg>
+            生成标定测试页
+          </button>
+          <button class="btn btn-ghost btn-sm" id="btnShot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.4"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17.2l4.6-4.4 3.2 2.8 3.1-3.1 4.1 4.2"/></svg>
+            从截图识别
+          </button>
+        </div>
+        <div class="calib-result hidden" id="calibResult"></div>
+
+        <div class="preview-line">
+          <span class="preview-text" id="novelSummary">屏幕 1440×1920 · 版心 1300</span>
+          <code class="code" id="novelSuffix">_1920屏</code>
+        </div>
+      </div>
+
+      <!-- 跨页旋转 -->
+      <div class="card side-card" id="cardRotate">
+        <div class="sc-head">
+          <div class="sc-title-row">
+            <span class="sc-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 0-2.3 5.7"/><path d="M20 5.5v6h-6"/></svg>
+            </span>
+            <span class="sc-title" id="rotTitle">横跨页旋转</span>
+          </div>
+          <label class="switch" title="开启 / 关闭">
+            <input type="checkbox" id="rotOn">
+            <span class="track"><span class="thumb"></span></span>
+          </label>
+        </div>
+        <div class="seg mini full" id="rotDirSeg">
+          <button data-dir="1">顺时针 90°</button>
+          <button data-dir="2">逆时针 90°</button>
+        </div>
+      </div>
+
+      <!-- 渲染（漫画） -->
+      <div class="card side-card" id="cardRender" title="JPEG 质量：越靠左越清晰，越靠右体积越小；仅对 JPEG 生效">
+        <div class="sc-head">
+          <div class="sc-title-row">
+            <span class="sc-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+            </span>
+            <span class="sc-title">渲染</span>
+          </div>
+        </div>
+        <label class="field">
+          <span>缩放算法</span>
+          <select id="filterSel" class="ctl"></select>
+        </label>
+        <div class="field">
+          <div class="range-head">
+            <span>JPEG 质量</span>
+            <span class="val-chip" id="qualityVal">档位 2</span>
+          </div>
+          <input id="qualityRange" class="range" type="range" min="1" max="8" step="1">
+        </div>
+      </div>
+
+      </div><!-- /paneTarget -->
+
+      <div class="insp-pane" id="paneOutput">
+
+      <!-- 输出 -->
+      <div class="card side-card" id="cardOutput">
+        <div class="sc-head">
+          <div class="sc-title-row">
+            <span class="sc-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.2A2.2 2.2 0 0 1 6.2 5h3.6l2 2.1h6A2.2 2.2 0 0 1 20 9.3v7.5a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 16.8V7.2z"/></svg>
+            </span>
+            <span class="sc-title">输出</span>
+          </div>
+        </div>
+
+        <div class="opt-grid">
+          <label class="opt-card">
+            <input type="radio" name="out_mode" value="same" hidden>
+            <span class="opt-top"><span class="opt-radio"></span><b>同目录副本</b></span>
+            <small>原文件旁加后缀</small>
+          </label>
+          <label class="opt-card">
+            <input type="radio" name="out_mode" value="custom" hidden>
+            <span class="opt-top"><span class="opt-radio"></span><b>指定文件夹</b></span>
+            <small>统一输出到目录</small>
+          </label>
+          <label class="opt-card">
+            <input type="radio" name="out_mode" value="inplace" hidden>
+            <span class="opt-top"><span class="opt-radio"></span><b>原地覆盖</b></span>
+            <small>替换源文件</small>
+          </label>
+        </div>
+
+        <div class="custom-out hidden" id="customOutRow">
+          <input id="outDir" class="ctl" type="text" placeholder="选择或输入输出目录…" spellcheck="false">
+          <button class="btn btn-ghost btn-sm" id="btnPickOut">选择</button>
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-row" id="rowOverwrite">
+            <span class="toggle-txt"><b>覆盖已有输出</b><small>目标文件已存在时替换它，否则跳过</small></span>
+            <span class="switch"><input type="checkbox" id="optOverwrite"><span class="track"><span class="thumb"></span></span></span>
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-txt"><b>添加文件夹包含子目录</b><small>递归加入文件夹下所有层级的书</small></span>
+            <span class="switch"><input type="checkbox" id="optSubdirs"><span class="track"><span class="thumb"></span></span></span>
+          </label>
+        </div>
+
+        <div class="callout warn hidden" id="inplaceWarn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8.5v5M12 16.6v.2"/><path d="M10.3 4.2L2.8 17.4A2 2 0 0 0 4.5 20.4h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/></svg>
+          原始文件不可恢复：开始处理前会再确认一次。
+        </div>
+
+        <div class="out-preview" id="outPreview"></div>
+      </div>
+
+      </div><!-- /paneOutput -->
+
+      </div><!-- /inspScroll -->
+
+    </aside>
+  </main>
+
+  <!-- ═══════════ 底部操作栏 ═══════════ -->
+  <footer class="actionbar">
+    <div class="ab-info">
+      <div class="ab-status">
+        <span class="sdot" id="statusDot"></span>
+        <span class="stext" id="statusText">就绪</span>
+        <button class="link-btn hidden" id="btnOpenOut">打开输出文件夹</button>
+      </div>
+      <div class="ab-progress">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-sub" id="progressSub"></span>
+      </div>
+    </div>
+    <div class="ab-actions">
+      <button class="btn btn-danger-soft" id="btnStop">
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+        停止
+      </button>
+      <button class="btn btn-ghost" id="btnPreview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.4-6.2 9.5-6.2S21.5 12 21.5 12s-3.4 6.2-9.5 6.2S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+        预演扫描
+      </button>
+      <button class="btn btn-primary" id="btnStart">
+        开始处理
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L8.5 4.74A1 1 0 0 0 7 5.6z"/></svg>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" aria-live="polite"></div>
+
+<!-- 拖放高亮层 -->
+<div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+  <div class="drop-card">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M8 8.8l4-4 4 4"/><path d="M4 16.5v1.3A2.2 2.2 0 0 0 6.2 20h11.6a2.2 2.2 0 0 0 2.2-2.2v-1.3"/></svg>
+    <b>松开鼠标，加入列表</b>
+    <span>支持 EPUB / ZIP / CBZ / PDF / MOBI / AZW3</span>
+  </div>
+</div>
+
+<script src="mock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

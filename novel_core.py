@@ -960,12 +960,21 @@ def scan_novel(path: str, target: NovelTarget) -> dict:
     info = {"path": path, "name": os.path.basename(path),
             "ext": os.path.splitext(path)[1].lower(),
             "size_mb": os.path.getsize(path) / 1048576.0,
-            "page": 0, "mixed": 0, "text": 0, "need": 0, "err": ""}
+            "page": 0, "mixed": 0, "text": 0, "need": 0, "err": "",
+            # 包内有、但没被任何页面引用规则（<img src> / <svg><image href>）
+            # 或 OPF 封面规则认领的图片数。用来把「扫描器没认出来」显性化：
+            # need==0 同时代表「不需要处理」和「根本没认出来」，以前分不开。
+            "unrecognized": 0}
     try:
         with zipfile.ZipFile(path) as z:
             sizes = {}
+            all_imgs = set()
             for n in z.namelist():
                 if n.lower().endswith(core.IMG_EXT):
+                    # macOS 打包残留的资源叉（__MACOSX/._x.jpg）不是书里的图
+                    if n.startswith("__MACOSX/") or posixpath.basename(n).startswith("._"):
+                        continue
+                    all_imgs.add(n)
                     try:
                         with z.open(n) as f:
                             sizes[n] = core.img_size_bytes(f.read(65536))
@@ -975,6 +984,7 @@ def scan_novel(path: str, target: NovelTarget) -> dict:
             zip_names = z.namelist()
             name_set = set(zip_names)
             lower_map = {n.lower(): n for n in zip_names}
+            claimed = set()
             for n in zip_names:
                 if not n.lower().endswith(PAGE_EXT):
                     continue
@@ -1005,6 +1015,8 @@ def scan_novel(path: str, target: NovelTarget) -> dict:
                     p = _zip_ref(base, rel, name_set, lower_map)
                     if p:
                         refs.append(p)
+                        if p in name_set:      # 解析到不存在的路径不算认领
+                            claimed.add(p)
                 tl = _text_len(body)
                 if len(raw_refs) == 1 and tl < 10:
                     kind = "page"
@@ -1061,9 +1073,12 @@ def scan_novel(path: str, target: NovelTarget) -> dict:
 
             # 封面只登记在 OPF、没有任何页面引用的书，也要算进来
             cover = _cover_path(z.read, zip_names)
+            if cover in name_set:
+                claimed.add(cover)
             if cover and cover not in {r for _, refs in parsed for r in refs}:
                 if need_screen(cover):
                     info["need"] += 1
+            info["unrecognized"] = len(all_imgs - claimed)
     except Exception as e:
         info["err"] = "读取失败：%s" % e
     return info

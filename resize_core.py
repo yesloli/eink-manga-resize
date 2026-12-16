@@ -368,6 +368,19 @@ def resize_with_ffmpeg(ffmpeg: str, src: str, dst: str, tw: int, th: int,
         raise RuntimeError(r.stderr.decode("utf-8", "ignore").strip()[:300])
 
 
+# ffmpeg mjpeg 的 -q:v（1 最好，8 最差）→ Pillow JPEG quality 的对照档位。
+# 两个后端编码器不同，没法逐字节等价，按实测体积对齐：
+#   合成噪声插画：ffmpeg q1/2 1.67 MB ≈ Pillow 93，q8 0.68 MB ≈ Pillow 66
+#   平涂线稿插画：ffmpeg q1/2 266 KB ≈ Pillow 91，q8 143 KB ≈ Pillow 61
+# 没有这张表时 Pillow 回退路径永远写死 95，用户调低 quality 只对 ffmpeg 生效。
+PILLOW_QUALITY = {1: 96, 2: 92, 3: 88, 4: 84, 5: 80, 6: 75, 7: 70, 8: 65}
+
+
+def pillow_quality(q: int) -> int:
+    """把 Options.quality（ffmpeg 的 -q:v 档位 1..8）换算成 Pillow JPEG quality。"""
+    return PILLOW_QUALITY[max(1, min(8, int(q)))]
+
+
 def resize_with_pillow(src: str, dst: str, tw: int, th: int, fmt: str,
                        quality: int = 95, rot: int = 0) -> None:
     from PIL import Image
@@ -405,7 +418,8 @@ def resize_image(ffmpeg, src: str, dst: str, tw: int, th: int,
                     os.remove(dst)
                 except Exception:
                     pass
-    resize_with_pillow(src, dst, tw, th, fmt, rot=rot)
+    resize_with_pillow(src, dst, tw, th, fmt,
+                       quality=pillow_quality(opts.quality), rot=rot)
 
 
 # ---------------------------------------------------------------------------

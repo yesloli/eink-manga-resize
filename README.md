@@ -9,7 +9,9 @@
   </p>
 </div>
 
-![主界面](assets/screenshots/comic-target.png)
+![Studio 新界面 · 漫画模式](assets/screenshots/studio-comic.png)
+
+> 同一套处理引擎，两个界面版本：**经典版**（Tkinter，无需任何额外运行时依赖）与 **Studio**（Liquid Glass 新界面，需要 WebView2 Runtime + .NET Framework 4.7.2+）。详见 [两个界面版本](#两个界面版本)。
 
 ---
 
@@ -36,9 +38,28 @@
 - **文字书保护**：漫画模式下自动识别纯文字书并跳过，避免改坏版心
 - **参数记忆**：品牌、型号、输出方式、算法、窗口位置全部记住，下次打开即上次状态
 - **拖拽导入**：文件可以直接拖进窗口，也可以拖到 EXE 图标上打开
-- **单文件 EXE**：免安装，25 MB，不写注册表
+- **两个界面版本**：经典版（Tkinter，零运行时依赖）与 Studio（Liquid Glass 新界面，浅 / 深主题），处理引擎与配置完全共用
+- **未识别图片可见**：轻小说扫描多出一列「未识别」，包内有但没被任何页面规则 / 封面认领的图片不再静默遗漏
+- **单文件 EXE**：免安装，不写注册表；经典版约 25 MB，Studio 约 15 MB
 
-![轻小说模式](assets/screenshots/novel-target.png)
+![Studio 新界面 · 轻小说模式](assets/screenshots/studio-novel.png)
+
+## 两个界面版本
+
+同一个处理引擎，两套界面，共用同一份配置文件（`%APPDATA%\MangaResize\config.json`），两条线并行发布、可同时安装，想用哪个开哪个。
+
+| | 经典版（Tkinter） | Studio（新界面） |
+|---|---|---|
+| 下载文件 | `eink-manga-resize-v1.4-windows-x64.exe` | `eink-manga-resize-studio-v1.4-windows-x64.exe` |
+| 外观 | Apple 浅色调工具风 | **Liquid Glass** 玻璃风格，浅色 / 深色主题，单页设置面板、概览卡片、胶囊控件 |
+| 系统依赖 | **无**，单文件直接运行 | **需要两个依赖**：Microsoft Edge WebView2 Runtime + .NET Framework 4.7.2 及以上 |
+| 体积 | 约 25 MB | 约 15 MB |
+| 功能 | 全部功能，含自定机型管理、手动指定 ffmpeg / Calibre 路径 | 核心功能齐全（同一套引擎）；暂缺自定机型管理与手动工具路径入口（仍读取经典版写入的设置） |
+
+- 想省事、机器是精简版 / 老系统：选**经典版**，不依赖 WebView2 与 .NET。
+- 喜欢现代界面、系统是正常更新的 Win10 / Win11：选 **Studio**（见下方下载说明）。缺依赖时 Studio 启动会弹窗说明缺哪个并给下载页，也可以随时改用经典版。
+
+![经典版 · 漫画模式](assets/screenshots/comic-target.png)
 
 ## 支持的格式
 
@@ -62,20 +83,35 @@ EPUB 这一路有几个容易漏的点，这里都处理了：
 
 ### 方式一：直接用 EXE（推荐普通用户）
 
-1. 到 [Releases](../../releases) 下载最新的 `eink-manga-resize-v1.3-windows-x64.exe`（下载后的文件名是英文的，双击运行后界面是中文）
-2. 双击运行。首次启动请让 Windows Defender 的 SmartScreen 选「更多信息 → 仍要运行」——单文件 EXE 没有代码签名，属于正常现象
-3. 如果需要处理 MOBI / AZW3，先装 [Calibre](https://calibre-ebook.com/download_windows)；处理其余格式不需要
+1. 到 [Releases](../../releases) 下载最新的 EXE（下载后的文件名是英文的，双击运行后界面是中文），按需求二选一：
+   - **经典版**：`eink-manga-resize-v1.4-windows-x64.exe`（约 25 MB，单文件直接运行，**不需要任何额外运行时依赖**）
+   - **Studio 新版界面**：`eink-manga-resize-studio-v1.4-windows-x64.exe`（约 15 MB，**需要下面两个系统组件**）
+2. **Studio 版的两个依赖**（缺一不可）：
+   - **Microsoft Edge WebView2 Runtime** —— 用来渲染 Studio 界面。Windows 10 1809+ / Windows 11 只要装有新版 Edge 一般都已经自带；
+     缺失时可以从 [微软官方页面](https://developer.microsoft.com/zh-cn/microsoft-edge/webview2/) 安装 Evergreen Runtime。
+   - **.NET Framework 4.7.2 或更高** —— WinForms 宿主与 pythonnet 桥接需要。Windows 10 1903+ / Windows 11 一般自带 4.8；
+     缺失时从 [微软官方页面](https://dotnet.microsoft.com/zh-cn/download/dotnet-framework) 安装。
+   - 正常的 Windows 10 / 11 无需手动安装这两项。精简版系统如果缺失，Studio 启动时会弹窗明确告诉你缺的是哪一个，
+     可直接打开官方下载页；也可以直接下载**经典版**（不依赖 WebView2 与 .NET，任何 Win10 / 11 都能直接运行）。
+3. 双击运行。首次启动请让 Windows Defender 的 SmartScreen 选「更多信息 → 仍要运行」——单文件 EXE 没有代码签名，属于正常现象
+4. 如果需要处理 MOBI / AZW3，先装 [Calibre](https://calibre-ebook.com/download_windows)；处理其余格式不需要
 
 ### 方式二：从源码跑
 
 ```bash
 git clone https://github.com/yesloli/eink-manga-resize.git
 cd eink-manga-resize
+
+# 经典版
 pip install -r requirements.txt
 python manga_resize.py
+
+# Studio 版（仅 Windows，同样需要系统已装 WebView2 Runtime 与 .NET Framework 4.7.2+）
+pip install -r requirements-studio.txt
+python manga_resize_studio.py
 ```
 
-需要 Python 3.10 以上。想让缩放走 ffmpeg（更快、质量更好），把 ffmpeg 放进 PATH 即可，没装也能用 Pillow 跑，只是慢一些。
+需要 Python 3.10 以上。想让缩放走 ffmpeg，把 ffmpeg 放进 PATH 即可；没装也能用 Pillow 跑，速度并不慢，只是 JPEG 体积会略大一些。
 
 ## 使用流程
 
@@ -208,11 +244,20 @@ python manga_resize.py
 
 | 依赖 | 用途 | 是否必需 |
 |---|---|---|
-| **ffmpeg** | 高质量缩放（swscale + spline），并发处理 | 可选。缺失时自动退回 Pillow，速度慢一些、锐度略差 |
+| **ffmpeg** | 高质量缩放（swscale + spline），并发处理，JPEG 体积更小 | 可选。缺失时自动退回 Pillow（速度不慢，JPEG 体积略大） |
 | **Calibre** | MOBI / AZW3 往返转换 | 仅这两种格式需要，其余格式无关 |
 | **pypdfium2** | PDF 解析与渲染 | 仅 PDF 需要 |
 
 程序启动时会在右上角显示三者的探测状态。找不到可以在「输出 → 外部工具」里手动指定路径，那里还有「重新检测」和「下载 Calibre」的入口。
+
+### Studio 版额外系统依赖（仅 Studio 需要）
+
+| 依赖 | 用途 | 缺失时 |
+|---|---|---|
+| **Microsoft Edge WebView2 Runtime** | 渲染 Studio 界面 | 启动弹窗说明缺哪个，可直接打开官方下载页，或改用经典版 |
+| **.NET Framework 4.7.2 及以上** | WinForms 宿主与 pythonnet 桥接 | 同上 |
+
+经典版不依赖这两项。正常 Windows 10 / 11 一般都自带；精简版系统或长期不更新的机器可能需要补装（或直接用经典版）。
 
 ## 常见问题
 
@@ -240,37 +285,56 @@ python manga_resize.py
 ## 从源码构建 EXE
 
 ```bash
-pip install -r requirements-dev.txt
-python build_icon.py                                    # 重新生成图标（可选，仓库里已有成品）
-pyinstaller --noconfirm --clean manga_resize.spec      # 产物在 dist/
+pip install -r requirements-dev.txt -r requirements-studio.txt
+python build_icon.py                                      # 重新生成经典版图标（可选，仓库里已有成品）
+python studio/make_icon.py                                # 重新生成 Studio 图标（可选）
+pyinstaller --noconfirm --clean manga_resize.spec         # 经典版 → dist/墨水屏阅读器点对点适配.exe
+pyinstaller --noconfirm --clean manga_resize_studio.spec  # Studio 版 → dist/墨水屏阅读器点对点适配 Studio.exe
 ```
 
-打包配置里排除了 PyMuPDF 全家桶（会连 onnxruntime / numpy 一起拖进来，体积翻几倍），PDF 只依赖 pypdfium2。
+- 经典版打包配置里排除了 PyMuPDF 全家桶（会连 onnxruntime / numpy 一起拖进来，体积翻几倍），PDF 只依赖 pypdfium2。
+- Studio 版打包配置自带 `studio/web` 前端、`studio/lib`（WebView2 互操作 DLL，已随仓库提交）、pythonnet 运行时与 pypdfium2，
+  不依赖 pywebview；同时排除用不到的 AVIF 与 OpenSSL，单文件约 14.9 MB。
 
-**自检**：EXE 内置了一个无头自检入口，用来确认冻结后 ffmpeg / Calibre / pdfium / tkdnd 是否都还在：
+**自检**：两个 EXE 都内置了无头自检入口：
 
 ```bash
 墨水屏阅读器点对点适配.exe --selftest report.txt [可选目录]
+墨水屏阅读器点对点适配 Studio.exe --selftest report_studio.txt
 ```
+
+经典版确认冻结后 ffmpeg / Calibre / pdfium / tkdnd 是否都在；Studio 版确认前端资源、图标、WebView2 DLL、宿主、后端引擎与机型库是否齐全。
 
 ## 项目结构
 
 ```
 eink-manga-resize/
-├── manga_resize.py       # GUI 入口（Tkinter）
-├── resize_core.py        # 处理引擎：格式分派、尺寸规划、ffmpeg 并发、EPUB 改写
-├── readers_db.py         # 机型数据库（15 品牌 / 172 型号）
-├── build_icon.py         # 图标生成（Pillow 绘制，产出多尺寸 ico）
-├── manga_resize.spec     # PyInstaller 打包配置
-├── requirements.txt      # 运行时依赖
-├── requirements-dev.txt  # 打包依赖
+├── manga_resize.py             # 经典版入口（Tkinter）
+├── manga_resize_studio.py      # Studio 入口（WinForms + WebView2）
+├── resize_core.py              # 处理引擎：格式分派、尺寸规划、ffmpeg 并发、EPUB 改写
+├── novel_core.py               # 轻小说处理链：四类页面判定、改写、标定
+├── readers_db.py               # 机型数据库（15 品牌 / 172 型号）
+├── build_icon.py               # 经典版图标生成
+├── manga_resize.spec           # 经典版 PyInstaller 配置
+├── manga_resize_studio.spec    # Studio 版 PyInstaller 配置
+├── requirements.txt            # 经典版运行时依赖
+├── requirements-studio.txt     # Studio 源码运行 / 打包依赖
+├── requirements-dev.txt        # 打包依赖（-r requirements.txt）
+├── studio/
+│   ├── backend.py              # 状态 / 线程 / 事件队列 / 给前端的 JSON API
+│   ├── host.py                 # WinForms + WebView2 宿主
+│   ├── preflight.py            # 启动环境自检（.NET / WebView2 缺失提示框）
+│   ├── make_icon.py            # Studio 图标生成
+│   ├── studio.ico
+│   ├── lib/                    # WebView2 互操作 DLL（随仓库）
+│   └── web/                    # 原生 HTML / CSS / JS（无构建）
 └── assets/
     ├── app.ico
     ├── app_header.png
     └── screenshots/
 ```
 
-三个 Python 文件互相独立，没有第三方框架依赖，`resize_core.py` 可以单独 import 当库用：
+引擎部分（`resize_core.py` / `novel_core.py` / `readers_db.py`）互相独立，`resize_core.py` 可以单独 import 当库用：
 
 ```python
 import resize_core as core
@@ -287,6 +351,8 @@ core.process_file("in.epub", "out.epub", target, opts, log=print)
 - **CBR / RAR 不支持**
 - **MOBI/AZW3 依赖 Calibre**，无 Calibre 时这两种格式会被跳过并提示，不会产出坏文件
 - 机型库有 19 个型号参数待核，靠社区校正
+- **Studio 版需要两个系统组件**：Microsoft Edge WebView2 Runtime 与 .NET Framework 4.7.2+；精简版系统可能缺失（启动会弹窗提示，可改用经典版），不支持 Win7
+- **Studio 版暂缺**自定机型管理界面与手动指定 ffmpeg / Calibre 路径入口（用经典版设置好即可生效）
 - 单文件 EXE 无代码签名，首次运行会有 SmartScreen 提示
 
 ## 参与贡献
@@ -308,4 +374,4 @@ core.process_file("in.epub", "out.epub", target, opts, log=print)
 
 ---
 
-<div align="center"><sub>English: A batch image resizer that rescales manga pages to your e-ink device's native resolution, so the reader never has to scale them itself. Supports EPUB / ZIP / CBZ / PDF / MOBI / AZW3, with a built-in database of 172 e-reader models. GUI in Chinese; code and comments are in Chinese too.</sub></div>
+<div align="center"><sub>English: A batch image resizer that rescales manga pages to your e-ink device's native resolution, so the reader never has to scale them itself. Supports EPUB / ZIP / CBZ / PDF / MOBI / AZW3, with a built-in database of 172 e-reader models. Two GUIs ship side by side: a classic Tkinter build with no runtime dependencies, and Studio (WinForms + WebView2, requires Microsoft Edge WebView2 Runtime and .NET Framework 4.7.2+). GUI in Chinese; code and comments are in Chinese too.</sub></div>

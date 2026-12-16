@@ -23,22 +23,26 @@ import novel_core
 import readers_db
 
 APP_NAME = "墨水屏阅读器点对点适配"
-APP_VER = "1.3"
+APP_VER = "1.4"
 CALIBRE_URL = "https://calibre-ebook.com/download_windows"
 KF8_EXT = (".mobi", ".azw3", ".azw", ".prc")
 
-# ---------------- 配色 ----------------
-BG = "#eef1f6"
+# ---------------- 配色（Apple 风浅色调） ----------------
+BG = "#f5f5f7"
 CARD = "#ffffff"
-LINE = "#d8dee9"
-TEXT = "#1f2933"
-MUTED = "#6b7a8d"
-ACCENT = "#2563eb"
-ACCENT_D = "#1d4ed8"
-OKC = "#15803d"
-WARNC = "#b45309"
-ERRC = "#b91c1c"
-ROW_ALT = "#f7f9fc"
+LINE = "#dcdce1"
+TEXT = "#1d1d1f"
+MUTED = "#86868b"
+ACCENT = "#007aff"
+ACCENT_D = "#0066d6"
+OKC = "#248a3d"
+WARNC = "#a85400"
+ERRC = "#d70015"
+ROW_ALT = "#f9f9fb"
+SEG_BG = "#e4e5eb"
+SOFT_BG = "#eef5ff"
+SOFT_LINE = "#d6e6fb"
+SOFT_INK = "#0062cc"
 
 
 # ---------------------------------------------------------------------------
@@ -200,7 +204,7 @@ class App:
         st.configure("TLabel", background=BG, foreground=TEXT)
         st.configure("Card.TLabel", background=CARD, foreground=TEXT)
         st.configure("H1.TLabel", background=BG, foreground=TEXT,
-                     font=("Microsoft YaHei UI", 14, "bold"))
+                     font=("Microsoft YaHei UI", 15, "bold"))
         st.configure("Sub.TLabel", background=BG, foreground=MUTED,
                      font=("Microsoft YaHei UI", 8))
         st.configure("Muted.TLabel", background=CARD, foreground=MUTED,
@@ -209,42 +213,76 @@ class App:
                      font=("Microsoft YaHei UI", 12, "bold"))
         st.configure("Hint.TLabel", background=CARD, foreground=MUTED,
                      font=("Microsoft YaHei UI", 8))
+        st.configure("TSeparator", background=LINE)
 
-        st.configure("TButton", padding=(10, 5), background="#f2f4f8",
-                     relief="flat", borderwidth=1)
+        # 按钮：浅灰填充 + 清晰描边（白底卡片上也要一眼看出是按钮）
+        st.configure("TButton", padding=(12, 6), background="#eef0f4", foreground=TEXT,
+                     font=("Microsoft YaHei UI", 9),
+                     relief="flat", borderwidth=1, bordercolor="#c9cbd2",
+                     lightcolor="#eef0f4", darkcolor="#eef0f4", focuscolor="#eef0f4")
         st.map("TButton",
-               background=[("active", "#e6ebf3"), ("disabled", "#f0f2f5")],
-               foreground=[("disabled", "#a5b0bf")])
+               background=[("pressed", "#d9dce4"), ("active", "#e3e6ec"),
+                           ("disabled", "#f5f5f7")],
+               foreground=[("disabled", "#b4b4ba")],
+               bordercolor=[("disabled", LINE), ("active", "#9fb3d1")])
         st.configure("Accent.TButton", background=ACCENT, foreground="#ffffff",
-                     font=("Microsoft YaHei UI", 9, "bold"), padding=(14, 7))
+                     font=("Microsoft YaHei UI", 9, "bold"), padding=(15, 7),
+                     relief="flat", borderwidth=1, bordercolor=ACCENT,
+                     lightcolor=ACCENT, darkcolor=ACCENT, focuscolor=ACCENT)
         st.map("Accent.TButton",
-               background=[("active", ACCENT_D), ("disabled", "#9db8f0")],
+               background=[("pressed", ACCENT_D), ("active", "#1a8cff"),
+                           ("disabled", "#a9d2ff")],
+               bordercolor=[("pressed", ACCENT_D), ("active", "#1a8cff"),
+                            ("disabled", "#a9d2ff")],
                foreground=[("disabled", "#ffffff")])
-        st.configure("Ghost.TButton", background=CARD, relief="flat")
+        st.configure("Ghost.TButton", background="#eef0f4", relief="flat",
+                     bordercolor="#c9cbd2", lightcolor="#eef0f4", darkcolor="#eef0f4")
 
-        st.configure("TEntry", fieldbackground="#ffffff", bordercolor=LINE,
-                     lightcolor=LINE, darkcolor=LINE, padding=4)
-        st.configure("TCombobox", fieldbackground="#ffffff", background="#ffffff",
-                     bordercolor=LINE, arrowcolor=MUTED, padding=3)
-        st.map("TCombobox", fieldbackground=[("readonly", "#ffffff")])
-        st.configure("TSpinbox", fieldbackground="#ffffff", bordercolor=LINE,
-                     padding=3, arrowsize=12)
-        st.configure("TRadiobutton", background=CARD, foreground=TEXT)
+        # 输入类控件：浅灰底、细边，聚焦时系统蓝
+        st.configure("TEntry", fieldbackground="#f5f5f7", bordercolor=LINE,
+                     lightcolor="#f5f5f7", darkcolor="#f5f5f7", padding=5,
+                     insertcolor=TEXT, selectbackground=ACCENT, selectforeground="#ffffff")
+        st.map("TEntry", bordercolor=[("focus", ACCENT)], lightcolor=[("focus", ACCENT)],
+               darkcolor=[("focus", ACCENT)])
+        st.configure("TCombobox", fieldbackground="#f5f5f7", background="#f5f5f7",
+                     bordercolor=LINE, lightcolor="#f5f5f7", darkcolor="#f5f5f7",
+                     arrowcolor=MUTED, padding=4,
+                     selectbackground="#f5f5f7", selectforeground=TEXT)
+        st.map("TCombobox",
+               fieldbackground=[("readonly", "#f5f5f7")],
+               foreground=[("readonly", TEXT), ("disabled", MUTED)],
+               arrowcolor=[("disabled", "#c2c2c7")],
+               bordercolor=[("focus", ACCENT), ("active", LINE)],
+               selectbackground=[("readonly", "#f5f5f7")],
+               selectforeground=[("readonly", TEXT)])
+        st.configure("TSpinbox", fieldbackground="#f5f5f7", background="#f5f5f7",
+                     bordercolor=LINE, lightcolor="#f5f5f7", darkcolor="#f5f5f7",
+                     padding=4, arrowsize=12, arrowcolor=MUTED)
+        st.map("TSpinbox", bordercolor=[("focus", ACCENT)], arrowcolor=[("disabled", "#c2c2c7")])
+        st.configure("TRadiobutton", background=CARD, foreground=TEXT, focuscolor=CARD)
         st.map("TRadiobutton", background=[("active", CARD)])
-        st.configure("TCheckbutton", background=CARD, foreground=TEXT)
+        st.configure("TCheckbutton", background=CARD, foreground=TEXT, focuscolor=CARD)
         st.map("TCheckbutton", background=[("active", CARD)])
         st.configure("TNotebook", background=BG, borderwidth=0)
         st.configure("TNotebook.Tab", padding=(14, 6))
 
         st.configure("Treeview", background=CARD, fieldbackground=CARD,
-                     foreground=TEXT, rowheight=25, borderwidth=0)
-        st.configure("Treeview.Heading", background="#f2f4f8",
-                     foreground=MUTED, relief="flat",
+                     foreground=TEXT, rowheight=28, borderwidth=0, relief="flat",
+                     font=("Microsoft YaHei UI", 9))
+        st.configure("Treeview.Heading", background=CARD, foreground=MUTED,
+                     relief="flat", borderwidth=0, padding=(4, 6),
                      font=("Microsoft YaHei UI", 8, "bold"))
-        st.map("Treeview", background=[("selected", "#dbeafe")],
+        st.map("Treeview",
+               background=[("selected", "#d6e9ff")],
                foreground=[("selected", TEXT)])
-        st.configure("TProgressbar", background=ACCENT, troughcolor="#e2e8f0",
-                     borderwidth=0, thickness=6)
+        st.map("Treeview.Heading", background=[("active", CARD)])
+        st.configure("TProgressbar", background=ACCENT, troughcolor="#e5e5ea",
+                     borderwidth=0, thickness=5)
+        st.configure("Vertical.TScrollbar", background="#e5e5ea", troughcolor=CARD,
+                     bordercolor=CARD, lightcolor="#e5e5ea", darkcolor="#e5e5ea",
+                     arrowcolor=MUTED, relief="flat", gripcount=0)
+        st.map("Vertical.TScrollbar",
+               background=[("active", "#d2d2d7"), ("pressed", "#c7c7cc")])
 
     def _res(self, name):
         base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
@@ -324,10 +362,11 @@ class App:
         self.count_lbl = ttk.Label(bar, text="", style="Muted.TLabel")
         self.count_lbl.pack(side="right")
 
-        cols = ("name", "fmt", "size", "n", "h", "verdict")
+        cols = ("name", "fmt", "size", "n", "h", "u", "verdict")
         self.tree = ttk.Treeview(wrap, columns=cols, show="headings", selectmode="extended")
         heads = [("name", "文件", 250), ("fmt", "格式", 58), ("size", "体积", 74),
-                 ("n", "图片", 56), ("h", "高度", 152), ("verdict", "状态", 84)]
+                 ("n", "图片", 56), ("h", "高度", 152), ("u", "未识别", 60),
+                 ("verdict", "状态", 84)]
         for k, t, w in heads:
             self.tree.heading(k, text=t)
             anchor = "w" if k == "name" else "center"
@@ -339,7 +378,7 @@ class App:
         vs.grid(row=1, column=1, sticky="ns", padx=(0, 4), pady=(0, 8))
 
         self.tree.tag_configure("odd", background=CARD)
-        self.tree.tag_configure("even", background="#f7f9fc")
+        self.tree.tag_configure("even", background=ROW_ALT)
         self.tree.tag_configure("ok", foreground=OKC)
         self.tree.tag_configure("warn", foreground=WARNC)
         self.tree.tag_configure("err", foreground=ERRC)
@@ -366,15 +405,15 @@ class App:
         shell.rowconfigure(2, weight=1)
 
         # 模块切换：漫画 / 轻小说
-        modbar = tk.Frame(shell, bg="#dbe4f2")
+        modbar = tk.Frame(shell, bg=SEG_BG)
         modbar.grid(row=0, column=0, sticky="ew", pady=(0, 7))
         self.mod_btns = []
         for i, (key, title) in enumerate((("comic", "漫画"), ("novel", "轻小说"))):
             modbar.columnconfigure(i, weight=1)
-            cell = tk.Frame(modbar, bg="#dbe4f2", cursor="hand2")
+            cell = tk.Frame(modbar, bg=SEG_BG, cursor="hand2")
             cell.grid(row=0, column=i, sticky="ew",
                       padx=(0, 3) if i == 0 else (3, 0))
-            lbl = tk.Label(cell, text=title, bg="#dbe4f2", fg=MUTED,
+            lbl = tk.Label(cell, text=title, bg=SEG_BG, fg="#3a3a3c",
                            font=("Microsoft YaHei UI", 10, "bold"), cursor="hand2")
             lbl.pack(pady=4)
             for w in (cell, lbl):
@@ -382,19 +421,19 @@ class App:
             self.mod_btns.append((key, cell, lbl))
 
         # 分段式页签（替代 Notebook，选中态更明确）
-        bar = tk.Frame(shell, bg="#e9eef6")
+        bar = tk.Frame(shell, bg=SEG_BG)
         bar.grid(row=1, column=0, sticky="ew")
         self.tab_btns = []
         for i, (title, sub) in enumerate((("目标", "屏幕 / 缩放"),
                                           ("输出", "位置 / 质量"))):
             bar.columnconfigure(i, weight=1)
-            cell = tk.Frame(bar, bg="#e9eef6", cursor="hand2")
+            cell = tk.Frame(bar, bg=SEG_BG, cursor="hand2")
             cell.grid(row=0, column=i, sticky="ew",
                       padx=(0, 3) if i == 0 else (3, 0))
-            lbl = tk.Label(cell, text=title, bg="#e9eef6", fg=MUTED,
+            lbl = tk.Label(cell, text=title, bg=SEG_BG, fg="#3a3a3c",
                            font=("Microsoft YaHei UI", 10, "bold"), cursor="hand2")
             lbl.pack(pady=(8, 0))
-            slbl = tk.Label(cell, text=sub, bg="#e9eef6", fg="#9aa7b8",
+            slbl = tk.Label(cell, text=sub, bg=SEG_BG, fg="#6e6e73",
                             font=("Microsoft YaHei UI", 7), cursor="hand2")
             slbl.pack(pady=(1, 8))
             for w in (cell, lbl, slbl):
@@ -516,10 +555,10 @@ class App:
         except Exception:
             pass
 
-        sumwrap = tk.Frame(tab1, bg="#f2f6ff", highlightbackground="#d7e3fb",
+        sumwrap = tk.Frame(tab1, bg=SOFT_BG, highlightbackground=SOFT_LINE,
                            highlightthickness=1)
         sumwrap.grid(row=9, column=0, columnspan=3, sticky="ew", padx=10, pady=(2, 10))
-        self.sum_lbl = tk.Label(sumwrap, text="", bg="#f2f6ff", fg="#1e40af",
+        self.sum_lbl = tk.Label(sumwrap, text="", bg=SOFT_BG, fg=SOFT_INK,
                                 justify="left", anchor="w", font=("Microsoft YaHei UI", 9))
         self.sum_lbl.pack(fill="x", padx=10, pady=8)
 
@@ -562,7 +601,7 @@ class App:
         self.out_btn.grid(row=2, column=2, sticky="e", padx=(0, 10), pady=4)
 
         self.inplace_warn = tk.Label(
-            tab2, bg="#fff3e0", fg="#b45309", justify="left", anchor="w",
+            tab2, bg="#fff4e6", fg=WARNC, justify="left", anchor="w",
             font=("Microsoft YaHei UI", 8),
             text="⚠ 会直接改写原文件，原始内容不可恢复。\n"
                  "　 建议先手动备份，或先用「加后缀」跑一遍确认效果。")
@@ -605,12 +644,12 @@ class App:
                   style="Hint.TLabel", justify="left", wraplength=330).grid(
             row=9, column=0, columnspan=3, sticky="w", padx=10, pady=(4, 0))
 
-        prev = tk.Frame(tab2, bg="#f6f8fc", highlightbackground="#e3eaf6",
+        prev = tk.Frame(tab2, bg="#f5f5f7", highlightbackground="#e5e5ea",
                         highlightthickness=1)
         prev.grid(row=10, column=0, columnspan=3, sticky="ew", padx=10, pady=(14, 4))
-        tk.Label(prev, text="输出示例", bg="#f6f8fc", fg=MUTED,
+        tk.Label(prev, text="输出示例", bg="#f5f5f7", fg=MUTED,
                  font=("Microsoft YaHei UI", 8, "bold")).pack(anchor="w", padx=10, pady=(7, 0))
-        self.name_lbl = tk.Label(prev, text="", bg="#f6f8fc", fg="#1e40af",
+        self.name_lbl = tk.Label(prev, text="", bg="#f5f5f7", fg=SOFT_INK,
                                  justify="left", anchor="w", wraplength=320,
                                  font=("Microsoft YaHei UI", 8))
         self.name_lbl.pack(anchor="w", padx=10, pady=(2, 8))
@@ -632,10 +671,10 @@ class App:
                 f.grid_remove()
         for j, (cell, lbl, slbl) in enumerate(self.tab_btns):
             on = (j == idx)
-            bg = ACCENT if on else "#e9eef6"
+            bg = ACCENT if on else SEG_BG
             cell.configure(bg=bg)
-            lbl.configure(bg=bg, fg="#ffffff" if on else MUTED)
-            slbl.configure(bg=bg, fg="#cbdcff" if on else "#9aa7b8")
+            lbl.configure(bg=bg, fg="#ffffff" if on else "#3a3a3c")
+            slbl.configure(bg=bg, fg="#d6e6ff" if on else "#6e6e73")
         self.tab_index = idx
 
     # ---------------- 轻小说面板 ----------------
@@ -701,10 +740,10 @@ class App:
                        "看时把设备转过来；方向反了就换另一个。").grid(
             row=7, column=0, columnspan=4, sticky="w", padx=10, pady=(3, 0))
 
-        box = tk.Frame(pane, bg="#f2f6ff", highlightbackground="#d7e3fb",
+        box = tk.Frame(pane, bg=SOFT_BG, highlightbackground=SOFT_LINE,
                        highlightthickness=1)
         box.grid(row=8, column=0, columnspan=4, sticky="ew", padx=10, pady=(12, 6))
-        self.nv_sum = tk.Label(box, text="", bg="#f2f6ff", fg="#1e40af",
+        self.nv_sum = tk.Label(box, text="", bg=SOFT_BG, fg=SOFT_INK,
                                justify="left", anchor="w",
                                font=("Microsoft YaHei UI", 8))
         self.nv_sum.pack(fill="x", padx=10, pady=7)
@@ -755,9 +794,9 @@ class App:
     def _style_module(self):
         for k, cell, lbl in self.mod_btns:
             on = (k == self.module)
-            bg = ACCENT if on else "#dbe4f2"
+            bg = ACCENT if on else SEG_BG
             cell.configure(bg=bg)
-            lbl.configure(bg=bg, fg="#ffffff" if on else MUTED)
+            lbl.configure(bg=bg, fg="#ffffff" if on else "#3a3a3c")
 
     def set_module(self, key):
         if key == self.module:
@@ -773,11 +812,18 @@ class App:
 
     def _apply_table_style(self):
         if self.module == "novel":
-            heads = [("name", "文件", 236), ("fmt", "格式", 56), ("size", "体积", 72),
-                     ("n", "插图页", 58), ("h", "混排页", 58), ("verdict", "状态", 100)]
+            # u=未识别图：包内有图、但没有任何页面/封面规则认领的数量
+            # （用来暴露扫描盲区；漫画模式没有这个列，用 displaycolumns 隐藏）
+            heads = [("name", "文件", 206), ("fmt", "格式", 50), ("size", "体积", 66),
+                     ("n", "插图页", 54), ("h", "混排页", 54), ("u", "未识别", 56),
+                     ("verdict", "状态", 100)]
+            shown = ("name", "fmt", "size", "n", "h", "u", "verdict")
         else:
             heads = [("name", "文件", 250), ("fmt", "格式", 58), ("size", "体积", 74),
-                     ("n", "图片", 56), ("h", "高度", 152), ("verdict", "状态", 84)]
+                     ("n", "图片", 56), ("h", "高度", 152), ("u", "", 60),
+                     ("verdict", "状态", 84)]
+            shown = ("name", "fmt", "size", "n", "h", "verdict")
+        self.tree.configure(displaycolumns=shown)
         for k, t, w in heads:
             self.tree.heading(k, text=t)
             self.tree.column(k, width=w)
@@ -1321,7 +1367,7 @@ class App:
             else:
                 self.tree.insert("", "end", values=(
                     os.path.basename(p), os.path.splitext(p)[1].lstrip(".").upper(),
-                    "", "", "", "待扫描"), tags=("muted", "odd"))
+                    "", "", "", "", "待扫描"), tags=("muted", "odd"))
         self.count_lbl.configure(text="共 %d 个文件" % len(self.files))
 
     def _row(self, p, info):
@@ -1332,10 +1378,10 @@ class App:
         need_cal = self.need_calibre(p)
         if info.get("err"):
             if need_cal:
-                vals = (info["name"], ext, "%.1f MB" % info["size_mb"], "-", "-", "需 Calibre")
+                vals = (info["name"], ext, "%.1f MB" % info["size_mb"], "-", "-", "", "需 Calibre")
                 tag = ("warn",)
             else:
-                vals = (info["name"], ext, "%.1f MB" % info["size_mb"], "-", "-", "读取失败")
+                vals = (info["name"], ext, "%.1f MB" % info["size_mb"], "-", "-", "", "读取失败")
                 tag = ("err",)
         else:
             h = "%d  (%d~%d)" % (info["h_med"], info["h_min"], info["h_max"])
@@ -1344,24 +1390,26 @@ class App:
                 v = "需 Calibre"
             tag = ("ok",) if v == "点对点" else ("warn",) if v in ("需放大", "需缩小", "需 Calibre") else ("muted",)
             vals = (info["name"], ext, "%.1f MB" % info["size_mb"],
-                    str(info["n_img"]), h, v)
+                    str(info["n_img"]), h, "", v)
         alt = "even" if len(self.tree.get_children()) % 2 else "odd"
         self.tree.insert("", "end", values=vals, tags=(tag[0], alt))
         self.infos[p] = info
 
     def _row_novel(self, p, info, ext):
         if info.get("err"):
-            vals = (info["name"], ext, "%.1f MB" % info["size_mb"], "-", "-", "读取失败")
+            vals = (info["name"], ext, "%.1f MB" % info["size_mb"], "-", "-", "-", "读取失败")
             tag = "err"
         elif info.get("need") is None:
-            vals = (info["name"], ext, "%.1f MB" % info["size_mb"], "-", "-", "转换后处理")
+            vals = (info["name"], ext, "%.1f MB" % info["size_mb"], "-", "-", "-", "转换后处理")
             tag = "warn"
         else:
             n = info.get("need", 0)
             v = "已适配" if n == 0 else "需处理 %d 张" % n
             tag = "ok" if n == 0 else "warn"
+            u = info.get("unrecognized")
             vals = (info["name"], ext, "%.1f MB" % info["size_mb"],
-                    str(info.get("page", 0)), str(info.get("mixed", 0)), v)
+                    str(info.get("page", 0)), str(info.get("mixed", 0)),
+                    "-" if u is None else str(u), v)
         alt = "even" if len(self.tree.get_children()) % 2 else "odd"
         self.tree.insert("", "end", values=vals, tags=(tag, alt))
         self.infos[p] = info

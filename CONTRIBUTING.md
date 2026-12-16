@@ -37,7 +37,7 @@ math.hypot(1440, 1920) / 8.00   # → 300.0，与 300 ppi 吻合
 ## 提 PR
 
 - 改代码前建议先开 issue 说明意图，避免方向不一致白做
-- 提交前请确认 `python -m py_compile manga_resize.py resize_core.py readers_db.py` 通过
+- 提交前请确认 `python -m py_compile manga_resize.py resize_core.py novel_core.py readers_db.py manga_resize_studio.py studio/backend.py studio/host.py studio/preflight.py` 通过
 - 涉及处理逻辑的改动，请在 PR 描述里写清如何验证的（用了什么格式、多少页、输出尺寸是多少）
 - 代码风格：跟随现有代码，注释用中文，解释**为什么**这么写而不是**做了什么**
 

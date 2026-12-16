@@ -1,5 +1,45 @@
 # 更新日志
 
+## 1.4 — 2026-12-16
+
+### 新增：Studio 新界面（Liquid Glass 风格）
+
+与经典版并行的第二条界面路线，引擎与配置全部复用，不替换经典 Tkinter 版。
+
+- 独立入口 `manga_resize_studio.py` + `studio/`：自写 WinForms + WebView2 宿主（JSON-RPC 桥，不依赖 pywebview），
+  原生 HTML/CSS/JS 前端；扫描、判定、重采样仍走 `resize_core` / `novel_core` / `readers_db`。
+- 视觉：Liquid Glass 风格（极光渐变底 + 半透明玻璃面板 + 悬浮胶囊顶栏/底栏），浅色 / 深色两套主题，
+  切换时同步窗口底色、WebView2 底色与 Windows 标题栏；单页右侧检查器（目标设备 / 横跨页旋转 / 渲染 / 输出全在一列），
+  左侧概览卡片、文件列表、可折叠日志。
+- 交互：轻小说屏幕与版心可视化（按真实比例占位）、生成标定测试页与截图识别、输出三模式磁贴与实时文件名预览、
+  原地覆盖二次确认、Calibre 缺失提示（下载页 / 跳过先处理其他）、Toast、原生文件对话框、拖放文件/文件夹、命令行带路径启动。
+- 环境自检：启动时依次检查 .NET Framework 4.7.2+、宿主组件、WebView2 Runtime；缺失时弹原生提示框说明缺什么、
+  提供官方下载页，并提示可改用经典版（经典版不依赖 WebView2 与 .NET）。
+- 单文件 EXE 约 14.9 MB（排除用不到的 AVIF 与 OpenSSL，engine 功能不裁剪，PDF 仍内建）；无头自检 `--selftest`。
+- 已知差异：暂缺「自定机型管理界面」与「手动指定 ffmpeg / Calibre 路径」入口（仍读取经典版写入的自定机型与工具路径）。
+
+### 经典版：审美升级
+
+- 配色与 ttk 样式换成 Apple 浅色调（`#f5f5f7` 底、白卡片、`#007aff` 系统蓝、语义色同步调整）；
+- 普通按钮从白底改为浅灰填充 + 描边，选中的「漫画 / 轻小说」与「目标 / 输出」页签为实心蓝 + 白字。
+
+### 修复与改进（两版共用引擎）
+
+- **Pillow 回退路径不吃质量参数**（真 bug）：`resize_image()` 调 `resize_with_pillow()` 时没有传 `quality`，
+  该路径永远 q=95。新增实测映射 `PILLOW_QUALITY`（1→96、2→92、3→88、4→84、5→80、6→75、7→70、8→65）与
+  `pillow_quality()`；默认档位 q=2 的输出体积与 ffmpeg `-q:v 2` 基本一致。PNG 无损 / WebP / 旋转行为未动。
+- **扫描结果新增「未识别」列**：`novel_core.scan_novel()` 返回 `unrecognized`（包内图片总数减去被
+  `<img src>`、`<svg><image href>`（含大小写不敏感匹配与百分号解码）与 OPF 封面认领的数量，排除
+  `__MACOSX/` 与 `._*`）；轻小说模式表格增加第 7 列显示，漫画模式不显示该列。
+- README 中关于 ffmpeg / Pillow 速度与体积的措辞按实测更正。
+
+### 构建与发布
+
+- `.github/workflows/build.yml` 同时打包经典版与 Studio 版并分别跑 `--selftest`；
+  Release 附件为 `eink-manga-resize-v1.4-windows-x64.exe`（经典版，无需额外运行时）与
+  `eink-manga-resize-studio-v1.4-windows-x64.exe`（Studio，需要 WebView2 Runtime + .NET Framework 4.7.2+）。
+- 新增 `manga_resize_studio.spec`、`requirements-studio.txt`；`studio/lib/` 随仓库携带 WebView2 互操作 DLL。
+
 ## 1.3 — 2026-11-15
 
 ### 修复：有图却整本不动

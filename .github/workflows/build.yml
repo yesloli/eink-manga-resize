@@ -27,16 +27,21 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: 语法检查
-        run: python -m py_compile manga_resize.py resize_core.py novel_core.py readers_db.py build_icon.py
+        run: >-
+          python -m py_compile
+          manga_resize.py resize_core.py novel_core.py readers_db.py build_icon.py
+          manga_resize_studio.py studio/backend.py studio/host.py studio/preflight.py
+          studio/make_icon.py
 
-      - name: 导入检查（确保引擎与机型库能被加载）
+      - name: 导入检查（确保引擎、机型库与 Studio 后端能被加载）
         run: |
           python -c "import resize_core, novel_core, readers_db; print('models:', sum(len(v) for v in readers_db.BRANDS.values()))"
+          python -c "from studio import backend, preflight; print('studio:', backend.UI_LABEL, backend.APP_VER)"
 
       - name: 机型参数一致性校验（对角线像素 ÷ 英寸 ≈ ppi）
         run: python -c "import math, readers_db as r; bad=[(b,d[0]) for b,v in r.BRANDS.items() for d in v if d[3]>0 and abs(math.hypot(d[1],d[2])/d[3]-d[4])/d[4]>0.06]; print('inconsistent:', bad); raise SystemExit(1 if bad else 0)"
 
-  # 打 tag 或手动触发时，才真正打包 EXE
+  # 打 tag 或手动触发时，才真正打包 EXE（经典版 + Studio 版）
   build:
     needs: check
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
@@ -51,34 +56,51 @@ jobs:
           cache-dependency-path: requirements*.txt
 
       - name: 安装依赖
-        run: pip install -r requirements-dev.txt
+        run: pip install -r requirements-dev.txt -r requirements-studio.txt
 
-      - name: 打包
+      - name: 打包（经典版）
         run: pyinstaller --noconfirm --clean manga_resize.spec
+
+      - name: 打包（Studio 版）
+        run: pyinstaller --noconfirm --clean manga_resize_studio.spec
 
       - name: 生成 Release 用的 ASCII 文件名副本
         shell: pwsh
         run: |
           # 发布动作处理非 ASCII 附件名时会丢掉原名：实测中文名变成了 default.exe，
           # release 页面靠 label 仍显示中文，但下载存盘就是 default.exe。
-          # 这里另存一份纯 ASCII 命名的副本专供 Release。
-          # 脚本里刻意不出现中文字面量 —— Windows 上脚本编码不稳，用通配符更可靠。
-          $dst = "dist\eink-manga-resize-${{ github.ref_name }}-windows-x64.exe"
-          $leaf = Split-Path $dst -Leaf
-          $src = Get-ChildItem "dist\*.exe" | Where-Object { $_.Name -ne $leaf } | Select-Object -First 1
-          if (-not $src) { throw "未找到打包产物" }
-          Copy-Item $src.FullName $dst
+          # 这里另存纯 ASCII 命名的副本专供 Release。
+          # 脚本里刻意不出现中文字面量 —— Windows 上脚本编码不稳，用 ASCII 片段通配更可靠：
+          # Studio 产物文件名带 " Studio.exe"（ASCII），经典版不带。
+          $classic = Get-ChildItem "dist\*.exe" |
+              Where-Object { $_.Name -notlike '* Studio.exe' -and $_.Name -notlike 'eink-manga-resize-*' } |
+              Select-Object -First 1
+          $studio = Get-ChildItem "dist\*.exe" | Where-Object { $_.Name -like '* Studio.exe' } | Select-Object -First 1
+          if (-not $classic) { throw "未找到经典版打包产物" }
+          if (-not $studio) { throw "未找到 Studio 版打包产物" }
+          Copy-Item $classic.FullName "dist\eink-manga-resize-${{ github.ref_name }}-windows-x64.exe"
+          Copy-Item $studio.FullName "dist\eink-manga-resize-studio-${{ github.ref_name }}-windows-x64.exe"
           Get-ChildItem "dist\*.exe" | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }
 
-      - name: 无头自检
+      - name: 无头自检（经典版）
         shell: pwsh
         run: |
           # 打包出来的是 GUI 子系统程序，PowerShell 直接用 & 调用不会等待，
           # 必须 Start-Process -Wait，否则下一步读不到报告文件
-          $p = Start-Process -FilePath "dist\墨水屏阅读器点对点适配.exe" `
-               -ArgumentList "--selftest","selftest.txt" -PassThru -Wait
-          Get-Content selftest.txt
+          $exe = Get-ChildItem "dist\*.exe" |
+              Where-Object { $_.Name -notlike '* Studio.exe' -and $_.Name -notlike 'eink-manga-resize-*' } |
+              Select-Object -First 1
+          $p = Start-Process -FilePath $exe.FullName -ArgumentList "--selftest","selftest.txt" -PassThru -Wait
+          Get-Content selftest.txt -Encoding UTF8
           if ($p.ExitCode -ne 0) { throw "selftest 退出码 $($p.ExitCode)" }
+
+      - name: 无头自检（Studio 版）
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem "dist\*.exe" | Where-Object { $_.Name -like '* Studio.exe' } | Select-Object -First 1
+          $p = Start-Process -FilePath $exe.FullName -ArgumentList "--selftest","selftest_studio.txt" -PassThru -Wait
+          Get-Content selftest_studio.txt -Encoding UTF8
+          if ($p.ExitCode -ne 0) { throw "studio selftest 退出码 $($p.ExitCode)" }
 
       - name: 上传构建产物
         uses: actions/upload-artifact@v4
