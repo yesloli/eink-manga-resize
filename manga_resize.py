@@ -138,7 +138,11 @@ def build_catalog(custom: dict) -> dict:
             else:
                 cat[brand].append(item)
                 names.add(item[0])
-    return cat
+    # 品牌与型号都按名称排序（含自定义项）
+    return {
+        b: sorted(devs, key=lambda d: readers_db.name_key(d[0]))
+        for b, devs in sorted(cat.items(), key=lambda kv: readers_db.name_key(kv[0]))
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -872,8 +876,17 @@ class App:
     def _load_cfg_to_ui(self):
         c = self.cfg
         self.mode_var.set(c.get("mode", "auto"))
-        self.brand_var.set(c.get("brand") or readers_db.all_brands()[0])
-        self._refresh_models(c.get("model"))
+        brand = c.get("brand") or ""
+        model = c.get("model") or ""
+        if brand not in self.catalog:
+            # 配置里的品牌可能已在机型库更新时被移除（例如 Kindle / iPad），
+            # 回退到默认品牌/型号，避免下拉框显示不存在的名字、型号为空
+            brand, model = readers_db.default_choice(self.catalog)
+        else:
+            # 旧配置里的单个型号名可能已并入同系列同规格的合并项
+            model = readers_db.canonical_model(brand, model)
+        self.brand_var.set(brand)
+        self._refresh_models(model)
         self.h_var.set(int(c.get("height", 1920) or 1920))
         self.w_var.set(int(c.get("width", 1440) or 1440))
         self.filter_var.set(c.get("filter", "spline"))

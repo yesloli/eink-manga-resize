@@ -125,12 +125,34 @@ def build_catalog(custom: dict) -> dict:
             else:
                 cat[brand].append(item)
                 names.add(item[0])
-    return cat
+    # 品牌与型号都按名称排序（含自定义项）
+    return {
+        b: sorted(devs, key=lambda d: readers_db.name_key(d[0]))
+        for b, devs in sorted(cat.items(), key=lambda kv: readers_db.name_key(kv[0]))
+    }
 
 
 # ---------------------------------------------------------------------------
 # 小工具
 # ---------------------------------------------------------------------------
+
+def normalize_device_cfg(cfg: dict, catalog: dict) -> dict:
+    """配置里的品牌 / 型号若已不在目录中（机型库移除或同规格合并改名），回退到可用项。"""
+    if not catalog:
+        return cfg
+    brand = cfg.get("brand") or ""
+    if brand not in catalog:
+        brand, model = readers_db.default_choice(catalog)
+        cfg["brand"] = brand
+        cfg["model"] = model
+        return cfg
+    model = readers_db.canonical_model(brand, cfg.get("model") or "")
+    models = [d[0] for d in catalog.get(brand, [])]
+    if models and model not in models:
+        model = models[0]
+    cfg["model"] = model
+    return cfg
+
 
 def _as_int(v, default, lo=None, hi=None):
     try:
@@ -216,6 +238,7 @@ class StudioApi:
         self._lock = threading.RLock()
         self._cfg = load_cfg()
         self._catalog = build_catalog(self._cfg.get("custom_devices"))
+        normalize_device_cfg(self._cfg, self._catalog)
         self._ffmpeg = core.find_ffmpeg(self._cfg.get("ffmpeg") or None)
         self._calibre = core.find_calibre(self._cfg.get("calibre") or None)
         self._files: list[str] = []
@@ -318,6 +341,7 @@ class StudioApi:
     def save_settings(self, raw_cfg):
         with self._lock:
             self._cfg = _sanitize_cfg(raw_cfg, self._cfg)
+            normalize_device_cfg(self._cfg, self._catalog)
             cfg = dict(self._cfg)
         save_cfg(cfg)
         self._ffmpeg = core.find_ffmpeg(cfg.get("ffmpeg") or None)

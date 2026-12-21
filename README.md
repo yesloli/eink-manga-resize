@@ -30,7 +30,7 @@
 
 - **两种模式**：漫画 / 轻小说，各自一套处理逻辑，互不干扰
 - **格式覆盖**：EPUB / ZIP / CBZ / PDF / MOBI / AZW3 / AZW —— 直接吃原始文件，输出同格式
-- **机型自动匹配**：内置 **15 个品牌 / 172 个型号** 的真实屏幕参数，选完型号自动得到目标分辨率
+- **机型自动匹配**：内置 **10 个品牌 / 94 项** 的真实屏幕参数（2026-12 更新：新增今年新机，移除 Kindle / iPad / PocketBook / reMarkable / 索尼 / 安卓通用占位），品牌与型号按名称排序；同系列且分辨率、尺寸、ppi 完全相同的多代机型合并为一项（如 `Ocean 2 / Ocean 3 / ... / Ocean 6 Turbo`）
 - **手动指定**：也可以直接填自己的屏幕宽高
 - **不裁切**：等比撑满，画面永远完整，绝不切开或切掉
 - **横跨页优化**（可选）：宽幅跨页自动转 90°，配合"把设备转过来看"，比捏合缩放舒服得多
@@ -216,27 +216,27 @@ python manga_resize_studio.py
 
 ## 机型库
 
-内置 **15 个品牌 / 172 个型号**：
+内置 **10 个品牌 / 94 项**（2026-12 更新，按名称排序）：
 
 | 品牌 | 型号数 | 品牌 | 型号数 |
 |---|---:|---|---:|
-| 掌阅 iReader | 44 | 汉王 Hanvon | 11 |
-| 文石 BOOX | 34 | 小米 / 多看 | 5 |
-| Amazon Kindle | 20 | 科大讯飞 | 5 |
-| Kobo | 19 | PocketBook | 5 |
-| Apple iPad | 7 | 海信 Hisense | 4 |
-| 安卓平板 / 手机 | 6 | 墨案 moaan | 3 |
-| reMarkable | 3 | 索尼 SONY | 3 |
-| 大我 Dasung | 3 | | |
+| 掌阅 iReader | 17 | 科大讯飞 | 7 |
+| 文石 BOOX | 26 | 海信 Hisense | 6 |
+| Kobo | 12 | 墨案 moaan | 4 |
+| 汉王 Hanvon | 13 | 大上 Dasung | 3 |
+| 小米 / 多看 | 4 | 大我 BIGME | 2 |
 
-数据来源与核对方式：
+品牌与型号均按名称排序（中文按拼音、英文按字母、数字按数值）。**同系列且分辨率、屏幕尺寸、ppi 完全相同的多代机型合并为一项**，型号名用 ` / ` 连接（如 `Ocean 2 / Ocean 3 / ... / Ocean 6 Turbo`、`Clara HD / Clara 2E / Clara BW / Clara Colour`）；含彩屏款的合并项在备注里标注「含彩屏款」，口径完全相同的旧配置会自动迁移到对应合并项。
 
-- **Kindle** —— 书伴 bookfere.com 的硬件参数大全（更新至 2026-08）
-- **掌阅** —— 太平洋产品报价库逐型号 + 官方发布稿
-- **文石 / 汉王 / Kobo / 海信 / reMarkable / 大我 / PocketBook** —— eink-crop-studio 的机型表与各家官网交叉核对
-- **小米 / 科大讯飞** —— 官方发布稿与百科
+> 2026-12 起移除了 **Amazon Kindle、Apple iPad、PocketBook、reMarkable、索尼 SONY** 以及「安卓平板 / 手机」通用占位；需要的话仍可通过「管理型号…」手动添加自定义机型。原「大我 Dasung」按正确的品牌名更正为「大上 Dasung」（Paperlike 系列），并新增「大我 BIGME」品牌（B7 / B7 Pro / B10）。
 
-每条都过了「对角线像素 ÷ 英寸 ≈ 标注 ppi」的一致性校验，偏差超过 6% 会报警。仍有 **19 个型号**存在批次差异或官方未公开像素值，标记为 `certain=False`，界面会显示橙色提示「该型号参数待核，建议以设备实测为准」。
+数据来源与核对方式（更新至 2026-12）：
+
+- **掌阅 / 文石 / 汉王 / 科大讯飞 / 墨案 / 海信 / 大上 / 大我** —— 各品牌官网、发布会通稿、京东 / 天猫商品参数页，与 IT之家、einkCN 等媒体报道交叉核对
+- **Kobo / 小米** —— 官网规格页与发布稿
+- 2026 年新补入的机型包括：掌阅 Ocean 6 Turbo / Air 3 Pro 泊渊版、文石 Picco / Palma 3 / Note Mini C / Go 10.3（Gen II）/ Go Color 7（Gen II）、汉王 M10C 二代 / M10 Max / M6 Pro、科大讯飞 AINOTE2 / Fika / 起点联名阅读器 Pro、墨案迷你阅 Ultra、海信 Hi Reader 2026 纪念版 / A10 系列、大我 BIGME B7 / B7 Pro / B10
+
+每条都过了「对角线像素 ÷ 英寸 ≈ 标注 ppi」的一致性校验，偏差超过 6% 会报警。仍有 **13 个型号**存在批次差异或官方未公开像素值，标记为 `certain=False`，界面会显示橙色提示「该型号参数待核，建议以设备实测为准」。
 
 **参数不对？** 主界面「管理型号…」里可以直接改任意型号或新增自己的设备，改完立刻生效并记住，不需要改代码。
 
@@ -313,7 +313,7 @@ eink-manga-resize/
 ├── manga_resize_studio.py      # Studio 入口（WinForms + WebView2）
 ├── resize_core.py              # 处理引擎：格式分派、尺寸规划、ffmpeg 并发、EPUB 改写
 ├── novel_core.py               # 轻小说处理链：四类页面判定、改写、标定
-├── readers_db.py               # 机型数据库（15 品牌 / 172 型号）
+├── readers_db.py               # 机型数据库（10 品牌 / 94 项，按名称排序、同规格合并）
 ├── build_icon.py               # 经典版图标生成
 ├── manga_resize.spec           # 经典版 PyInstaller 配置
 ├── manga_resize_studio.spec    # Studio 版 PyInstaller 配置
@@ -350,7 +350,7 @@ core.process_file("in.epub", "out.epub", target, opts, log=print)
 - **长条漫会被压小**，见 FAQ
 - **CBR / RAR 不支持**
 - **MOBI/AZW3 依赖 Calibre**，无 Calibre 时这两种格式会被跳过并提示，不会产出坏文件
-- 机型库有 19 个型号参数待核，靠社区校正
+- 机型库有 13 个型号参数待核，靠社区校正
 - **Studio 版需要两个系统组件**：Microsoft Edge WebView2 Runtime 与 .NET Framework 4.7.2+；精简版系统可能缺失（启动会弹窗提示，可改用经典版），不支持 Win7
 - **Studio 版暂缺**自定机型管理界面与手动指定 ffmpeg / Calibre 路径入口（用经典版设置好即可生效）
 - 单文件 EXE 无代码签名，首次运行会有 SmartScreen 提示
@@ -374,4 +374,4 @@ core.process_file("in.epub", "out.epub", target, opts, log=print)
 
 ---
 
-<div align="center"><sub>English: A batch image resizer that rescales manga pages to your e-ink device's native resolution, so the reader never has to scale them itself. Supports EPUB / ZIP / CBZ / PDF / MOBI / AZW3, with a built-in database of 172 e-reader models. Two GUIs ship side by side: a classic Tkinter build with no runtime dependencies, and Studio (WinForms + WebView2, requires Microsoft Edge WebView2 Runtime and .NET Framework 4.7.2+). GUI in Chinese; code and comments are in Chinese too.</sub></div>
+<div align="center"><sub>English: A batch image resizer that rescales manga pages to your e-ink device's native resolution, so the reader never has to scale them itself. Supports EPUB / ZIP / CBZ / PDF / MOBI / AZW3, with a built-in database of 94 entries across 10 brands (models sharing the same series, resolution, size and ppi are merged). Two GUIs ship side by side: a classic Tkinter build with no runtime dependencies, and Studio (WinForms + WebView2, requires Microsoft Edge WebView2 Runtime and .NET Framework 4.7.2+). GUI in Chinese; code and comments are in Chinese too.</sub></div>

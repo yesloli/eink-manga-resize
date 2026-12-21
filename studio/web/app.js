@@ -272,6 +272,7 @@ function fillBrandModels(brand, wantModel) {
   sel.innerHTML = models.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
   const pick = wantModel && models.includes(wantModel) ? wantModel : (models[0] || '');
   sel.value = pick;
+  sel.title = pick;
   S.cfg.model = pick;
 }
 
@@ -1028,6 +1029,7 @@ function bindStaticEvents() {
   });
   $('#modelSel').addEventListener('change', () => {
     S.cfg.model = $('#modelSel').value;
+    $('#modelSel').title = S.cfg.model;
     onComicTargetChanged();
   });
   $('#presetSel').addEventListener('change', () => {

@@ -8,27 +8,23 @@ window.__createMockApi = function (params) {
   const empty = params.get('empty') === '1';
 
   const catalog = {
-    '掌阅 iReader': [
-      ['Ocean 3 Plus', 1440, 1920, 8.0, 300, true, '8 英寸，300ppi'],
-      ['Ocean 4 Turbo', 1264, 1680, 7.0, 300, true, '2025'],
-      ['Ocean 5 Pro', 1264, 1680, 7.0, 300, true, ''],
-      ['Neo 3', 1072, 1448, 6.0, 300, true, ''],
+    'Kobo': [
+      ['Libra H2O / Libra 2 / Libra Colour', 1264, 1680, 7.0, 300, true, '含彩屏款'],
     ],
     '文石 BOOX': [
-      ['Note Air 4C', 1860, 2480, 10.3, 300, true, '彩屏，彩色层 150ppi'],
-      ['Palma 2', 824, 1648, 6.13, 300, true, '手机形态'],
+      ['Note Air 4C / Note Air 5C / Note Air 6 C', 1860, 2480, 10.3, 300, true, '含彩屏款'],
+      ['Note Mini C', 1536, 2048, 8.52, 300, true, '彩屏'],
+      ['Palma / Palma 2 / Palma 2 Pro / Palma 3', 824, 1648, 6.13, 300, true, '手机形态'],
     ],
-    'Kindle': [
-      ['Paperwhite 6', 1272, 1696, 7.0, 300, true, '2024'],
-      ['Scribe', 1860, 2480, 10.2, 300, true, ''],
-    ],
-    'Kobo': [
-      ['Libra Colour', 1264, 1680, 7.0, 300, true, '彩屏'],
+    '掌阅 iReader': [
+      ['Neo 2 / 2 Pro / Neo 3 / Neo 3 Pro / Neo 3 Ultra', 1072, 1448, 6.0, 300, true, ''],
+      ['Ocean 2 / Ocean 3 / Ocean 4 / Ocean 4 Turbo / Ocean 4C / Ocean 5 / Ocean 5 Pro / Ocean 5C / Ocean 6 Pro / Ocean 6 Turbo', 1264, 1680, 7.0, 300, true, '含彩屏款'],
+      ['Ocean 3 Plus / Ocean 4 Plus 典藏版', 1440, 1920, 8.0, 300, true, ''],
     ],
   };
   const presets = [
     ['1920 高（掌阅 Ocean 3 Plus，8 寸）', 1920],
-    ['1696 高（Kindle Paperwhite 6）', 1696],
+    ['1696 高（7 寸 300ppi）', 1696],
     ['2480 高（10.3 寸 300ppi）', 2480],
   ];
 

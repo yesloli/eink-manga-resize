@@ -119,7 +119,7 @@ def _selftest(argv):
             boot["env"].get("ffmpeg") or "none",
             boot["env"].get("calibre") or "none",
             boot["env"].get("pdf")))
-        if models < 100 or not boot["filters"]:
+        if brands < 8 or models < 80 or not boot["filters"]:
             fails.append("catalog")
             add("catalog", "UNEXPECTED brands=%d models=%d" % (brands, models))
         if not core.probe_pdf_renderer():
