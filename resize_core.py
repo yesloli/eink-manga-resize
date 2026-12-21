@@ -352,15 +352,25 @@ def resize_with_ffmpeg(ffmpeg: str, src: str, dst: str, tw: int, th: int,
     vf = ",".join(parts)
     cmd = [ffmpeg, "-y", "-loglevel", "error", "-i", src, "-vf", vf,
            "-frames:v", "1", "-map_metadata", "-1"]
+    # 原地替换时 dst 是 "<原图>.mrz_tmp"，扩展名无法让 ffmpeg 猜出输出格式；
+    # 必须显式指定 muxer，否则会报 "Unable to choose an output format" 并
+    # 静默回退到 Pillow（两版共用同一组参数，输出与按扩展名输出逐字节一致）。
     if fmt == "PNG":
-        cmd += ["-c:v", "png", "-compression_level", "6"]
+        cmd += ["-c:v", "png", "-compression_level", "6",
+                "-f", "image2", "-update", "1"]
     elif fmt == "WEBP":
-        cmd += ["-c:v", "libwebp", "-quality", "92"]
+        cmd += ["-c:v", "libwebp", "-quality", "92", "-f", "webp"]
     elif fmt == "GIF":
-        cmd += ["-c:v", "gif"]
+        cmd += ["-c:v", "gif", "-f", "gif"]
     else:
-        cmd += ["-c:v", "mjpeg", "-q:v", str(opts.quality),
-                "-pix_fmt", "yuvj420p", "-huffman", "optimal"]
+        # ffmpeg mjpeg 默认 qmin=2 会把 -q:v 1 钳回 qscale 2；默认档 quality=2 要给
+        # 到不低于 Pillow q92 的画质，所以最高两档映射 q:v 1 并放开 -qmin 1
+        #（实测该档 PSNR/SSIM 均高于 Pillow q92，体积约 1.27×；q:v 2 起与 -qmin 1 无关）。
+        q = int(opts.quality)
+        av_q = 1 if q <= 2 else q
+        cmd += ["-c:v", "mjpeg", "-q:v", str(av_q), "-qmin", "1",
+                "-pix_fmt", "yuvj420p", "-huffman", "optimal",
+                "-f", "image2", "-update", "1"]
     cmd.append(dst)
     r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                        creationflags=0x08000000 if os.name == "nt" else 0)
