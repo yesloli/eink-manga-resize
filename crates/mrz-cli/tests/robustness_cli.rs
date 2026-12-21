@@ -1136,6 +1136,10 @@ fn acl_denied_output_directories_are_reported_readably() {
         "{errs:?}"
     );
     assert!(errs.iter().all(|m| !m.contains("读取失败")), "{errs:?}");
+    // Restore the ACL before inspecting contents: on CI (elevated runner) reading
+    // the write-denied directory can fail with Access Denied, while the deny ACE
+    // is active. The no-leftover check still validates the real output directory.
+    drop(_deny_guard);
     assert!(walk_files(&denied).is_empty(), "{:?}", walk_files(&denied));
 
     // Note: a read-denied *input* directory could not be simulated reliably
