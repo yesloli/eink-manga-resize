@@ -1,0 +1,461 @@
+{
+  "fixture_builder": "tools/oracle/build_novel_edges.py",
+  "fixtures": {
+    "edge_duplicates.epub": {
+      "content_equal": true,
+      "file": "edge_duplicates.epub",
+      "need_eq_done": false,
+      "out1_scan": {
+        "err": "",
+        "mixed": 2,
+        "need": 0,
+        "page": 1,
+        "text": 0,
+        "unrecognized": 0
+      },
+      "out2_scan": {
+        "err": "",
+        "mixed": 2,
+        "need": 0,
+        "page": 1,
+        "text": 0,
+        "unrecognized": 0
+      },
+      "run1": {
+        "done": 2,
+        "entries": [
+          "META-INF/container.xml",
+          "OEBPS/Images/inline.png",
+          "OEBPS/Images/shared.png",
+          "OEBPS/Text/p1.xhtml",
+          "OEBPS/Text/p2.xhtml",
+          "OEBPS/Text/p3.xhtml",
+          "OEBPS/content.opf",
+          "mimetype"
+        ],
+        "image_dims": {
+          "OEBPS/Images/inline.png": [
+            1300,
+            1625
+          ],
+          "OEBPS/Images/shared.png": [
+            960,
+            1920
+          ]
+        },
+        "logs": [
+          "      插图页 1（旋转 1）· 图集页 0 · 混排页 2（内嵌图 3）· 封面 0 · 文字页 0 · 跳过小图 0"
+        ],
+        "msg": "完成",
+        "ok": true,
+        "python_size_mb": 0.002559661865234375,
+        "skipped": 0,
+        "text_sha256": {
+          "OEBPS/Text/p1.xhtml": "39288adfa50a7ff48f2338aac21881dbe024dbf8c43514281866083af99a377a",
+          "OEBPS/Text/p2.xhtml": "1ede9284e265645fb015bd8a328f2c9b2b3c148e7d7d2318e404704a6ffb8cff",
+          "OEBPS/Text/p3.xhtml": "444d1dd15fda842ff264a91deeec82b9fac5144a165fa76c50768e67abfdc674"
+        }
+      },
+      "run2": {
+        "done": 0,
+        "entries": [
+          "META-INF/container.xml",
+          "OEBPS/Images/inline.png",
+          "OEBPS/Images/shared.png",
+          "OEBPS/Text/p1.xhtml",
+          "OEBPS/Text/p2.xhtml",
+          "OEBPS/Text/p3.xhtml",
+          "OEBPS/content.opf",
+          "mimetype"
+        ],
+        "image_dims": {
+          "OEBPS/Images/inline.png": [
+            1300,
+            1625
+          ],
+          "OEBPS/Images/shared.png": [
+            960,
+            1920
+          ]
+        },
+        "logs": [
+          "      插图页 1（旋转 0）· 图集页 0 · 混排页 2（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+        ],
+        "msg": "已适配，无需处理",
+        "ok": true,
+        "python_size_mb": 0.002559661865234375,
+        "skipped": 0,
+        "text_sha256": {
+          "OEBPS/Text/p1.xhtml": "39288adfa50a7ff48f2338aac21881dbe024dbf8c43514281866083af99a377a",
+          "OEBPS/Text/p2.xhtml": "1ede9284e265645fb015bd8a328f2c9b2b3c148e7d7d2318e404704a6ffb8cff",
+          "OEBPS/Text/p3.xhtml": "444d1dd15fda842ff264a91deeec82b9fac5144a165fa76c50768e67abfdc674"
+        }
+      },
+      "scan": {
+        "err": "",
+        "mixed": 2,
+        "need": 4,
+        "page": 1,
+        "text": 0,
+        "unrecognized": 0
+      },
+      "sha256": "f4e839a0c655e7b41b39fb1bd3e3b5fc4d8248eaaa65aad83eea4eafd217bec7",
+      "size_bytes": 2492
+    },
+    "edge_opf_meta.epub": {
+      "content_equal": true,
+      "file": "edge_opf_meta.epub",
+      "need_eq_done": true,
+      "out1_scan": {
+        "err": "",
+        "mixed": 0,
+        "need": 0,
+        "page": 0,
+        "text": 1,
+        "unrecognized": 1
+      },
+      "out2_scan": {
+        "err": "",
+        "mixed": 0,
+        "need": 0,
+        "page": 0,
+        "text": 1,
+        "unrecognized": 1
+      },
+      "run1": {
+        "done": 1,
+        "entries": [
+          "META-INF/container.xml",
+          "OEBPS/Images/._cover_img.png",
+          "OEBPS/Images/cover_img.png",
+          "OEBPS/Images/unused.png",
+          "OEBPS/Text/p1.xhtml",
+          "OEBPS/content.opf",
+          "mimetype"
+        ],
+        "image_dims": {
+          "OEBPS/Images/._cover_img.png": null,
+          "OEBPS/Images/cover_img.png": [
+            960,
+            1920
+          ],
+          "OEBPS/Images/unused.png": [
+            500,
+            500
+          ]
+        },
+        "logs": [
+          "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 1 · 文字页 1 · 跳过小图 0"
+        ],
+        "msg": "完成",
+        "ok": true,
+        "python_size_mb": 0.0018482208251953125,
+        "skipped": 0,
+        "text_sha256": {
+          "OEBPS/Text/p1.xhtml": "6af351f218732816e4d62eee9d68b70c9c450420acdb99c9fe67cbffb4a12e29"
+        }
+      },
+      "run2": {
+        "done": 0,
+        "entries": [
+          "META-INF/container.xml",
+          "OEBPS/Images/._cover_img.png",
+          "OEBPS/Images/cover_img.png",
+          "OEBPS/Images/unused.png",
+          "OEBPS/Text/p1.xhtml",
+          "OEBPS/content.opf",
+          "mimetype"
+        ],
+        "image_dims": {
+          "OEBPS/Images/._cover_img.png": null,
+          "OEBPS/Images/cover_img.png": [
+            960,
+            1920
+          ],
+          "OEBPS/Images/unused.png": [
+            500,
+            500
+          ]
+        },
+        "logs": [
+          "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+        ],
+        "msg": "已适配，无需处理",
+        "ok": true,
+        "python_size_mb": 0.0018482208251953125,
+        "skipped": 0,
+        "text_sha256": {
+          "OEBPS/Text/p1.xhtml": "6af351f218732816e4d62eee9d68b70c9c450420acdb99c9fe67cbffb4a12e29"
+        }
+      },
+      "scan": {
+        "err": "",
+        "mixed": 0,
+        "need": 1,
+        "page": 0,
+        "text": 1,
+        "unrecognized": 1
+      },
+      "sha256": "c8886e2e03998d4bdc194f80970ca60836ef564a6c350b6c77d16ba5bf1d7bcc",
+      "size_bytes": 1963
+    },
+    "edge_opf_prop.epub": {
+      "content_equal": true,
+      "file": "edge_opf_prop.epub",
+      "need_eq_done": true,
+      "out1_scan": {
+        "err": "",
+        "mixed": 0,
+        "need": 0,
+        "page": 0,
+        "text": 1,
+        "unrecognized": 1
+      },
+      "out2_scan": {
+        "err": "",
+        "mixed": 0,
+        "need": 0,
+        "page": 0,
+        "text": 1,
+        "unrecognized": 1
+      },
+      "run1": {
+        "done": 1,
+        "entries": [
+          "META-INF/container.xml",
+          "OEBPS/Images/prop_cover.png",
+          "OEBPS/Images/unused.png",
+          "OEBPS/Text/p1.xhtml",
+          "OEBPS/content.opf",
+          "mimetype"
+        ],
+        "image_dims": {
+          "OEBPS/Images/prop_cover.png": [
+            960,
+            1920
+          ],
+          "OEBPS/Images/unused.png": [
+            500,
+            500
+          ]
+        },
+        "logs": [
+          "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 1 · 文字页 1 · 跳过小图 0"
+        ],
+        "msg": "完成",
+        "ok": true,
+        "python_size_mb": 0.00168609619140625,
+        "skipped": 0,
+        "text_sha256": {
+          "OEBPS/Text/p1.xhtml": "c6cd335cc0f17d78d3ea78b44dba6516d258ea2b8d94e245d7543a8681e5eb07"
+        }
+      },
+      "run2": {
+        "done": 0,
+        "entries": [
+          "META-INF/container.xml",
+          "OEBPS/Images/prop_cover.png",
+          "OEBPS/Images/unused.png",
+          "OEBPS/Text/p1.xhtml",
+          "OEBPS/content.opf",
+          "mimetype"
+        ],
+        "image_dims": {
+          "OEBPS/Images/prop_cover.png": [
+            960,
+            1920
+          ],
+          "OEBPS/Images/unused.png": [
+            500,
+            500
+          ]
+        },
+        "logs": [
+          "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+        ],
+        "msg": "已适配，无需处理",
+        "ok": true,
+        "python_size_mb": 0.00168609619140625,
+        "skipped": 0,
+        "text_sha256": {
+          "OEBPS/Text/p1.xhtml": "c6cd335cc0f17d78d3ea78b44dba6516d258ea2b8d94e245d7543a8681e5eb07"
+        }
+      },
+      "scan": {
+        "err": "",
+        "mixed": 0,
+        "need": 1,
+        "page": 0,
+        "text": 1,
+        "unrecognized": 1
+      },
+      "sha256": "f80ecdbb9152d94a9060333ac9438cdea49c630f2b731d576030dab4c4d41d21",
+      "size_bytes": 1791
+    },
+    "edge_paths.epub": {
+      "content_equal": true,
+      "file": "edge_paths.epub",
+      "need_eq_done": true,
+      "out1_scan": {
+        "err": "",
+        "mixed": 1,
+        "need": 0,
+        "page": 2,
+        "text": 1,
+        "unrecognized": 1
+      },
+      "out2_scan": {
+        "err": "",
+        "mixed": 1,
+        "need": 0,
+        "page": 2,
+        "text": 1,
+        "unrecognized": 1
+      },
+      "run1": {
+        "done": 3,
+        "entries": [
+          "META-INF/container.xml",
+          "OEBPS/Images/._junk.png",
+          "OEBPS/Images/back cover.jpg",
+          "OEBPS/Images/cover.jpg",
+          "OEBPS/Images/extra_unused.png",
+          "OEBPS/Images/icon.png",
+          "OEBPS/Images/初音 ミク.png",
+          "OEBPS/Text/p1.xhtml",
+          "OEBPS/Text/p2.xhtml",
+          "OEBPS/Text/p3.xhtml",
+          "OEBPS/Text/p4.xhtml",
+          "OEBPS/content.opf",
+          "__MACOSX/OEBPS/Images/._初音 ミク.png",
+          "mimetype"
+        ],
+        "image_dims": {
+          "OEBPS/Images/._junk.png": [
+            64,
+            64
+          ],
+          "OEBPS/Images/back cover.jpg": [
+            1300,
+            975
+          ],
+          "OEBPS/Images/cover.jpg": [
+            1280,
+            1920
+          ],
+          "OEBPS/Images/extra_unused.png": [
+            500,
+            500
+          ],
+          "OEBPS/Images/icon.png": [
+            300,
+            200
+          ],
+          "OEBPS/Images/初音 ミク.png": [
+            960,
+            1920
+          ],
+          "__MACOSX/OEBPS/Images/._初音 ミク.png": null
+        },
+        "logs": [
+          "      插图页 2（旋转 1）· 图集页 0 · 混排页 1（内嵌图 1）· 封面 0 · 文字页 1 · 跳过小图 0"
+        ],
+        "msg": "完成",
+        "ok": true,
+        "python_size_mb": 0.004225730895996094,
+        "skipped": 0,
+        "text_sha256": {
+          "OEBPS/Text/p1.xhtml": "25ce6bcdf93f69a2c5ee0596ed7b9ed53fba9a32a3ab99a2927d3991580c089c",
+          "OEBPS/Text/p2.xhtml": "f9a0b56ac205d5eb946b9ef2bdb051ff1d0ad9d55c0a0bebff6be17fb1c2f51c",
+          "OEBPS/Text/p3.xhtml": "1c67f929c88d67b591f49969b48c3b5a10944dd60e8d363a7fb70e40923c55f6",
+          "OEBPS/Text/p4.xhtml": "a29e2af84a52127fadb35c6a24e9eff47ef6733015bdd552a3527043242c1085"
+        }
+      },
+      "run2": {
+        "done": 0,
+        "entries": [
+          "META-INF/container.xml",
+          "OEBPS/Images/._junk.png",
+          "OEBPS/Images/back cover.jpg",
+          "OEBPS/Images/cover.jpg",
+          "OEBPS/Images/extra_unused.png",
+          "OEBPS/Images/icon.png",
+          "OEBPS/Images/初音 ミク.png",
+          "OEBPS/Text/p1.xhtml",
+          "OEBPS/Text/p2.xhtml",
+          "OEBPS/Text/p3.xhtml",
+          "OEBPS/Text/p4.xhtml",
+          "OEBPS/content.opf",
+          "__MACOSX/OEBPS/Images/._初音 ミク.png",
+          "mimetype"
+        ],
+        "image_dims": {
+          "OEBPS/Images/._junk.png": [
+            64,
+            64
+          ],
+          "OEBPS/Images/back cover.jpg": [
+            1300,
+            975
+          ],
+          "OEBPS/Images/cover.jpg": [
+            1280,
+            1920
+          ],
+          "OEBPS/Images/extra_unused.png": [
+            500,
+            500
+          ],
+          "OEBPS/Images/icon.png": [
+            300,
+            200
+          ],
+          "OEBPS/Images/初音 ミク.png": [
+            960,
+            1920
+          ],
+          "__MACOSX/OEBPS/Images/._初音 ミク.png": null
+        },
+        "logs": [
+          "      插图页 2（旋转 0）· 图集页 0 · 混排页 1（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+        ],
+        "msg": "已适配，无需处理",
+        "ok": true,
+        "python_size_mb": 0.004225730895996094,
+        "skipped": 0,
+        "text_sha256": {
+          "OEBPS/Text/p1.xhtml": "25ce6bcdf93f69a2c5ee0596ed7b9ed53fba9a32a3ab99a2927d3991580c089c",
+          "OEBPS/Text/p2.xhtml": "f9a0b56ac205d5eb946b9ef2bdb051ff1d0ad9d55c0a0bebff6be17fb1c2f51c",
+          "OEBPS/Text/p3.xhtml": "1c67f929c88d67b591f49969b48c3b5a10944dd60e8d363a7fb70e40923c55f6",
+          "OEBPS/Text/p4.xhtml": "a29e2af84a52127fadb35c6a24e9eff47ef6733015bdd552a3527043242c1085"
+        }
+      },
+      "scan": {
+        "err": "",
+        "mixed": 1,
+        "need": 3,
+        "page": 2,
+        "text": 1,
+        "unrecognized": 1
+      },
+      "sha256": "aab2044226288ea20314d2e91ace3a12924fc6f0b6244946f85397e2cde304b9",
+      "size_bytes": 4779
+    }
+  },
+  "generator": "tools/oracle/export_novel_edges.py",
+  "node": "17-18",
+  "options": {
+    "ffmpeg": null,
+    "filter_name": "spline",
+    "quality": 2,
+    "workers": 1
+  },
+  "schema": 1,
+  "target": {
+    "column_w": 1300,
+    "rot_dir": 1,
+    "rot_on": true,
+    "screen_h": 1920,
+    "screen_w": 1440
+  }
+}

@@ -1,38 +1,21 @@
-# ---- Python ----
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-dist/
-*.egg-info/
-.eggs/
-.venv/
-venv/
-env/
+# Rust build output
+/target/
+**/*.rs.bk
+/spikes/*/target/
 
-# ---- PyInstaller ----
-*.manifest
+# Local scratch output (never commit test outputs)
+/tmp/
 
-# ---- 程序运行期产生的临时文件 ----
-# 覆盖输出时先写这个再原子替换，正常情况下不会残留
-*.mrz_tmp
-*.mrz_tmp.pdf
+# Node 34: packaging artifacts (EXEs / zip / build logs / manifest); rebuilt
+# by tools/package_release.py, recorded in reports/package-node34*.md|json.
+/dist/
 
-# ---- 操作系统 ----
-Thumbs.db
-Desktop.ini
+# Editor / OS noise
 .DS_Store
-
-# ---- 编辑器 / IDE ----
-.vscode/
-.idea/
+Thumbs.db
 *.swp
+*~
 
-# ---- 开发期截图脚本（不入库） ----
-_shot*.py
-_*.png
-# ---- 图标设计探索（生成脚本与候选产物不入库）----
-_icons_*.py
-icons/
+# Python caches from tools/ scripts
+__pycache__/
+*.pyc

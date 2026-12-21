@@ -1,0 +1,38 @@
+[package]
+name = "mrz-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Native egui/eframe GUI for 墨水屏阅读器点对点适配"
+
+[lib]
+name = "mrz_gui"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mrz-gui"
+path = "src/main.rs"
+
+[features]
+default = []
+# Node 34: self-contained single-file EXE (PDFium DLL embedded; extracted to
+# %LOCALAPPDATA%\\MangaResize\\runtime\\pdfium\\156.0.8076 on first use).
+bundled-pdfium = ["mrz-core/bundled-pdfium"]
+
+[dependencies]
+mrz-core = { path = "../mrz-core" }
+serde_json.workspace = true
+# Node 33: decode the embedded PNG app icon for the runtime window icon.
+image.workspace = true
+# Node 2 decision: exact-pin eframe/egui 0.38.1 (MIT OR Apache-2.0).
+eframe = "=0.38.1"
+# Already pulled in by eframe's "system_fonts" feature; direct dep so headless
+# tests can exercise the same OS font-fallback provider.
+egui_system_font_provider = "=0.38.1"
+# Node 29: native open-file / open-folder dialogs (Win32 common dialogs via windows-sys).
+rfd = "=0.18.0"
+
+[target.'cfg(windows)'.dependencies]
+# Node 33: read the HWND from the winit window (already pulled in by eframe 0.38).
+raw-window-handle = "=0.6.2"

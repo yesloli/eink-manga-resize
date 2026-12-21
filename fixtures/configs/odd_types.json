@@ -1,0 +1,33 @@
+{
+  "mode": "bogus",
+  "module": "nope",
+  "out_mode": "weird",
+  "filter": "bogus",
+  "quality": 99,
+  "width": "50",
+  "height": 99999,
+  "rotate_dir": 7,
+  "nv_w": 100,
+  "nv_h": 99999,
+  "nv_col": " 1300.9 ",
+  "nv_rot": 1,
+  "scan_subdirs": "false",
+  "overwrite": "yes",
+  "rotate_spread": 0,
+  "nv_rot_on": null,
+  "brand": null,
+  "model": "Something",
+  "ffmpeg": null,
+  "calibre": 123,
+  "geom": "1200x800+10+10",
+  "out_dir": "D:/out",
+  "custom_devices": null,
+  "u_null": null,
+  "u_list": [
+    1,
+    "二",
+    {
+      "k": true
+    }
+  ]
+}

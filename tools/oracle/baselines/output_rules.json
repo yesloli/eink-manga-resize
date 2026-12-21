@@ -1,0 +1,1671 @@
+{
+ "collect_cases": [
+  {
+   "expected": [
+    "{ROOT}/B.EPUB",
+    "{ROOT}/a.epub",
+    "{ROOT}/c.cbz",
+    "{ROOT}/d.zip",
+    "{ROOT}/e.pdf",
+    "{ROOT}/f.mobi",
+    "{ROOT}/g.azw3",
+    "{ROOT}/h.azw",
+    "{ROOT}/i.prc",
+    "{ROOT}/sub/deep/s2.epub",
+    "{ROOT}/sub/deep/s3.CBZ",
+    "{ROOT}/sub/s1.epub"
+   ],
+   "inputs": [
+    "{ROOT}"
+   ],
+   "name": "dir_recursive",
+   "recursive": true
+  },
+  {
+   "expected": [
+    "{ROOT}/B.EPUB",
+    "{ROOT}/a.epub",
+    "{ROOT}/c.cbz",
+    "{ROOT}/d.zip",
+    "{ROOT}/e.pdf",
+    "{ROOT}/f.mobi",
+    "{ROOT}/g.azw3",
+    "{ROOT}/h.azw",
+    "{ROOT}/i.prc"
+   ],
+   "inputs": [
+    "{ROOT}"
+   ],
+   "name": "dir_flat",
+   "recursive": false
+  },
+  {
+   "expected": [
+    "{ROOT}/a.epub"
+   ],
+   "inputs": [
+    "{ROOT}/a.epub",
+    "{ROOT}/j.txt"
+   ],
+   "name": "single_supported",
+   "recursive": true
+  },
+  {
+   "expected": [
+    "{ROOT}/a.epub"
+   ],
+   "inputs": [
+    "{ROOT}/a.epub",
+    "{ROOT}/A.EPUB"
+   ],
+   "name": "dup_case_same_file",
+   "recursive": true
+  },
+  {
+   "expected": [
+    "{ROOT}/a.epub",
+    "{ROOT}/sub/deep/s2.epub",
+    "{ROOT}/sub/deep/s3.CBZ",
+    "{ROOT}/sub/s1.epub"
+   ],
+   "inputs": [
+    "{ROOT}/sub",
+    "{ROOT}/a.epub",
+    "{ROOT}/sub/deep/s2.epub"
+   ],
+   "name": "mixed_inputs",
+   "recursive": true
+  },
+  {
+   "expected": [
+    "{ROOT}/B.EPUB",
+    "{ROOT}/a.epub",
+    "{ROOT}/c.cbz",
+    "{ROOT}/d.zip",
+    "{ROOT}/e.pdf",
+    "{ROOT}/f.mobi",
+    "{ROOT}/g.azw3",
+    "{ROOT}/h.azw",
+    "{ROOT}/i.prc",
+    "{ROOT}/sub/deep/s2.epub",
+    "{ROOT}/sub/deep/s3.CBZ",
+    "{ROOT}/sub/s1.epub"
+   ],
+   "inputs": [
+    "{ROOT}",
+    "{ROOT}"
+   ],
+   "name": "dir_twice",
+   "recursive": true
+  },
+  {
+   "expected": [],
+   "inputs": [
+    "{ROOT}/nope",
+    "{ROOT}/missing.epub"
+   ],
+   "name": "nonexistent",
+   "recursive": true
+  },
+  {
+   "expected": [],
+   "inputs": [
+    "{ROOT}/j.txt"
+   ],
+   "name": "single_unsupported",
+   "recursive": true
+  }
+ ],
+ "collect_hints": {
+  "empty_has_subdir": false,
+  "root_has_subdir": true,
+  "sub_has_subdir": true
+ },
+ "confirm": [
+  {
+   "classic_message": "将直接覆盖列表里的 1 个源文件，原始内容不可恢复。\n\n已经点对点的文件会自动跳过，不会被改写。\n\n确定继续吗？",
+   "confirm_label": "确认覆盖",
+   "count": 1,
+   "module": "comic",
+   "studio_body": "将直接替换列表里的 1 个源文件，原始内容不可恢复。\n\n已经是目标尺寸的插图会自动跳过，不会被改写。",
+   "title": "原地覆盖源文件？"
+  },
+  {
+   "classic_message": "将直接覆盖列表里的 5 个源文件，原始内容不可恢复。\n\n已经点对点的文件会自动跳过，不会被改写。\n\n确定继续吗？",
+   "confirm_label": "确认覆盖",
+   "count": 5,
+   "module": "comic",
+   "studio_body": "将直接替换列表里的 5 个源文件，原始内容不可恢复。\n\n已经是目标尺寸的插图会自动跳过，不会被改写。",
+   "title": "原地覆盖源文件？"
+  },
+  {
+   "classic_message": "将直接覆盖列表里的 12 个源文件，原始内容不可恢复。\n\n已经点对点的文件会自动跳过，不会被改写。\n\n确定继续吗？",
+   "confirm_label": "确认覆盖",
+   "count": 12,
+   "module": "comic",
+   "studio_body": "将直接替换列表里的 12 个源文件，原始内容不可恢复。\n\n已经是目标尺寸的插图会自动跳过，不会被改写。",
+   "title": "原地覆盖源文件？"
+  },
+  {
+   "classic_message": "将直接覆盖列表里的 1 个源文件，原始内容不可恢复。\n\n已经是目标尺寸的插图会自动跳过，不会被改写。\n\n确定继续吗？",
+   "confirm_label": "确认覆盖",
+   "count": 1,
+   "module": "novel",
+   "studio_body": "将直接替换列表里的 1 个源文件，原始内容不可恢复。\n\n已经是目标尺寸的插图会自动跳过，不会被改写。",
+   "title": "原地覆盖源文件？"
+  },
+  {
+   "classic_message": "将直接覆盖列表里的 5 个源文件，原始内容不可恢复。\n\n已经是目标尺寸的插图会自动跳过，不会被改写。\n\n确定继续吗？",
+   "confirm_label": "确认覆盖",
+   "count": 5,
+   "module": "novel",
+   "studio_body": "将直接替换列表里的 5 个源文件，原始内容不可恢复。\n\n已经是目标尺寸的插图会自动跳过，不会被改写。",
+   "title": "原地覆盖源文件？"
+  },
+  {
+   "classic_message": "将直接覆盖列表里的 12 个源文件，原始内容不可恢复。\n\n已经是目标尺寸的插图会自动跳过，不会被改写。\n\n确定继续吗？",
+   "confirm_label": "确认覆盖",
+   "count": 12,
+   "module": "novel",
+   "studio_body": "将直接替换列表里的 12 个源文件，原始内容不可恢复。\n\n已经是目标尺寸的插图会自动跳过，不会被改写。",
+   "title": "原地覆盖源文件？"
+  }
+ ],
+ "generator": "tools/oracle/export_output_rules.py",
+ "naming": [
+  {
+   "module": "comic",
+   "out_name": "book_1920高.epub",
+   "src": "D:/书/book.epub",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "book_1448高.epub",
+   "src": "D:/书/book.epub",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "book_2480高.epub",
+   "src": "D:/书/book.epub",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "book_800高.epub",
+   "src": "D:/书/book.epub",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "book_1920屏.epub",
+   "src": "D:/书/book.epub",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "book_1448屏.epub",
+   "src": "D:/书/book.epub",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "book_1440屏.epub",
+   "src": "D:/书/book.epub",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "卷一.v2_1920高.CBZ",
+   "src": "D:/书/卷一.v2.CBZ",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "卷一.v2_1448高.CBZ",
+   "src": "D:/书/卷一.v2.CBZ",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "卷一.v2_2480高.CBZ",
+   "src": "D:/书/卷一.v2.CBZ",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "卷一.v2_800高.CBZ",
+   "src": "D:/书/卷一.v2.CBZ",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "卷一.v2_1920屏.CBZ",
+   "src": "D:/书/卷一.v2.CBZ",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "卷一.v2_1448屏.CBZ",
+   "src": "D:/书/卷一.v2.CBZ",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "卷一.v2_1440屏.CBZ",
+   "src": "D:/书/卷一.v2.CBZ",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "卷一.v2_1920高.cbz",
+   "src": "D:/书/卷一.v2.cbz",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "卷一.v2_1448高.cbz",
+   "src": "D:/书/卷一.v2.cbz",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "卷一.v2_2480高.cbz",
+   "src": "D:/书/卷一.v2.cbz",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "卷一.v2_800高.cbz",
+   "src": "D:/书/卷一.v2.cbz",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "卷一.v2_1920屏.cbz",
+   "src": "D:/书/卷一.v2.cbz",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "卷一.v2_1448屏.cbz",
+   "src": "D:/书/卷一.v2.cbz",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "卷一.v2_1440屏.cbz",
+   "src": "D:/书/卷一.v2.cbz",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "a..b_1920高.epub",
+   "src": "D:/书/a..b.epub",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "a..b_1448高.epub",
+   "src": "D:/书/a..b.epub",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "a..b_2480高.epub",
+   "src": "D:/书/a..b.epub",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "a..b_800高.epub",
+   "src": "D:/书/a..b.epub",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "a..b_1920屏.epub",
+   "src": "D:/书/a..b.epub",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "a..b_1448屏.epub",
+   "src": "D:/书/a..b.epub",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "a..b_1440屏.epub",
+   "src": "D:/书/a..b.epub",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": ".hidden_1920高",
+   "src": "D:/书/.hidden",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": ".hidden_1448高",
+   "src": "D:/书/.hidden",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": ".hidden_2480高",
+   "src": "D:/书/.hidden",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": ".hidden_800高",
+   "src": "D:/书/.hidden",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": ".hidden_1920屏",
+   "src": "D:/书/.hidden",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": ".hidden_1448屏",
+   "src": "D:/书/.hidden",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": ".hidden_1440屏",
+   "src": "D:/书/.hidden",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": ".hidden_1920高.epub",
+   "src": "D:/书/.hidden.epub",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": ".hidden_1448高.epub",
+   "src": "D:/书/.hidden.epub",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": ".hidden_2480高.epub",
+   "src": "D:/书/.hidden.epub",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": ".hidden_800高.epub",
+   "src": "D:/书/.hidden.epub",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": ".hidden_1920屏.epub",
+   "src": "D:/书/.hidden.epub",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": ".hidden_1448屏.epub",
+   "src": "D:/书/.hidden.epub",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": ".hidden_1440屏.epub",
+   "src": "D:/书/.hidden.epub",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "a_1920高.",
+   "src": "D:/书/a.",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "a_1448高.",
+   "src": "D:/书/a.",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "a_2480高.",
+   "src": "D:/书/a.",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "a_800高.",
+   "src": "D:/书/a.",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "a_1920屏.",
+   "src": "D:/书/a.",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "a_1448屏.",
+   "src": "D:/书/a.",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "a_1440屏.",
+   "src": "D:/书/a.",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "plain_1920高",
+   "src": "D:/书/plain",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "plain_1448高",
+   "src": "D:/书/plain",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "plain_2480高",
+   "src": "D:/书/plain",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "plain_800高",
+   "src": "D:/书/plain",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "plain_1920屏",
+   "src": "D:/书/plain",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "plain_1448屏",
+   "src": "D:/书/plain",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "plain_1440屏",
+   "src": "D:/书/plain",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "tar_1920高.gz",
+   "src": "D:/书/tar.gz",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "tar_1448高.gz",
+   "src": "D:/书/tar.gz",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "tar_2480高.gz",
+   "src": "D:/书/tar.gz",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "tar_800高.gz",
+   "src": "D:/书/tar.gz",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "tar_1920屏.gz",
+   "src": "D:/书/tar.gz",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "tar_1448屏.gz",
+   "src": "D:/书/tar.gz",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "tar_1440屏.gz",
+   "src": "D:/书/tar.gz",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "带 空格 的 书_1920高.epub",
+   "src": "D:/书/带 空格 的 书.epub",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "带 空格 的 书_1448高.epub",
+   "src": "D:/书/带 空格 的 书.epub",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "带 空格 的 书_2480高.epub",
+   "src": "D:/书/带 空格 的 书.epub",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "带 空格 的 书_800高.epub",
+   "src": "D:/书/带 空格 的 书.epub",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "带 空格 的 书_1920屏.epub",
+   "src": "D:/书/带 空格 的 书.epub",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "带 空格 的 书_1448屏.epub",
+   "src": "D:/书/带 空格 的 书.epub",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "带 空格 的 书_1440屏.epub",
+   "src": "D:/书/带 空格 的 书.epub",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "无名氏.轻小说_1920高.EPUB",
+   "src": "D:/书/无名氏.轻小说.EPUB",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "无名氏.轻小说_1448高.EPUB",
+   "src": "D:/书/无名氏.轻小说.EPUB",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "无名氏.轻小说_2480高.EPUB",
+   "src": "D:/书/无名氏.轻小说.EPUB",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "无名氏.轻小说_800高.EPUB",
+   "src": "D:/书/无名氏.轻小说.EPUB",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "无名氏.轻小说_1920屏.EPUB",
+   "src": "D:/书/无名氏.轻小说.EPUB",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "无名氏.轻小说_1448屏.EPUB",
+   "src": "D:/书/无名氏.轻小说.EPUB",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "无名氏.轻小说_1440屏.EPUB",
+   "src": "D:/书/无名氏.轻小说.EPUB",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1920高.mobi",
+   "src": "D:/书/x.mobi",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1448高.mobi",
+   "src": "D:/书/x.mobi",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_2480高.mobi",
+   "src": "D:/书/x.mobi",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_800高.mobi",
+   "src": "D:/书/x.mobi",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1920屏.mobi",
+   "src": "D:/书/x.mobi",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1448屏.mobi",
+   "src": "D:/书/x.mobi",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1440屏.mobi",
+   "src": "D:/书/x.mobi",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1920高.azw3",
+   "src": "D:/书/x.azw3",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1448高.azw3",
+   "src": "D:/书/x.azw3",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_2480高.azw3",
+   "src": "D:/书/x.azw3",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_800高.azw3",
+   "src": "D:/书/x.azw3",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1920屏.azw3",
+   "src": "D:/书/x.azw3",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1448屏.azw3",
+   "src": "D:/书/x.azw3",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1440屏.azw3",
+   "src": "D:/书/x.azw3",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1920高.azw",
+   "src": "D:/书/x.azw",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1448高.azw",
+   "src": "D:/书/x.azw",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_2480高.azw",
+   "src": "D:/书/x.azw",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_800高.azw",
+   "src": "D:/书/x.azw",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1920屏.azw",
+   "src": "D:/书/x.azw",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1448屏.azw",
+   "src": "D:/书/x.azw",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1440屏.azw",
+   "src": "D:/书/x.azw",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1920高.prc",
+   "src": "D:/书/x.prc",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1448高.prc",
+   "src": "D:/书/x.prc",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_2480高.prc",
+   "src": "D:/书/x.prc",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_800高.prc",
+   "src": "D:/书/x.prc",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1920屏.prc",
+   "src": "D:/书/x.prc",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1448屏.prc",
+   "src": "D:/书/x.prc",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1440屏.prc",
+   "src": "D:/书/x.prc",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1920高.zip",
+   "src": "D:/书/x.zip",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1448高.zip",
+   "src": "D:/书/x.zip",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_2480高.zip",
+   "src": "D:/书/x.zip",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_800高.zip",
+   "src": "D:/书/x.zip",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1920屏.zip",
+   "src": "D:/书/x.zip",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1448屏.zip",
+   "src": "D:/书/x.zip",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1440屏.zip",
+   "src": "D:/书/x.zip",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1920高.cbz",
+   "src": "D:/书/x.cbz",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1448高.cbz",
+   "src": "D:/书/x.cbz",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_2480高.cbz",
+   "src": "D:/书/x.cbz",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_800高.cbz",
+   "src": "D:/书/x.cbz",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1920屏.cbz",
+   "src": "D:/书/x.cbz",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1448屏.cbz",
+   "src": "D:/书/x.cbz",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1440屏.cbz",
+   "src": "D:/书/x.cbz",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1920高.pdf",
+   "src": "D:/书/x.pdf",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_1448高.pdf",
+   "src": "D:/书/x.pdf",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_2480高.pdf",
+   "src": "D:/书/x.pdf",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "x_800高.pdf",
+   "src": "D:/书/x.pdf",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1920屏.pdf",
+   "src": "D:/书/x.pdf",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1448屏.pdf",
+   "src": "D:/书/x.pdf",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "x_1440屏.pdf",
+   "src": "D:/书/x.pdf",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "UPPER_1920高.EPUB",
+   "src": "D:/书/UPPER.EPUB",
+   "suffix": "_1920高",
+   "target": [
+    1440,
+    1920
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "UPPER_1448高.EPUB",
+   "src": "D:/书/UPPER.EPUB",
+   "suffix": "_1448高",
+   "target": [
+    1072,
+    1448
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "UPPER_2480高.EPUB",
+   "src": "D:/书/UPPER.EPUB",
+   "suffix": "_2480高",
+   "target": [
+    1860,
+    2480
+   ]
+  },
+  {
+   "module": "comic",
+   "out_name": "UPPER_800高.EPUB",
+   "src": "D:/书/UPPER.EPUB",
+   "suffix": "_800高",
+   "target": [
+    600,
+    800
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "UPPER_1920屏.EPUB",
+   "src": "D:/书/UPPER.EPUB",
+   "suffix": "_1920屏",
+   "target": [
+    1440,
+    1920,
+    1300
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "UPPER_1448屏.EPUB",
+   "src": "D:/书/UPPER.EPUB",
+   "suffix": "_1448屏",
+   "target": [
+    1072,
+    1448,
+    1000
+   ]
+  },
+  {
+   "module": "novel",
+   "out_name": "UPPER_1440屏.EPUB",
+   "src": "D:/书/UPPER.EPUB",
+   "suffix": "_1440屏",
+   "target": [
+    1920,
+    1440,
+    1300
+   ]
+  }
+ ],
+ "node": 24,
+ "plan_cases": [
+  {
+   "exists": false,
+   "expected": {
+    "dst": "{SRC_DIR}/书.v2_1920高.epub",
+    "kind": "write",
+    "overwriting": false
+   },
+   "locked": false,
+   "name": "same_new",
+   "out_dir": "",
+   "out_mode": "same",
+   "overwrite": false
+  },
+  {
+   "exists": true,
+   "expected": {
+    "dst": "{SRC_DIR}/书.v2_1920高.epub",
+    "kind": "skip_exists"
+   },
+   "locked": false,
+   "name": "same_exists_skip",
+   "out_dir": "",
+   "out_mode": "same",
+   "overwrite": false
+  },
+  {
+   "exists": true,
+   "expected": {
+    "dst": "{SRC_DIR}/书.v2_1920高.epub",
+    "kind": "write",
+    "overwriting": true
+   },
+   "locked": false,
+   "name": "same_exists_overwrite",
+   "out_dir": "",
+   "out_mode": "same",
+   "overwrite": true
+  },
+  {
+   "exists": true,
+   "expected": {
+    "dst": "{SRC_DIR}/书.v2_1920高.epub",
+    "kind": "occupied",
+    "message": "输出文件被占用，无法覆盖（关掉正在看它的程序再试）"
+   },
+   "locked": true,
+   "name": "same_exists_locked",
+   "out_dir": "",
+   "out_mode": "same",
+   "overwrite": true
+  },
+  {
+   "exists": false,
+   "expected": {
+    "dst": "{CUSTOM_DIR}/书.v2_1920高.epub",
+    "kind": "write",
+    "overwriting": false
+   },
+   "locked": false,
+   "name": "custom_new",
+   "out_dir": "{CUSTOM_DIR}",
+   "out_mode": "custom",
+   "overwrite": false
+  },
+  {
+   "exists": false,
+   "expected": {
+    "error": "请选择输出目录。"
+   },
+   "locked": false,
+   "name": "custom_empty_dir",
+   "out_dir": "   ",
+   "out_mode": "custom",
+   "overwrite": false
+  },
+  {
+   "exists": false,
+   "expected": {
+    "dst": "{SRC}",
+    "kind": "write",
+    "overwriting": true
+   },
+   "locked": false,
+   "name": "inplace",
+   "out_dir": "",
+   "out_mode": "inplace",
+   "overwrite": false
+  }
+ ],
+ "schema": 1,
+ "skip_reasons": {
+  "文字版": "文字版，跳过",
+  "点对点": "已点对点，跳过"
+ },
+ "supported_ext": [
+  ".epub",
+  ".zip",
+  ".cbz",
+  ".pdf",
+  ".mobi",
+  ".azw3",
+  ".azw",
+  ".prc"
+ ],
+ "unsupported_ext_message": "不支持的格式：.txt"
+}

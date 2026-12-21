@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "generated_by": "tools/oracle/export_verdict_grid.py",
+  "python_runtime": "Python 3.14.7",
+  "domain": {
+    "min": 1,
+    "max": 4000,
+    "order": "w outer (1..=4000), h inner (1..=4000)"
+  },
+  "targets": {
+    "comic": {
+      "w": 1440,
+      "h": 1920
+    },
+    "novel": {
+      "w": 1440,
+      "h": 1920,
+      "column": 1300
+    }
+  },
+  "grids": {
+    "comic_plan": {
+      "cases": 16000000,
+      "sha256": "93e6d40eff87b099005c8e8e853748b1f87f9a4946e6a752b82dd8bee9d898d7",
+      "elapsed_s": 61.11
+    },
+    "novel_plan": {
+      "cases": 16000000,
+      "sha256": "c722f199ff4edf37b0d5186456d847b7109d4018da2831bb62ced0e05a44b390",
+      "elapsed_s": 61.5
+    },
+    "verdict": {
+      "cases": 16000000,
+      "sha256": "b77271a15f06cf8c1706a54fe8037b3c7382e5f768c3ac856e8158712290bde8",
+      "elapsed_s": 22.44
+    },
+    "threshold_boundary": {
+      "cases": 23998,
+      "sha256": "89355b7d79eb532f52e1e9bf86178da808c6738c808875de4095675c4cba34f8",
+      "elapsed_s": 0.07
+    }
+  },
+  "special_cases": [
+    {
+      "info": {
+        "kind": "text",
+        "n_img": 0,
+        "w_med": 0,
+        "h_med": 0
+      },
+      "verdict": "文字版"
+    },
+    {
+      "info": {
+        "kind": "text",
+        "n_img": 3,
+        "w_med": 800,
+        "h_med": 1000
+      },
+      "verdict": "文字版"
+    },
+    {
+      "info": {
+        "kind": "comic",
+        "n_img": 0,
+        "w_med": 800,
+        "h_med": 1000
+      },
+      "verdict": "无图片"
+    },
+    {
+      "info": {
+        "kind": "comic",
+        "n_img": 2,
+        "w_med": 0,
+        "h_med": 1000
+      },
+      "verdict": ""
+    },
+    {
+      "info": {
+        "kind": "comic",
+        "n_img": 2,
+        "w_med": 800,
+        "h_med": 0
+      },
+      "verdict": ""
+    },
+    {
+      "info": {
+        "kind": "comic",
+        "n_img": 1,
+        "w_med": 1440,
+        "h_med": 1920
+      },
+      "verdict": "点对点"
+    },
+    {
+      "info": {
+        "kind": "comic",
+        "n_img": 1,
+        "w_med": 1439,
+        "h_med": 1920
+      },
+      "verdict": "点对点"
+    },
+    {
+      "info": {
+        "kind": "comic",
+        "n_img": 1,
+        "w_med": 1438,
+        "h_med": 1920
+      },
+      "verdict": "点对点"
+    },
+    {
+      "info": {
+        "kind": "comic",
+        "n_img": 1,
+        "w_med": 1436,
+        "h_med": 1920
+      },
+      "verdict": "点对点"
+    },
+    {
+      "info": {
+        "kind": "comic",
+        "n_img": 1,
+        "w_med": 1,
+        "h_med": 1
+      },
+      "verdict": "需放大"
+    },
+    {
+      "info": {
+        "kind": "comic",
+        "n_img": 1,
+        "w_med": 4000,
+        "h_med": 4000
+      },
+      "verdict": "需缩小"
+    },
+    {
+      "info": {
+        "kind": "",
+        "n_img": 2,
+        "w_med": 1440,
+        "h_med": 1920
+      },
+      "verdict": "点对点"
+    }
+  ]
+}

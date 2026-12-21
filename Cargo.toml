@@ -1,0 +1,53 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/mrz-core",
+    "crates/mrz-cli",
+    "crates/mrz-gui",
+]
+# Node 2 GUI-spike probes live under spikes/ and build independently so the
+# main workspace stays dependency-free and fast.
+exclude = ["spikes"]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.95"
+
+# Node 1 keeps the skeleton dependency-free so the first build works offline
+# once a Rust toolchain is installed. Third-party crates are chosen per node
+# and recorded in DECISIONS.md.
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+# zlib-rs backend supplies flate2's compression backend (pure Rust; the plain
+# "deflate-flate2" feature leaves flate2 without a backend).
+zip = { version = "=9.9.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+roxmltree = "=0.21.3"
+# Node 7 image backend: formats only, no rayon (single-threaded; 2-thread budget)
+image = { version = "=0.25.10", default-features = false, features = ["bmp", "gif", "jpeg", "png", "webp"] }
+image-webp = "=0.2.5"
+# Node 9 comic scan: parallel scanning uses an explicit 2-thread pool (never global default)
+rayon = "1"
+# Node 10 EPUB rewrite: regex mirrors the Python re.sub / re.findall patterns
+regex = "1"
+# Node 10 rewrite_html GB18030 fallback decode (UTF-8 strict -> gb18030 errors=ignore)
+encoding_rs = "0.8"
+# Node 11 PDF backend: PDFium bindings (API feature pdfium_7881 is <= vendored PDFium 156.0.8076.0)
+pdfium-render = { version = "=0.9.7", default-features = false, features = ["pdfium_7881", "image_025", "thread_safe"] }
+# Node 11 PDF writer (multi-page image PDFs; minimal features)
+lopdf = { version = "=0.48.0", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+# Node 34: drop debug/symbol tables from shipped EXEs (keeps unwinding so the
+# task engine's catch_unwind worker fallback still works — no panic = "abort").
+strip = "symbols"
+
+# Node 5: the exhaustive 16M-pair verdict grid test is far too slow at
+# opt-level 0; optimize tests (still limited to 2 threads via -j 2).
+[profile.test]
+opt-level = 2

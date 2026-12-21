@@ -1,7 +1,0 @@
-# Studio 新界面路线（源码运行 / 本地打包）依赖；经典版见 requirements.txt
-pyinstaller>=6.22
-pythonnet>=3.2.1
-cffi>=2.0
-pillow>=10
-pypdfium2>=4
-# WebView2 互操作 DLL 已随仓库放在 studio/lib/，不需要安装 pywebview

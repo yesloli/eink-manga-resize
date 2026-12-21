@@ -1,0 +1,367 @@
+{
+  "constants": {
+    "BLOCK_H": 2000,
+    "BLOCK_W": 4000,
+    "DARK_THRESHOLD": 100,
+    "GUIDE": "把生成的「屏幕标定测试.epub」拷进阅读器 → 打开这本书 → 翻到第一页 → 对当前页面截图\n→ 回到本程序点「从截图识别」。\n\n注意：必须截「书里的这一页」，不能把这张图当图片打开看——图片查看器是满屏\n显示，量不到版心。",
+    "MIN_RUN_RATIO": 0.3,
+    "TEST_EPUB_NAME": "屏幕标定测试.epub"
+  },
+  "errors": {
+    "bad_text_named.jpg": {
+      "ok": false,
+      "path": "fixtures/images/bad_text_named.jpg",
+      "python_reason": "图片打不开：cannot identify image file 'D:\\\\workspace\\\\MangaResizeRust\\\\fixtures\\\\images\\\\bad_text_named.jpg'",
+      "reason_prefix": "图片打不开："
+    }
+  },
+  "generator": "tools/oracle/export_calibration.py",
+  "node": "19-20",
+  "previews": [
+    {
+      "block_h": 650.0,
+      "block_w": 1300,
+      "column_ratio": 0.9027777777777778,
+      "column_w": 1300,
+      "screen_h": 1920,
+      "screen_w": 1440
+    },
+    {
+      "block_h": 476.0,
+      "block_w": 952,
+      "column_ratio": 0.8880597014925373,
+      "column_w": 952,
+      "screen_h": 1448,
+      "screen_w": 1072
+    },
+    {
+      "block_h": 650.0,
+      "block_w": 1300,
+      "column_ratio": 0.6770833333333334,
+      "column_w": 1300,
+      "screen_h": 1440,
+      "screen_w": 1920
+    },
+    {
+      "block_h": 270.0,
+      "block_w": 540,
+      "column_ratio": 0.9,
+      "column_w": 540,
+      "screen_h": 800,
+      "screen_w": 600
+    },
+    {
+      "block_h": 50.0,
+      "block_w": 100,
+      "column_ratio": 0.5,
+      "column_w": 100,
+      "screen_h": 200,
+      "screen_w": 200
+    }
+  ],
+  "schema": 1,
+  "shots": {
+    "shot_blank_1000x1400.png": {
+      "block": null,
+      "column": null,
+      "margin_l": null,
+      "margin_r": null,
+      "ok": false,
+      "ratio": null,
+      "reason": "截图里找不到黑色横条。请确认翻到了标定测试页，并且截图包含了整块黑色色块",
+      "rows": null,
+      "screen": [
+        1000,
+        1400
+      ],
+      "warn": ""
+    },
+    "shot_blockimage_1200x600.png": {
+      "block": null,
+      "column": null,
+      "margin_l": null,
+      "margin_r": null,
+      "ok": false,
+      "ratio": null,
+      "reason": "这张是测试页里的那块纯色图本身（1200×600），不是阅读器截图。请把测试 EPUB 放进阅读器，打开后对书里的那一页截图",
+      "rows": null,
+      "screen": [
+        1200,
+        600
+      ],
+      "warn": ""
+    },
+    "shot_colored_1000x1400.png": {
+      "block": [
+        800,
+        400
+      ],
+      "column": 800,
+      "margin_l": 100,
+      "margin_r": 100,
+      "ok": true,
+      "ratio": 0.8,
+      "reason": "版心占屏宽 80.0%，左右留白约 100 / 100 px",
+      "rows": 400,
+      "screen": [
+        1000,
+        1400
+      ],
+      "warn": ""
+    },
+    "shot_fullwidth_1000x1400.png": {
+      "block": [
+        1000,
+        500
+      ],
+      "column": 1000,
+      "margin_l": 0,
+      "margin_r": 0,
+      "ok": true,
+      "ratio": 1.0,
+      "reason": "版心等于屏幕宽度（100.0%），说明这本测试书按满屏渲染图片。轻小说模式可以直接用屏幕宽作为版心宽",
+      "rows": 500,
+      "screen": [
+        1000,
+        1400
+      ],
+      "warn": ""
+    },
+    "shot_grayL_boundary_1000x1400.png": {
+      "block": [
+        800,
+        400
+      ],
+      "column": 800,
+      "margin_l": 100,
+      "margin_r": 100,
+      "ok": true,
+      "ratio": 0.8,
+      "reason": "版心占屏宽 80.0%，左右留白约 100 / 100 px",
+      "rows": 400,
+      "screen": [
+        1000,
+        1400
+      ],
+      "warn": ""
+    },
+    "shot_gray_boundary_1000x1400.png": {
+      "block": [
+        800,
+        400
+      ],
+      "column": 800,
+      "margin_l": 100,
+      "margin_r": 100,
+      "ok": true,
+      "ratio": 0.8,
+      "reason": "版心占屏宽 80.0%，左右留白约 100 / 100 px",
+      "rows": 400,
+      "screen": [
+        1000,
+        1400
+      ],
+      "warn": ""
+    },
+    "shot_landscape_1400x1000.png": {
+      "block": null,
+      "column": null,
+      "margin_l": null,
+      "margin_r": null,
+      "ok": false,
+      "ratio": null,
+      "reason": "这是横向图（1400×1000）。标定页是竖屏阅读的，请对竖屏状态的阅读器截图",
+      "rows": null,
+      "screen": [
+        1400,
+        1000
+      ],
+      "warn": ""
+    },
+    "shot_narrow_1000x1400.png": {
+      "block": [
+        300,
+        150
+      ],
+      "column": 300,
+      "margin_l": 350,
+      "margin_r": 350,
+      "ok": false,
+      "ratio": 0.3,
+      "reason": "量到的色块只占屏宽 30.0%，不像正常版心。可能是截图被裁剪或缩放过，请重新截整屏",
+      "rows": 150,
+      "screen": [
+        1000,
+        1400
+      ],
+      "warn": ""
+    },
+    "shot_ok_1072x1448.jpg": {
+      "block": [
+        952,
+        476
+      ],
+      "column": 952,
+      "margin_l": 60,
+      "margin_r": 60,
+      "ok": true,
+      "ratio": 0.8880597014925373,
+      "reason": "版心占屏宽 88.8%，左右留白约 60 / 60 px",
+      "rows": 476,
+      "screen": [
+        1072,
+        1448
+      ],
+      "warn": ""
+    },
+    "shot_ok_1072x1448.png": {
+      "block": [
+        952,
+        476
+      ],
+      "column": 952,
+      "margin_l": 60,
+      "margin_r": 60,
+      "ok": true,
+      "ratio": 0.8880597014925373,
+      "reason": "版心占屏宽 88.8%，左右留白约 60 / 60 px",
+      "rows": 476,
+      "screen": [
+        1072,
+        1448
+      ],
+      "warn": ""
+    },
+    "shot_only_progress_1000x1400.png": {
+      "block": null,
+      "column": null,
+      "margin_l": null,
+      "margin_r": null,
+      "ok": false,
+      "ratio": null,
+      "reason": "找到了长横条但都不够高（最高不足画面高度的 2%），像是阅读器的进度条或分隔线，不是标定色块。请确认翻到的确实是标定测试页",
+      "rows": null,
+      "screen": [
+        1000,
+        1400
+      ],
+      "warn": ""
+    },
+    "shot_progress_1072x1448.png": {
+      "block": [
+        952,
+        476
+      ],
+      "column": 952,
+      "margin_l": 60,
+      "margin_r": 60,
+      "ok": true,
+      "ratio": 0.8880597014925373,
+      "reason": "版心占屏宽 88.8%，左右留白约 60 / 60 px",
+      "rows": 476,
+      "screen": [
+        1072,
+        1448
+      ],
+      "warn": ""
+    },
+    "shot_ragged_1000x1200.png": {
+      "block": null,
+      "column": null,
+      "margin_l": null,
+      "margin_r": null,
+      "ok": false,
+      "ratio": null,
+      "reason": "检测到的区域左右边缘不整齐（300/300 行偏离），不像一块规整的纯色块。请重新截取标定测试页",
+      "rows": null,
+      "screen": [
+        1000,
+        1200
+      ],
+      "warn": ""
+    },
+    "shot_rgba_1000x1400.png": {
+      "block": [
+        800,
+        400
+      ],
+      "column": 800,
+      "margin_l": 100,
+      "margin_r": 100,
+      "ok": true,
+      "ratio": 0.8,
+      "reason": "版心占屏宽 80.0%，左右留白约 100 / 100 px",
+      "rows": 400,
+      "screen": [
+        1000,
+        1400
+      ],
+      "warn": ""
+    },
+    "shot_stretched_1000x1400.png": {
+      "block": [
+        800,
+        600
+      ],
+      "column": 800,
+      "margin_l": 100,
+      "margin_r": 100,
+      "ok": true,
+      "ratio": 0.8,
+      "reason": "版心占屏宽 80.0%，左右留白约 100 / 100 px",
+      "rows": 600,
+      "screen": [
+        1000,
+        1400
+      ],
+      "warn": "色块高度 600 与预期的 400 差距较大，阅读器可能拉伸了图片。宽度仍按实测值采用，但建议换一页再截一次确认"
+    },
+    "shot_tiny_300x400.png": {
+      "block": null,
+      "column": null,
+      "margin_l": null,
+      "margin_r": null,
+      "ok": false,
+      "ratio": null,
+      "reason": "图太小（300×400），不像设备截图",
+      "rows": null,
+      "screen": [
+        300,
+        400
+      ],
+      "warn": ""
+    }
+  },
+  "test_epub": {
+    "block_png": {
+      "all_zero": true,
+      "height": 2000,
+      "mode": "L",
+      "python_size_bytes": 7834,
+      "width": 4000
+    },
+    "entries": [
+      "META-INF/container.xml",
+      "OEBPS/block.png",
+      "OEBPS/content.opf",
+      "OEBPS/nav.xhtml",
+      "OEBPS/page.xhtml",
+      "OEBPS/style.css",
+      "mimetype"
+    ],
+    "mimetype": {
+      "content": "application/epub+zip",
+      "name": "mimetype",
+      "stored": true
+    },
+    "python_size_bytes": 2514,
+    "python_size_kb": 2.5,
+    "text_sha256": {
+      "META-INF/container.xml": "014cc1b89e997f98f48ec584da90b79eb9f5031cefa37df76074f37bb37a532a",
+      "OEBPS/content.opf": "0c9fc4d0beffb9608bc907a49a075e6366535e6ab8e8c5224864ee5eb46e4a5c",
+      "OEBPS/nav.xhtml": "7fee0409703ce7f2a3ba7da3259c4b16b606caf87327afa43e40fde1ee816ad7",
+      "OEBPS/page.xhtml": "d4706817e49d9ec7f58e1fa784893d9046d50786d7b1831e08e9ce4f2eaecc42",
+      "OEBPS/style.css": "35248db62e303905fd3153ac1c14c8223ef7c46b5b553af380850bb461ee7937"
+    }
+  }
+}

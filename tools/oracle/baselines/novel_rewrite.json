@@ -1,0 +1,3043 @@
+{
+ "schema": 1,
+ "created": "2026-12-18",
+ "generator": "tools/oracle/export_novel_rewrite.py",
+ "python_repo": "MangaResize (Python v1.4)",
+ "python_runtime": "Python 3.14.7 / Pillow 12.3.0",
+ "cases": {
+  "default": {
+   "screen_w": 1440,
+   "screen_h": 1920,
+   "column_w": 1300,
+   "rot_on": true,
+   "rot_dir": 1
+  },
+  "rotate_ccw": {
+   "screen_w": 1440,
+   "screen_h": 1920,
+   "column_w": 1300,
+   "rot_on": true,
+   "rot_dir": 2
+  },
+  "no_rotate": {
+   "screen_w": 1440,
+   "screen_h": 1920,
+   "column_w": 1300,
+   "rot_on": false,
+   "rot_dir": 1
+  },
+  "narrow_column": {
+   "screen_w": 1440,
+   "screen_h": 1920,
+   "column_w": 1000,
+   "rot_on": true,
+   "rot_dir": 1
+  },
+  "landscape": {
+   "screen_w": 1920,
+   "screen_h": 1440,
+   "column_w": 1300,
+   "rot_on": true,
+   "rot_dir": 1
+  }
+ },
+ "options": {
+  "filter": "spline",
+  "quality": 2,
+  "workers": 1,
+  "ffmpeg": null
+ },
+ "epubs": [
+  {
+   "id": "ep01_basic_novel",
+   "src": "fixtures/epubs/ep01_basic_novel.epub",
+   "cases": {
+    "default": {
+     "ok": true,
+     "msg": "完成",
+     "done": 2,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 0）· 图集页 0 · 混排页 1（内嵌图 1）· 封面 0 · 文字页 2 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0034770965576171875,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/icon.png",
+      "OEBPS/Images/ill.png",
+      "OEBPS/Images/mix_need.png",
+      "OEBPS/Text/ill.xhtml",
+      "OEBPS/Text/mixed.xhtml",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/Text/p2.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/ill.xhtml": "ca2035899fbe29197987fde1ef901da07216e4b83964eb9b10b90d286123e339",
+      "OEBPS/Text/mixed.xhtml": "f3c249ab2aa84bd1a7033eca3b65ad12dfddf723a36e7edc79070e00771da028",
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7",
+      "OEBPS/Text/p2.xhtml": "98a041372c0f5656ac45b7cb22cbba3aacdca9f085e43cdd5f45c71156376f57"
+     },
+     "image_dims": {
+      "OEBPS/Images/icon.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/ill.png": [
+       1440,
+       1920
+      ],
+      "OEBPS/Images/mix_need.png": [
+       1300,
+       1820
+      ]
+     }
+    },
+    "rotate_ccw": {
+     "ok": true,
+     "msg": "完成",
+     "done": 2,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 0）· 图集页 0 · 混排页 1（内嵌图 1）· 封面 0 · 文字页 2 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0034770965576171875,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/icon.png",
+      "OEBPS/Images/ill.png",
+      "OEBPS/Images/mix_need.png",
+      "OEBPS/Text/ill.xhtml",
+      "OEBPS/Text/mixed.xhtml",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/Text/p2.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/ill.xhtml": "ca2035899fbe29197987fde1ef901da07216e4b83964eb9b10b90d286123e339",
+      "OEBPS/Text/mixed.xhtml": "f3c249ab2aa84bd1a7033eca3b65ad12dfddf723a36e7edc79070e00771da028",
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7",
+      "OEBPS/Text/p2.xhtml": "98a041372c0f5656ac45b7cb22cbba3aacdca9f085e43cdd5f45c71156376f57"
+     },
+     "image_dims": {
+      "OEBPS/Images/icon.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/ill.png": [
+       1440,
+       1920
+      ],
+      "OEBPS/Images/mix_need.png": [
+       1300,
+       1820
+      ]
+     }
+    },
+    "no_rotate": {
+     "ok": true,
+     "msg": "完成",
+     "done": 2,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 0）· 图集页 0 · 混排页 1（内嵌图 1）· 封面 0 · 文字页 2 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0034770965576171875,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/icon.png",
+      "OEBPS/Images/ill.png",
+      "OEBPS/Images/mix_need.png",
+      "OEBPS/Text/ill.xhtml",
+      "OEBPS/Text/mixed.xhtml",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/Text/p2.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/ill.xhtml": "ca2035899fbe29197987fde1ef901da07216e4b83964eb9b10b90d286123e339",
+      "OEBPS/Text/mixed.xhtml": "f3c249ab2aa84bd1a7033eca3b65ad12dfddf723a36e7edc79070e00771da028",
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7",
+      "OEBPS/Text/p2.xhtml": "98a041372c0f5656ac45b7cb22cbba3aacdca9f085e43cdd5f45c71156376f57"
+     },
+     "image_dims": {
+      "OEBPS/Images/icon.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/ill.png": [
+       1440,
+       1920
+      ],
+      "OEBPS/Images/mix_need.png": [
+       1300,
+       1820
+      ]
+     }
+    },
+    "narrow_column": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 0）· 图集页 0 · 混排页 1（内嵌图 0）· 封面 0 · 文字页 2 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0033931732177734375,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/icon.png",
+      "OEBPS/Images/ill.png",
+      "OEBPS/Images/mix_need.png",
+      "OEBPS/Text/ill.xhtml",
+      "OEBPS/Text/mixed.xhtml",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/Text/p2.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/ill.xhtml": "ca2035899fbe29197987fde1ef901da07216e4b83964eb9b10b90d286123e339",
+      "OEBPS/Text/mixed.xhtml": "f3c249ab2aa84bd1a7033eca3b65ad12dfddf723a36e7edc79070e00771da028",
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7",
+      "OEBPS/Text/p2.xhtml": "98a041372c0f5656ac45b7cb22cbba3aacdca9f085e43cdd5f45c71156376f57"
+     },
+     "image_dims": {
+      "OEBPS/Images/icon.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/ill.png": [
+       1440,
+       1920
+      ],
+      "OEBPS/Images/mix_need.png": [
+       1000,
+       1400
+      ]
+     }
+    },
+    "landscape": {
+     "ok": true,
+     "msg": "完成",
+     "done": 2,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 0）· 图集页 0 · 混排页 1（内嵌图 1）· 封面 0 · 文字页 2 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.003387451171875,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/icon.png",
+      "OEBPS/Images/ill.png",
+      "OEBPS/Images/mix_need.png",
+      "OEBPS/Text/ill.xhtml",
+      "OEBPS/Text/mixed.xhtml",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/Text/p2.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/ill.xhtml": "d86e74faf7125584a1d535df620ba7afa77a5e7aa5a6945491e7d72799d64a76",
+      "OEBPS/Text/mixed.xhtml": "f3c249ab2aa84bd1a7033eca3b65ad12dfddf723a36e7edc79070e00771da028",
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7",
+      "OEBPS/Text/p2.xhtml": "98a041372c0f5656ac45b7cb22cbba3aacdca9f085e43cdd5f45c71156376f57"
+     },
+     "image_dims": {
+      "OEBPS/Images/icon.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/ill.png": [
+       1080,
+       1440
+      ],
+      "OEBPS/Images/mix_need.png": [
+       1300,
+       1820
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ep02_svg_image_only",
+   "src": "fixtures/epubs/ep02_svg_image_only.epub",
+   "cases": {
+    "default": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 1）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0014400482177734375,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/wide.png",
+      "OEBPS/Text/wide.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/wide.xhtml": "8f0792a47a881e1919f16e6f5b211bd7fdd4f69028df7f1ec4fb221f51bb87b1"
+     },
+     "image_dims": {
+      "OEBPS/Images/wide.png": [
+       960,
+       1920
+      ]
+     }
+    },
+    "rotate_ccw": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 1）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0014400482177734375,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/wide.png",
+      "OEBPS/Text/wide.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/wide.xhtml": "8f0792a47a881e1919f16e6f5b211bd7fdd4f69028df7f1ec4fb221f51bb87b1"
+     },
+     "image_dims": {
+      "OEBPS/Images/wide.png": [
+       960,
+       1920
+      ]
+     }
+    },
+    "no_rotate": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.001453399658203125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/wide.png",
+      "OEBPS/Text/wide.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/wide.xhtml": "30abf359dc15744b3e4872a284655e55f73b5f0ac172bd6d73112b70c971d912"
+     },
+     "image_dims": {
+      "OEBPS/Images/wide.png": [
+       1440,
+       720
+      ]
+     }
+    },
+    "narrow_column": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 1）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0014400482177734375,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/wide.png",
+      "OEBPS/Text/wide.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/wide.xhtml": "8f0792a47a881e1919f16e6f5b211bd7fdd4f69028df7f1ec4fb221f51bb87b1"
+     },
+     "image_dims": {
+      "OEBPS/Images/wide.png": [
+       960,
+       1920
+      ]
+     }
+    },
+    "landscape": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0015087127685546875,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/wide.png",
+      "OEBPS/Text/wide.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/wide.xhtml": "f7e09d0205b69ca9ee3b61ad70a49eb9fbcc81b853293a8c1df5db1f4704bf4a"
+     },
+     "image_dims": {
+      "OEBPS/Images/wide.png": [
+       1920,
+       960
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ep03_gallery_min_side",
+   "src": "fixtures/epubs/ep03_gallery_min_side.epub",
+   "cases": {
+    "default": {
+     "ok": true,
+     "msg": "完成",
+     "done": 3,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 1 · 混排页 0（内嵌图 3）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.00270843505859375,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/g1.png",
+      "OEBPS/Images/g2.png",
+      "OEBPS/Images/g3.png",
+      "OEBPS/Images/g4.png",
+      "OEBPS/Images/g5.png",
+      "OEBPS/Text/gallery.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/gallery.xhtml": "2b05e91c37d396c4c8f8abc38a581547239a785682c877257fdf07f40a35d32e"
+     },
+     "image_dims": {
+      "OEBPS/Images/g1.png": [
+       1440,
+       1920
+      ],
+      "OEBPS/Images/g2.png": [
+       960,
+       1920
+      ],
+      "OEBPS/Images/g3.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/g4.png": [
+       1280,
+       1920
+      ],
+      "OEBPS/Images/g5.png": [
+       399,
+       600
+      ]
+     }
+    },
+    "rotate_ccw": {
+     "ok": true,
+     "msg": "完成",
+     "done": 3,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 1 · 混排页 0（内嵌图 3）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.00270843505859375,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/g1.png",
+      "OEBPS/Images/g2.png",
+      "OEBPS/Images/g3.png",
+      "OEBPS/Images/g4.png",
+      "OEBPS/Images/g5.png",
+      "OEBPS/Text/gallery.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/gallery.xhtml": "2b05e91c37d396c4c8f8abc38a581547239a785682c877257fdf07f40a35d32e"
+     },
+     "image_dims": {
+      "OEBPS/Images/g1.png": [
+       1440,
+       1920
+      ],
+      "OEBPS/Images/g2.png": [
+       960,
+       1920
+      ],
+      "OEBPS/Images/g3.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/g4.png": [
+       1280,
+       1920
+      ],
+      "OEBPS/Images/g5.png": [
+       399,
+       600
+      ]
+     }
+    },
+    "no_rotate": {
+     "ok": true,
+     "msg": "完成",
+     "done": 3,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 1 · 混排页 0（内嵌图 3）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0027217864990234375,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/g1.png",
+      "OEBPS/Images/g2.png",
+      "OEBPS/Images/g3.png",
+      "OEBPS/Images/g4.png",
+      "OEBPS/Images/g5.png",
+      "OEBPS/Text/gallery.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/gallery.xhtml": "2b05e91c37d396c4c8f8abc38a581547239a785682c877257fdf07f40a35d32e"
+     },
+     "image_dims": {
+      "OEBPS/Images/g1.png": [
+       1440,
+       1920
+      ],
+      "OEBPS/Images/g2.png": [
+       1440,
+       720
+      ],
+      "OEBPS/Images/g3.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/g4.png": [
+       1280,
+       1920
+      ],
+      "OEBPS/Images/g5.png": [
+       399,
+       600
+      ]
+     }
+    },
+    "narrow_column": {
+     "ok": true,
+     "msg": "完成",
+     "done": 3,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 1 · 混排页 0（内嵌图 3）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.00270843505859375,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/g1.png",
+      "OEBPS/Images/g2.png",
+      "OEBPS/Images/g3.png",
+      "OEBPS/Images/g4.png",
+      "OEBPS/Images/g5.png",
+      "OEBPS/Text/gallery.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/gallery.xhtml": "2b05e91c37d396c4c8f8abc38a581547239a785682c877257fdf07f40a35d32e"
+     },
+     "image_dims": {
+      "OEBPS/Images/g1.png": [
+       1440,
+       1920
+      ],
+      "OEBPS/Images/g2.png": [
+       960,
+       1920
+      ],
+      "OEBPS/Images/g3.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/g4.png": [
+       1280,
+       1920
+      ],
+      "OEBPS/Images/g5.png": [
+       399,
+       600
+      ]
+     }
+    },
+    "landscape": {
+     "ok": true,
+     "msg": "完成",
+     "done": 3,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 1 · 混排页 0（内嵌图 3）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.002567291259765625,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/g1.png",
+      "OEBPS/Images/g2.png",
+      "OEBPS/Images/g3.png",
+      "OEBPS/Images/g4.png",
+      "OEBPS/Images/g5.png",
+      "OEBPS/Text/gallery.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/gallery.xhtml": "2b05e91c37d396c4c8f8abc38a581547239a785682c877257fdf07f40a35d32e"
+     },
+     "image_dims": {
+      "OEBPS/Images/g1.png": [
+       1080,
+       1440
+      ],
+      "OEBPS/Images/g2.png": [
+       1920,
+       960
+      ],
+      "OEBPS/Images/g3.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/g4.png": [
+       960,
+       1440
+      ],
+      "OEBPS/Images/g5.png": [
+       399,
+       600
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ep04_mixed_rules",
+   "src": "fixtures/epubs/ep04_mixed_rules.epub",
+   "cases": {
+    "default": {
+     "ok": true,
+     "msg": "完成",
+     "done": 2,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 0）· 图集页 0 · 混排页 1（内嵌图 1）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0030546188354492188,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/align.png",
+      "OEBPS/Images/icon.png",
+      "OEBPS/Images/photo.jpg",
+      "OEBPS/Images/wide.png",
+      "OEBPS/Text/ill.xhtml",
+      "OEBPS/Text/mixed.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/ill.xhtml": "8718c7c284cc1393de39f5e072c99b97ade2a0c7d835f75a173c8da561570936",
+      "OEBPS/Text/mixed.xhtml": "ec6682bc7c919424fb9e355de08d1165989bc0178364060465167071df76f057"
+     },
+     "image_dims": {
+      "OEBPS/Images/align.png": [
+       1300,
+       1000
+      ],
+      "OEBPS/Images/icon.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/photo.jpg": [
+       1440,
+       1920
+      ],
+      "OEBPS/Images/wide.png": [
+       1300,
+       650
+      ]
+     }
+    },
+    "rotate_ccw": {
+     "ok": true,
+     "msg": "完成",
+     "done": 2,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 0）· 图集页 0 · 混排页 1（内嵌图 1）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0030546188354492188,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/align.png",
+      "OEBPS/Images/icon.png",
+      "OEBPS/Images/photo.jpg",
+      "OEBPS/Images/wide.png",
+      "OEBPS/Text/ill.xhtml",
+      "OEBPS/Text/mixed.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/ill.xhtml": "8718c7c284cc1393de39f5e072c99b97ade2a0c7d835f75a173c8da561570936",
+      "OEBPS/Text/mixed.xhtml": "ec6682bc7c919424fb9e355de08d1165989bc0178364060465167071df76f057"
+     },
+     "image_dims": {
+      "OEBPS/Images/align.png": [
+       1300,
+       1000
+      ],
+      "OEBPS/Images/icon.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/photo.jpg": [
+       1440,
+       1920
+      ],
+      "OEBPS/Images/wide.png": [
+       1300,
+       650
+      ]
+     }
+    },
+    "no_rotate": {
+     "ok": true,
+     "msg": "完成",
+     "done": 2,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 0）· 图集页 0 · 混排页 1（内嵌图 1）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0030546188354492188,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/align.png",
+      "OEBPS/Images/icon.png",
+      "OEBPS/Images/photo.jpg",
+      "OEBPS/Images/wide.png",
+      "OEBPS/Text/ill.xhtml",
+      "OEBPS/Text/mixed.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/ill.xhtml": "8718c7c284cc1393de39f5e072c99b97ade2a0c7d835f75a173c8da561570936",
+      "OEBPS/Text/mixed.xhtml": "ec6682bc7c919424fb9e355de08d1165989bc0178364060465167071df76f057"
+     },
+     "image_dims": {
+      "OEBPS/Images/align.png": [
+       1300,
+       1000
+      ],
+      "OEBPS/Images/icon.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/photo.jpg": [
+       1440,
+       1920
+      ],
+      "OEBPS/Images/wide.png": [
+       1300,
+       650
+      ]
+     }
+    },
+    "narrow_column": {
+     "ok": true,
+     "msg": "完成",
+     "done": 3,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 0）· 图集页 0 · 混排页 1（内嵌图 2）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0029878616333007812,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/align.png",
+      "OEBPS/Images/icon.png",
+      "OEBPS/Images/photo.jpg",
+      "OEBPS/Images/wide.png",
+      "OEBPS/Text/ill.xhtml",
+      "OEBPS/Text/mixed.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/ill.xhtml": "8718c7c284cc1393de39f5e072c99b97ade2a0c7d835f75a173c8da561570936",
+      "OEBPS/Text/mixed.xhtml": "ec6682bc7c919424fb9e355de08d1165989bc0178364060465167071df76f057"
+     },
+     "image_dims": {
+      "OEBPS/Images/align.png": [
+       1000,
+       769
+      ],
+      "OEBPS/Images/icon.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/photo.jpg": [
+       1440,
+       1920
+      ],
+      "OEBPS/Images/wide.png": [
+       1000,
+       500
+      ]
+     }
+    },
+    "landscape": {
+     "ok": true,
+     "msg": "完成",
+     "done": 2,
+     "skipped": 0,
+     "logs": [
+      "      插图页 1（旋转 0）· 图集页 0 · 混排页 1（内嵌图 1）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.003032684326171875,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/align.png",
+      "OEBPS/Images/icon.png",
+      "OEBPS/Images/photo.jpg",
+      "OEBPS/Images/wide.png",
+      "OEBPS/Text/ill.xhtml",
+      "OEBPS/Text/mixed.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/ill.xhtml": "ea966ff857b1d03efe1d23afb44a5b9e5e7f6e91460aa8f1cd6bd78dd0f03a4e",
+      "OEBPS/Text/mixed.xhtml": "ec6682bc7c919424fb9e355de08d1165989bc0178364060465167071df76f057"
+     },
+     "image_dims": {
+      "OEBPS/Images/align.png": [
+       1300,
+       1000
+      ],
+      "OEBPS/Images/icon.png": [
+       120,
+       160
+      ],
+      "OEBPS/Images/photo.jpg": [
+       1080,
+       1440
+      ],
+      "OEBPS/Images/wide.png": [
+       1300,
+       650
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ep05_case_percent",
+   "src": "fixtures/epubs/ep05_case_percent.epub",
+   "cases": {
+    "default": {
+     "ok": true,
+     "msg": "完成",
+     "done": 2,
+     "skipped": 0,
+     "logs": [
+      "      插图页 2（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0023488998413085938,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Text/case.xhtml",
+      "OEBPS/Text/pct.xhtml",
+      "OEBPS/content.opf",
+      "OEBPS/images/COVER.JPG",
+      "OEBPS/images/初音.png",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/case.xhtml": "b54e89444a414c532cb31cf08dd614bb3bcce6a6fdd77591f249ad8cd1f249fb",
+      "OEBPS/Text/pct.xhtml": "60e35bd78bd804ec97571d548fb2138192b51dcb8fca8aeb9779bf588c2b3353"
+     },
+     "image_dims": {
+      "OEBPS/images/COVER.JPG": [
+       1344,
+       1920
+      ],
+      "OEBPS/images/初音.png": [
+       1440,
+       1920
+      ]
+     }
+    },
+    "rotate_ccw": {
+     "ok": true,
+     "msg": "完成",
+     "done": 2,
+     "skipped": 0,
+     "logs": [
+      "      插图页 2（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0023488998413085938,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Text/case.xhtml",
+      "OEBPS/Text/pct.xhtml",
+      "OEBPS/content.opf",
+      "OEBPS/images/COVER.JPG",
+      "OEBPS/images/初音.png",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/case.xhtml": "b54e89444a414c532cb31cf08dd614bb3bcce6a6fdd77591f249ad8cd1f249fb",
+      "OEBPS/Text/pct.xhtml": "60e35bd78bd804ec97571d548fb2138192b51dcb8fca8aeb9779bf588c2b3353"
+     },
+     "image_dims": {
+      "OEBPS/images/COVER.JPG": [
+       1344,
+       1920
+      ],
+      "OEBPS/images/初音.png": [
+       1440,
+       1920
+      ]
+     }
+    },
+    "no_rotate": {
+     "ok": true,
+     "msg": "完成",
+     "done": 2,
+     "skipped": 0,
+     "logs": [
+      "      插图页 2（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0023488998413085938,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Text/case.xhtml",
+      "OEBPS/Text/pct.xhtml",
+      "OEBPS/content.opf",
+      "OEBPS/images/COVER.JPG",
+      "OEBPS/images/初音.png",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/case.xhtml": "b54e89444a414c532cb31cf08dd614bb3bcce6a6fdd77591f249ad8cd1f249fb",
+      "OEBPS/Text/pct.xhtml": "60e35bd78bd804ec97571d548fb2138192b51dcb8fca8aeb9779bf588c2b3353"
+     },
+     "image_dims": {
+      "OEBPS/images/COVER.JPG": [
+       1344,
+       1920
+      ],
+      "OEBPS/images/初音.png": [
+       1440,
+       1920
+      ]
+     }
+    },
+    "narrow_column": {
+     "ok": true,
+     "msg": "完成",
+     "done": 2,
+     "skipped": 0,
+     "logs": [
+      "      插图页 2（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0023488998413085938,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Text/case.xhtml",
+      "OEBPS/Text/pct.xhtml",
+      "OEBPS/content.opf",
+      "OEBPS/images/COVER.JPG",
+      "OEBPS/images/初音.png",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/case.xhtml": "b54e89444a414c532cb31cf08dd614bb3bcce6a6fdd77591f249ad8cd1f249fb",
+      "OEBPS/Text/pct.xhtml": "60e35bd78bd804ec97571d548fb2138192b51dcb8fca8aeb9779bf588c2b3353"
+     },
+     "image_dims": {
+      "OEBPS/images/COVER.JPG": [
+       1344,
+       1920
+      ],
+      "OEBPS/images/初音.png": [
+       1440,
+       1920
+      ]
+     }
+    },
+    "landscape": {
+     "ok": true,
+     "msg": "完成",
+     "done": 2,
+     "skipped": 0,
+     "logs": [
+      "      插图页 2（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0022401809692382812,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Text/case.xhtml",
+      "OEBPS/Text/pct.xhtml",
+      "OEBPS/content.opf",
+      "OEBPS/images/COVER.JPG",
+      "OEBPS/images/初音.png",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/case.xhtml": "b54e89444a414c532cb31cf08dd614bb3bcce6a6fdd77591f249ad8cd1f249fb",
+      "OEBPS/Text/pct.xhtml": "60e35bd78bd804ec97571d548fb2138192b51dcb8fca8aeb9779bf588c2b3353"
+     },
+     "image_dims": {
+      "OEBPS/images/COVER.JPG": [
+       1008,
+       1440
+      ],
+      "OEBPS/images/初音.png": [
+       1080,
+       1440
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ep06_opf_cover_meta",
+   "src": "fixtures/epubs/ep06_opf_cover_meta.epub",
+   "cases": {
+    "default": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 1 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0015764236450195312,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/cover.jpg",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/cover.jpg": [
+       1344,
+       1920
+      ]
+     }
+    },
+    "rotate_ccw": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 1 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0015764236450195312,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/cover.jpg",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/cover.jpg": [
+       1344,
+       1920
+      ]
+     }
+    },
+    "no_rotate": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 1 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0015764236450195312,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/cover.jpg",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/cover.jpg": [
+       1344,
+       1920
+      ]
+     }
+    },
+    "narrow_column": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 1 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0015764236450195312,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/cover.jpg",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/cover.jpg": [
+       1344,
+       1920
+      ]
+     }
+    },
+    "landscape": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 1 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0015573501586914062,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/cover.jpg",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/cover.jpg": [
+       1008,
+       1440
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ep07_opf_cover_prop",
+   "src": "fixtures/epubs/ep07_opf_cover_prop.epub",
+   "cases": {
+    "default": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 1 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0016183853149414062,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/cover2.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/cover2.png": [
+       1440,
+       1920
+      ]
+     }
+    },
+    "rotate_ccw": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 1 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0016183853149414062,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/cover2.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/cover2.png": [
+       1440,
+       1920
+      ]
+     }
+    },
+    "no_rotate": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 1 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0016183853149414062,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/cover2.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/cover2.png": [
+       1440,
+       1920
+      ]
+     }
+    },
+    "narrow_column": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 1 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0016183853149414062,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/cover2.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/cover2.png": [
+       1440,
+       1920
+      ]
+     }
+    },
+    "landscape": {
+     "ok": true,
+     "msg": "完成",
+     "done": 1,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 1 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0015287399291992188,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/cover2.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/cover2.png": [
+       1080,
+       1440
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ep08_unrecognized_and_junk",
+   "src": "fixtures/epubs/ep08_unrecognized_and_junk.epub",
+   "cases": {
+    "default": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.003192901611328125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/._orphan2.webp",
+      "OEBPS/Images/orphan1.gif",
+      "OEBPS/Images/orphan2.webp",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "__MACOSX/._orphan1.gif",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/._orphan2.webp": null,
+      "OEBPS/Images/orphan1.gif": [
+       640,
+       960
+      ],
+      "OEBPS/Images/orphan2.webp": [
+       500,
+       800
+      ],
+      "__MACOSX/._orphan1.gif": null
+     }
+    },
+    "rotate_ccw": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.003192901611328125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/._orphan2.webp",
+      "OEBPS/Images/orphan1.gif",
+      "OEBPS/Images/orphan2.webp",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "__MACOSX/._orphan1.gif",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/._orphan2.webp": null,
+      "OEBPS/Images/orphan1.gif": [
+       640,
+       960
+      ],
+      "OEBPS/Images/orphan2.webp": [
+       500,
+       800
+      ],
+      "__MACOSX/._orphan1.gif": null
+     }
+    },
+    "no_rotate": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.003192901611328125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/._orphan2.webp",
+      "OEBPS/Images/orphan1.gif",
+      "OEBPS/Images/orphan2.webp",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "__MACOSX/._orphan1.gif",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/._orphan2.webp": null,
+      "OEBPS/Images/orphan1.gif": [
+       640,
+       960
+      ],
+      "OEBPS/Images/orphan2.webp": [
+       500,
+       800
+      ],
+      "__MACOSX/._orphan1.gif": null
+     }
+    },
+    "narrow_column": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.003192901611328125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/._orphan2.webp",
+      "OEBPS/Images/orphan1.gif",
+      "OEBPS/Images/orphan2.webp",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "__MACOSX/._orphan1.gif",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/._orphan2.webp": null,
+      "OEBPS/Images/orphan1.gif": [
+       640,
+       960
+      ],
+      "OEBPS/Images/orphan2.webp": [
+       500,
+       800
+      ],
+      "__MACOSX/._orphan1.gif": null
+     }
+    },
+    "landscape": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.003192901611328125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/._orphan2.webp",
+      "OEBPS/Images/orphan1.gif",
+      "OEBPS/Images/orphan2.webp",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "__MACOSX/._orphan1.gif",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/._orphan2.webp": null,
+      "OEBPS/Images/orphan1.gif": [
+       640,
+       960
+      ],
+      "OEBPS/Images/orphan2.webp": [
+       500,
+       800
+      ],
+      "__MACOSX/._orphan1.gif": null
+     }
+    }
+   }
+  },
+  {
+   "id": "ep09_comic_mixed",
+   "src": "fixtures/epubs/ep09_comic_mixed.epub",
+   "cases": {
+    "default": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.00202178955078125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/a.png",
+      "OEBPS/Images/b.png",
+      "OEBPS/Images/c.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/a.png": [
+       900,
+       1200
+      ],
+      "OEBPS/Images/b.png": [
+       1000,
+       1400
+      ],
+      "OEBPS/Images/c.png": [
+       1200,
+       600
+      ]
+     }
+    },
+    "rotate_ccw": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.00202178955078125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/a.png",
+      "OEBPS/Images/b.png",
+      "OEBPS/Images/c.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/a.png": [
+       900,
+       1200
+      ],
+      "OEBPS/Images/b.png": [
+       1000,
+       1400
+      ],
+      "OEBPS/Images/c.png": [
+       1200,
+       600
+      ]
+     }
+    },
+    "no_rotate": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.00202178955078125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/a.png",
+      "OEBPS/Images/b.png",
+      "OEBPS/Images/c.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/a.png": [
+       900,
+       1200
+      ],
+      "OEBPS/Images/b.png": [
+       1000,
+       1400
+      ],
+      "OEBPS/Images/c.png": [
+       1200,
+       600
+      ]
+     }
+    },
+    "narrow_column": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.00202178955078125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/a.png",
+      "OEBPS/Images/b.png",
+      "OEBPS/Images/c.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/a.png": [
+       900,
+       1200
+      ],
+      "OEBPS/Images/b.png": [
+       1000,
+       1400
+      ],
+      "OEBPS/Images/c.png": [
+       1200,
+       600
+      ]
+     }
+    },
+    "landscape": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.00202178955078125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/a.png",
+      "OEBPS/Images/b.png",
+      "OEBPS/Images/c.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/a.png": [
+       900,
+       1200
+      ],
+      "OEBPS/Images/b.png": [
+       1000,
+       1400
+      ],
+      "OEBPS/Images/c.png": [
+       1200,
+       600
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ep10_comic_point",
+   "src": "fixtures/epubs/ep10_comic_point.epub",
+   "cases": {
+    "default": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0014514923095703125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/exact.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/exact.png": [
+       1440,
+       1920
+      ]
+     }
+    },
+    "rotate_ccw": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0014514923095703125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/exact.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/exact.png": [
+       1440,
+       1920
+      ]
+     }
+    },
+    "no_rotate": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0014514923095703125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/exact.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/exact.png": [
+       1440,
+       1920
+      ]
+     }
+    },
+    "narrow_column": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0014514923095703125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/exact.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/exact.png": [
+       1440,
+       1920
+      ]
+     }
+    },
+    "landscape": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0014514923095703125,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/exact.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {
+      "OEBPS/Images/exact.png": [
+       1440,
+       1920
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ep11_comic_text",
+   "src": "fixtures/epubs/ep11_comic_text.epub",
+   "cases": {
+    "default": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0013341903686523438,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/ill.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "c01820376028090402b7dc36340a3cfba7cbbe61bb45d5244dfe6e40f3f0d743"
+     },
+     "image_dims": {
+      "OEBPS/Images/ill.png": [
+       600,
+       800
+      ]
+     }
+    },
+    "rotate_ccw": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0013341903686523438,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/ill.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "c01820376028090402b7dc36340a3cfba7cbbe61bb45d5244dfe6e40f3f0d743"
+     },
+     "image_dims": {
+      "OEBPS/Images/ill.png": [
+       600,
+       800
+      ]
+     }
+    },
+    "no_rotate": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0013341903686523438,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/ill.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "c01820376028090402b7dc36340a3cfba7cbbe61bb45d5244dfe6e40f3f0d743"
+     },
+     "image_dims": {
+      "OEBPS/Images/ill.png": [
+       600,
+       800
+      ]
+     }
+    },
+    "narrow_column": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0013341903686523438,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/ill.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "c01820376028090402b7dc36340a3cfba7cbbe61bb45d5244dfe6e40f3f0d743"
+     },
+     "image_dims": {
+      "OEBPS/Images/ill.png": [
+       600,
+       800
+      ]
+     }
+    },
+    "landscape": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0013341903686523438,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Images/ill.png",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "c01820376028090402b7dc36340a3cfba7cbbe61bb45d5244dfe6e40f3f0d743"
+     },
+     "image_dims": {
+      "OEBPS/Images/ill.png": [
+       600,
+       800
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ep12_no_images",
+   "src": "fixtures/epubs/ep12_no_images.epub",
+   "cases": {
+    "default": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0011491775512695312,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {}
+    },
+    "rotate_ccw": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0011491775512695312,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {}
+    },
+    "no_rotate": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0011491775512695312,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {}
+    },
+    "narrow_column": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0011491775512695312,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {}
+    },
+    "landscape": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0011491775512695312,
+     "entries": [
+      "META-INF/container.xml",
+      "OEBPS/Text/p1.xhtml",
+      "OEBPS/content.opf",
+      "mimetype"
+     ],
+     "text_sha256": {
+      "OEBPS/Text/p1.xhtml": "20320dd872c6f81fc3a1d9fbe3121b9196e2010ebd19fe8d90193c180182caf7"
+     },
+     "image_dims": {}
+    }
+   }
+  },
+  {
+   "id": "ep13_truncated",
+   "src": "fixtures/epubs/ep13_truncated.epub",
+   "cases": {
+    "default": {
+     "ok": false,
+     "msg": "处理失败：File is not a zip file",
+     "done": 0,
+     "skipped": 0,
+     "logs": []
+    },
+    "rotate_ccw": {
+     "ok": false,
+     "msg": "处理失败：File is not a zip file",
+     "done": 0,
+     "skipped": 0,
+     "logs": []
+    },
+    "no_rotate": {
+     "ok": false,
+     "msg": "处理失败：File is not a zip file",
+     "done": 0,
+     "skipped": 0,
+     "logs": []
+    },
+    "narrow_column": {
+     "ok": false,
+     "msg": "处理失败：File is not a zip file",
+     "done": 0,
+     "skipped": 0,
+     "logs": []
+    },
+    "landscape": {
+     "ok": false,
+     "msg": "处理失败：File is not a zip file",
+     "done": 0,
+     "skipped": 0,
+     "logs": []
+    }
+   }
+  },
+  {
+   "id": "ep14_not_zip",
+   "src": "fixtures/epubs/ep14_not_zip.epub",
+   "cases": {
+    "default": {
+     "ok": false,
+     "msg": "处理失败：File is not a zip file",
+     "done": 0,
+     "skipped": 0,
+     "logs": []
+    },
+    "rotate_ccw": {
+     "ok": false,
+     "msg": "处理失败：File is not a zip file",
+     "done": 0,
+     "skipped": 0,
+     "logs": []
+    },
+    "no_rotate": {
+     "ok": false,
+     "msg": "处理失败：File is not a zip file",
+     "done": 0,
+     "skipped": 0,
+     "logs": []
+    },
+    "narrow_column": {
+     "ok": false,
+     "msg": "处理失败：File is not a zip file",
+     "done": 0,
+     "skipped": 0,
+     "logs": []
+    },
+    "landscape": {
+     "ok": false,
+     "msg": "处理失败：File is not a zip file",
+     "done": 0,
+     "skipped": 0,
+     "logs": []
+    }
+   }
+  },
+  {
+   "id": "ep15_empty_zip",
+   "src": "fixtures/epubs/ep15_empty_zip.epub",
+   "cases": {
+    "default": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0001277923583984375,
+     "entries": [
+      "mimetype"
+     ],
+     "text_sha256": {},
+     "image_dims": {}
+    },
+    "rotate_ccw": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0001277923583984375,
+     "entries": [
+      "mimetype"
+     ],
+     "text_sha256": {},
+     "image_dims": {}
+    },
+    "no_rotate": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0001277923583984375,
+     "entries": [
+      "mimetype"
+     ],
+     "text_sha256": {},
+     "image_dims": {}
+    },
+    "narrow_column": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0001277923583984375,
+     "entries": [
+      "mimetype"
+     ],
+     "text_sha256": {},
+     "image_dims": {}
+    },
+    "landscape": {
+     "ok": true,
+     "msg": "已适配，无需处理",
+     "done": 0,
+     "skipped": 0,
+     "logs": [
+      "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 0 · 跳过小图 0"
+     ],
+     "python_size_mb": 0.0001277923583984375,
+     "entries": [
+      "mimetype"
+     ],
+     "text_sha256": {},
+     "image_dims": {}
+    }
+   }
+  }
+ ],
+ "real_books": [
+  {
+   "category": "01_轻小说_常规",
+   "file": "01_轻小说_常规/魔女之旅 短篇集.epub",
+   "case": "default",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 1（内嵌图 0）· 封面 0 · 文字页 24 · 跳过小图 0"
+    ],
+    "python_size_mb": 0.3044757843017578,
+    "entries": [
+     "META-INF/calibre_bookmarks.txt",
+     "META-INF/container.xml",
+     "OEBPS/Images/Cover.jpg",
+     "OEBPS/Styles/styles.css",
+     "OEBPS/Text/Chapter_0.xhtml",
+     "OEBPS/Text/Chapter_1.xhtml",
+     "OEBPS/Text/Chapter_10.xhtml",
+     "OEBPS/Text/Chapter_11.xhtml",
+     "OEBPS/Text/Chapter_12.xhtml",
+     "OEBPS/Text/Chapter_13.xhtml",
+     "OEBPS/Text/Chapter_14.xhtml",
+     "OEBPS/Text/Chapter_15.xhtml",
+     "OEBPS/Text/Chapter_16.xhtml",
+     "OEBPS/Text/Chapter_17.xhtml",
+     "OEBPS/Text/Chapter_18.xhtml",
+     "OEBPS/Text/Chapter_19.xhtml",
+     "OEBPS/Text/Chapter_2.xhtml",
+     "OEBPS/Text/Chapter_20.xhtml",
+     "OEBPS/Text/Chapter_3.xhtml",
+     "OEBPS/Text/Chapter_4.xhtml",
+     "OEBPS/Text/Chapter_5.xhtml",
+     "OEBPS/Text/Chapter_6.xhtml",
+     "OEBPS/Text/Chapter_7.xhtml",
+     "OEBPS/Text/Chapter_8.xhtml",
+     "OEBPS/Text/Chapter_9.xhtml",
+     "OEBPS/Text/CoverPage.xhtml",
+     "OEBPS/Text/Summary.xhtml",
+     "OEBPS/Text/contents.xhtml",
+     "OEBPS/Text/message.xhtml",
+     "OEBPS/Text/title.xhtml",
+     "OEBPS/content.opf",
+     "OEBPS/toc.ncx",
+     "mimetype"
+    ],
+    "text_sha256": {
+     "OEBPS/Styles/styles.css": "4dbf8edea87498a198b6183f759344ee6b2ede717c4b8dde5cd89113dc25868c",
+     "OEBPS/Text/Chapter_0.xhtml": "dce532f1e081f60e6f781f1fd6135c20688d78deb83a6dd2f3c13fc50c49ff0f",
+     "OEBPS/Text/Chapter_1.xhtml": "f33af13ed52abc1b966c3a38552373f574c76e1531f47ca974892b123dfb08ed",
+     "OEBPS/Text/Chapter_10.xhtml": "709b2ec1e1289801ef56f673ba24717bb39c94f921f4ae722ac5ebff1c6a34e8",
+     "OEBPS/Text/Chapter_11.xhtml": "aeee88188486653068da2401f42e727ecff01cf11d5e11a1fded2eba0bf84c50",
+     "OEBPS/Text/Chapter_12.xhtml": "b68d08703bc2dceb2368f893ee8cfb5444e54b836b538723857f094932b92a72",
+     "OEBPS/Text/Chapter_13.xhtml": "d6cd26727da412bae8c0aae045bfff0368817353319ae1cc6ce183494918cc1d",
+     "OEBPS/Text/Chapter_14.xhtml": "0bd1eed6f0d1c8e74dcc96a76d0d7fc0f3f94758a01762c7e1569d69853b35a2",
+     "OEBPS/Text/Chapter_15.xhtml": "0b7c41ca37586652f89d7610fe17ea3360c2c2557a5053a5d571711ec5476b53",
+     "OEBPS/Text/Chapter_16.xhtml": "d522827d71311a4fda46071dfd08530f943c1911975fdaee667be5626de81034",
+     "OEBPS/Text/Chapter_17.xhtml": "ba5714addbf77b447efe117c8f898bd823bb89b878703ef90a836749140cccc3",
+     "OEBPS/Text/Chapter_18.xhtml": "e425ecb7453ae65c4f34af1eae810c106b17a8cb7a7d9943a2ceca887a0e4d96",
+     "OEBPS/Text/Chapter_19.xhtml": "b3cf2996f10afd86b2cf44edbdde1ad3526edf81e20914cbc21e3a0ed8c95304",
+     "OEBPS/Text/Chapter_2.xhtml": "f3d51f0ad2f9ffe23f95c5c50639117c86d5fbceef39260bdc8c14f1d9ea90dd",
+     "OEBPS/Text/Chapter_20.xhtml": "4e850bda0e036b031b1509d3f933468d7adc9438d5394502e92bde7feb29facb",
+     "OEBPS/Text/Chapter_3.xhtml": "25661b42af2e868bce5247cc00f2dafb09629e73733cdb3a3eb8c3f3ac25f907",
+     "OEBPS/Text/Chapter_4.xhtml": "263013497b14b85a7e2c84822c7322d843afdeaf1aac4b8ff3fce9c0c4b76e6d",
+     "OEBPS/Text/Chapter_5.xhtml": "55ffe064e73142867d30027fb8d9bcefb2930b30505b1e6212ea92a3a2812718",
+     "OEBPS/Text/Chapter_6.xhtml": "7340ea1d1f1997384bdac0714b02b90c7d787bce6e6f8255c5f59e8b0a89e7aa",
+     "OEBPS/Text/Chapter_7.xhtml": "6a79c5887cc4ee6d1bb87eafc4ef7080fdabf7e02a75deeaf40f0937b4d7d474",
+     "OEBPS/Text/Chapter_8.xhtml": "73df5eacb02a3be85b2dbd8151b894dac0083aaec83f42c436f3a977e1e853a6",
+     "OEBPS/Text/Chapter_9.xhtml": "9554230b9bf2d4ddd1bd76969251ae70813e27a1b5e9f13d81a8bc4472bb5547",
+     "OEBPS/Text/CoverPage.xhtml": "b88e7d7604a348b03f8a5f40752cd3f763335d7b26603c2e38887eef39233f6a",
+     "OEBPS/Text/Summary.xhtml": "08da8ad067c91e80818f4692d2c13c531cf20d28c304d4ada1784ef83bb089b0",
+     "OEBPS/Text/contents.xhtml": "ead81605dc4b82f3b19cab926cfe9dc69a064d3324e802e9729769fc8ebfb36e",
+     "OEBPS/Text/message.xhtml": "1347990295aaf6411fbf00a3eaffe0d3004c2b8b151b3be72ad9c8eebcb5f823",
+     "OEBPS/Text/title.xhtml": "633518274e82d1269e2fc86ec5390217a757c3429c2b6737e510499b8697e0af"
+    },
+    "image_dims": {
+     "OEBPS/Images/Cover.jpg": [
+      1440,
+      1920
+     ]
+    }
+   }
+  },
+  {
+   "category": "02_轻小说_SVG插图",
+   "file": "02_轻小说_SVG插图/放学后，到异世界咖啡厅喝杯咖啡 完结纪念短篇.epub",
+   "case": "default",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+    ],
+    "python_size_mb": 0.1554412841796875,
+    "entries": [
+     "META-INF/container.xml",
+     "content.opf",
+     "cover.jpeg",
+     "index.html",
+     "mimetype",
+     "page_styles.css",
+     "stylesheet.css",
+     "titlepage.xhtml",
+     "toc.ncx"
+    ],
+    "text_sha256": {
+     "index.html": "064d87428fb042b56aab9c400034615976dcf90b0a36e3ccf322a711d2aebdc5",
+     "page_styles.css": "cd25dd478221b3e7d68afdf7bd31ddb22bdabe0f1ab5a8a5acd7d216ca3d07d2",
+     "stylesheet.css": "6831a0a5447bf99ad10d1b8262ac38a7bf73c88b1862b79aed1142a093607b82",
+     "titlepage.xhtml": "3e8871a35eeb718f5f145a51ecce22721a94d736123981f63ddcd203e21d012a"
+    },
+    "image_dims": {
+     "cover.jpeg": [
+      1440,
+      1920
+     ]
+    }
+   }
+  },
+  {
+   "category": "04_轻小说_混排密集",
+   "file": "04_轻小说_混排密集/GAMERS电玩咖！动画放送纪念推特连载小说.epub",
+   "case": "default",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      插图页 0（旋转 0）· 图集页 0 · 混排页 34（内嵌图 0）· 封面 1 · 文字页 4 · 跳过小图 0"
+    ],
+    "python_size_mb": 1.865208625793457,
+    "entries": [
+     "META-INF/container.xml",
+     "OEBPS/Images/01.jpg",
+     "OEBPS/Images/02.jpg",
+     "OEBPS/Images/03.jpg",
+     "OEBPS/Images/04.jpg",
+     "OEBPS/Images/05.jpg",
+     "OEBPS/Images/06.jpg",
+     "OEBPS/Images/07.jpg",
+     "OEBPS/Images/08.jpg",
+     "OEBPS/Images/09.jpg",
+     "OEBPS/Images/10.jpg",
+     "OEBPS/Images/11.jpg",
+     "OEBPS/Images/12.jpg",
+     "OEBPS/Images/13.jpg",
+     "OEBPS/Images/14.jpg",
+     "OEBPS/Images/15.jpg",
+     "OEBPS/Images/16.jpg",
+     "OEBPS/Images/17.jpg",
+     "OEBPS/Images/18.jpg",
+     "OEBPS/Images/19.jpg",
+     "OEBPS/Images/20.jpg",
+     "OEBPS/Images/21.jpg",
+     "OEBPS/Images/22.jpg",
+     "OEBPS/Images/23.jpg",
+     "OEBPS/Images/24.jpg",
+     "OEBPS/Images/25.jpg",
+     "OEBPS/Images/26.jpg",
+     "OEBPS/Images/27.jpg",
+     "OEBPS/Images/28.jpg",
+     "OEBPS/Images/29.jpg",
+     "OEBPS/Images/30.jpg",
+     "OEBPS/Images/31.jpg",
+     "OEBPS/Images/32.jpg",
+     "OEBPS/Images/33.jpg",
+     "OEBPS/Images/34.jpg",
+     "OEBPS/OEBPS/cover.jpg",
+     "OEBPS/Styles/style.css",
+     "OEBPS/Text/Section001.xhtml",
+     "OEBPS/Text/Section002.xhtml",
+     "OEBPS/Text/Section003.xhtml",
+     "OEBPS/Text/Section004.xhtml",
+     "OEBPS/Text/Section005.xhtml",
+     "OEBPS/Text/Section006.xhtml",
+     "OEBPS/Text/Section007.xhtml",
+     "OEBPS/Text/Section008.xhtml",
+     "OEBPS/Text/Section009.xhtml",
+     "OEBPS/Text/Section010.xhtml",
+     "OEBPS/Text/Section011.xhtml",
+     "OEBPS/Text/Section012.xhtml",
+     "OEBPS/Text/Section013.xhtml",
+     "OEBPS/Text/Section014.xhtml",
+     "OEBPS/Text/Section015.xhtml",
+     "OEBPS/Text/Section016.xhtml",
+     "OEBPS/Text/Section017.xhtml",
+     "OEBPS/Text/Section018.xhtml",
+     "OEBPS/Text/Section019.xhtml",
+     "OEBPS/Text/Section020.xhtml",
+     "OEBPS/Text/Section021.xhtml",
+     "OEBPS/Text/Section022.xhtml",
+     "OEBPS/Text/Section023.xhtml",
+     "OEBPS/Text/Section024.xhtml",
+     "OEBPS/Text/Section025.xhtml",
+     "OEBPS/Text/Section026.xhtml",
+     "OEBPS/Text/Section027.xhtml",
+     "OEBPS/Text/Section028.xhtml",
+     "OEBPS/Text/Section029.xhtml",
+     "OEBPS/Text/Section030.xhtml",
+     "OEBPS/Text/Section031.xhtml",
+     "OEBPS/Text/Section032.xhtml",
+     "OEBPS/Text/Section033.xhtml",
+     "OEBPS/Text/Section034-1.xhtml",
+     "OEBPS/Text/Section034-2.xhtml",
+     "OEBPS/Text/contents.xhtml",
+     "OEBPS/Text/message.xhtml",
+     "OEBPS/Text/title.xhtml",
+     "OEBPS/content.opf",
+     "OEBPS/toc.ncx",
+     "mimetype"
+    ],
+    "text_sha256": {
+     "OEBPS/Styles/style.css": "aa08595341f14507e52f325a56ffe4f4f75f189660677f4ac296657e7007239c",
+     "OEBPS/Text/Section001.xhtml": "2d78ecc866cfc933f54a47645761d1f888390d303791492966be27e81c9065b8",
+     "OEBPS/Text/Section002.xhtml": "98cea726445af988cec1404add615a211c8a1e5951ee77217b5441597b31f04f",
+     "OEBPS/Text/Section003.xhtml": "4ff6e62a298f1246ec44774a4815928eeeb9489c831a1aa0caaf057d68059a0a",
+     "OEBPS/Text/Section004.xhtml": "e16ee326d7d1ca482a9c6c4d53d2c8f9f48b5e5c63098c5c9fdc43f31e6af4ed",
+     "OEBPS/Text/Section005.xhtml": "80ccf8531af0e8f671d555750102eb8fde4d76875849277be1b15f90f21a5297",
+     "OEBPS/Text/Section006.xhtml": "1c17b16df8ee440f357f8b6f7daff5166af7ec68ae1ac74e82eca2f3087afb8e",
+     "OEBPS/Text/Section007.xhtml": "159638fe0d075073d3951bb7bb8381afd79eaffc1f9afc6b463d5142bf18b6d2",
+     "OEBPS/Text/Section008.xhtml": "627bb739d701caa2ee5ff2ed12e2b0895c0d28c5336578c5fa65c6e6550a0d73",
+     "OEBPS/Text/Section009.xhtml": "2f21cbfa4a79b031859a696f0c3b615a4e0d952484ab3b4bbcd75d7d62808055",
+     "OEBPS/Text/Section010.xhtml": "dc7a860a5b753733d29527b213e9719c74a1e35a22e8990b1416bde0922fda04",
+     "OEBPS/Text/Section011.xhtml": "233cb5a968e67f928a0b6517220254e09b032483a13e85c387a070ef05a523fb",
+     "OEBPS/Text/Section012.xhtml": "855da98c7162ac3f0a7939b610053defd450baa404ce51ef8782714696e85d0b",
+     "OEBPS/Text/Section013.xhtml": "184762cf86239fad47235df45d32482df7927c521c73a2063467ba66a0f87021",
+     "OEBPS/Text/Section014.xhtml": "c9c58ac1907051cda4072c4c51d2ce27423f25f3c8d1e96b6c584f0277d8c97d",
+     "OEBPS/Text/Section015.xhtml": "4a301eb65159dffe4632504dbceb2ce9a78543a1c5f5218006d2cba27de9d924",
+     "OEBPS/Text/Section016.xhtml": "19c9ef50eb97e7d32fddd42df919ec4d5a3bf49fcd19ce7ab79733dafaef6481",
+     "OEBPS/Text/Section017.xhtml": "6ecbae35c156896323384f0912286e8d6e613975dfcb7c5b62d56fd81a734c9a",
+     "OEBPS/Text/Section018.xhtml": "fa8334a3ca45cd1a470249404c112388b07664838850263fbda8f8b58cbe451e",
+     "OEBPS/Text/Section019.xhtml": "2ac61dd4b8e691f92085b3b72417bc70110ac36b2d60e9cbd8a695bbde3a3f6c",
+     "OEBPS/Text/Section020.xhtml": "7ab315a1447a13dcf708d88cdd0448f192894417daa90e8b141393024121a39e",
+     "OEBPS/Text/Section021.xhtml": "6c7984f716e1665e1e80d363532c505c7f7bf5a317e28743a732116bb1426a2e",
+     "OEBPS/Text/Section022.xhtml": "38318323d6b4bba585ff1f5480f9ba9b65c387fecc9269e0529ef6cef910a9eb",
+     "OEBPS/Text/Section023.xhtml": "a05a0015d17dbb84e305144356c6f9c11862b45f7d756fdeb6128ea01311cd5c",
+     "OEBPS/Text/Section024.xhtml": "77a1eaa2b6abf26db8d594fe3ab209bca804fe9e21f0f0f9fbf79a65138bb4a4",
+     "OEBPS/Text/Section025.xhtml": "3418f09d5beecc8cb02efa6d587f082334bb34f1ccc2600b08353577efdbc9b5",
+     "OEBPS/Text/Section026.xhtml": "428630382718b35d17c3e139d13a211e52fe346168643474cf703ae948fa3474",
+     "OEBPS/Text/Section027.xhtml": "86ad8d10d4e7219d7f145cbbb1967e52e93e3d6acd87123fb0bf05dfc1216fd2",
+     "OEBPS/Text/Section028.xhtml": "8f56cfe8329fd4a9f1aa340e205f98bc1446488899c80d172c6af7dd0de5b233",
+     "OEBPS/Text/Section029.xhtml": "8c17406056aa53318ec0f6edc8b2d4301328cc206ff05103d5fc800092be6b71",
+     "OEBPS/Text/Section030.xhtml": "d6121bd8b0012003025b2786588b51a0b73553d8ec0536305145e70a7139c7db",
+     "OEBPS/Text/Section031.xhtml": "f7c038df61824edbad0353d6177908804a74d118b690fed1a145d946306fcdc6",
+     "OEBPS/Text/Section032.xhtml": "5c3472482e2a50b7d179cceebc6ded8cedfcd5e90bf070601475b493248cfa3c",
+     "OEBPS/Text/Section033.xhtml": "f8e10ef6097f31c11f905162a2a77590f60e51f960fa178792600b96400ce6a0",
+     "OEBPS/Text/Section034-1.xhtml": "c150d518a5b2a233d386ed587c585cd2f04c1bc740c42715bf0e77cd742f4756",
+     "OEBPS/Text/Section034-2.xhtml": "90ac280d4625c51b3d9c72b40098ffff8b209f07dd0cc77022fd2a8d0133be45",
+     "OEBPS/Text/contents.xhtml": "8697808f3daacae80b1fededd5074334130cb1253a93171129c3bb6361857509",
+     "OEBPS/Text/message.xhtml": "2e7c8e3586cb34096e8b3a62d57214cdc6cb3aa67c6d0e6d039c87d49ed4fb45",
+     "OEBPS/Text/title.xhtml": "cd0308252b4ad59d6838142c256b77c76424a583622fafd9b92b740edf88a10b"
+    },
+    "image_dims": {
+     "OEBPS/Images/01.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/02.jpg": [
+      580,
+      410
+     ],
+     "OEBPS/Images/03.jpg": [
+      580,
+      410
+     ],
+     "OEBPS/Images/04.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/05.jpg": [
+      580,
+      415
+     ],
+     "OEBPS/Images/06.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/07.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/08.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/09.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/10.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/11.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/12.jpg": [
+      580,
+      410
+     ],
+     "OEBPS/Images/13.jpg": [
+      580,
+      417
+     ],
+     "OEBPS/Images/14.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/15.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/16.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/17.jpg": [
+      580,
+      417
+     ],
+     "OEBPS/Images/18.jpg": [
+      580,
+      410
+     ],
+     "OEBPS/Images/19.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/20.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/21.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/22.jpg": [
+      580,
+      416
+     ],
+     "OEBPS/Images/23.jpg": [
+      580,
+      416
+     ],
+     "OEBPS/Images/24.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/25.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/26.jpg": [
+      580,
+      410
+     ],
+     "OEBPS/Images/27.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/28.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/29.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/30.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/31.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/32.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/33.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/34.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/OEBPS/cover.jpg": [
+      1358,
+      1920
+     ]
+    }
+   }
+  },
+  {
+   "category": "04_轻小说_混排密集",
+   "file": "04_轻小说_混排密集/GAMERS电玩咖！动画放送纪念推特连载小说.epub",
+   "case": "narrow_column",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      插图页 0（旋转 0）· 图集页 0 · 混排页 34（内嵌图 0）· 封面 1 · 文字页 4 · 跳过小图 0"
+    ],
+    "python_size_mb": 1.865208625793457,
+    "entries": [
+     "META-INF/container.xml",
+     "OEBPS/Images/01.jpg",
+     "OEBPS/Images/02.jpg",
+     "OEBPS/Images/03.jpg",
+     "OEBPS/Images/04.jpg",
+     "OEBPS/Images/05.jpg",
+     "OEBPS/Images/06.jpg",
+     "OEBPS/Images/07.jpg",
+     "OEBPS/Images/08.jpg",
+     "OEBPS/Images/09.jpg",
+     "OEBPS/Images/10.jpg",
+     "OEBPS/Images/11.jpg",
+     "OEBPS/Images/12.jpg",
+     "OEBPS/Images/13.jpg",
+     "OEBPS/Images/14.jpg",
+     "OEBPS/Images/15.jpg",
+     "OEBPS/Images/16.jpg",
+     "OEBPS/Images/17.jpg",
+     "OEBPS/Images/18.jpg",
+     "OEBPS/Images/19.jpg",
+     "OEBPS/Images/20.jpg",
+     "OEBPS/Images/21.jpg",
+     "OEBPS/Images/22.jpg",
+     "OEBPS/Images/23.jpg",
+     "OEBPS/Images/24.jpg",
+     "OEBPS/Images/25.jpg",
+     "OEBPS/Images/26.jpg",
+     "OEBPS/Images/27.jpg",
+     "OEBPS/Images/28.jpg",
+     "OEBPS/Images/29.jpg",
+     "OEBPS/Images/30.jpg",
+     "OEBPS/Images/31.jpg",
+     "OEBPS/Images/32.jpg",
+     "OEBPS/Images/33.jpg",
+     "OEBPS/Images/34.jpg",
+     "OEBPS/OEBPS/cover.jpg",
+     "OEBPS/Styles/style.css",
+     "OEBPS/Text/Section001.xhtml",
+     "OEBPS/Text/Section002.xhtml",
+     "OEBPS/Text/Section003.xhtml",
+     "OEBPS/Text/Section004.xhtml",
+     "OEBPS/Text/Section005.xhtml",
+     "OEBPS/Text/Section006.xhtml",
+     "OEBPS/Text/Section007.xhtml",
+     "OEBPS/Text/Section008.xhtml",
+     "OEBPS/Text/Section009.xhtml",
+     "OEBPS/Text/Section010.xhtml",
+     "OEBPS/Text/Section011.xhtml",
+     "OEBPS/Text/Section012.xhtml",
+     "OEBPS/Text/Section013.xhtml",
+     "OEBPS/Text/Section014.xhtml",
+     "OEBPS/Text/Section015.xhtml",
+     "OEBPS/Text/Section016.xhtml",
+     "OEBPS/Text/Section017.xhtml",
+     "OEBPS/Text/Section018.xhtml",
+     "OEBPS/Text/Section019.xhtml",
+     "OEBPS/Text/Section020.xhtml",
+     "OEBPS/Text/Section021.xhtml",
+     "OEBPS/Text/Section022.xhtml",
+     "OEBPS/Text/Section023.xhtml",
+     "OEBPS/Text/Section024.xhtml",
+     "OEBPS/Text/Section025.xhtml",
+     "OEBPS/Text/Section026.xhtml",
+     "OEBPS/Text/Section027.xhtml",
+     "OEBPS/Text/Section028.xhtml",
+     "OEBPS/Text/Section029.xhtml",
+     "OEBPS/Text/Section030.xhtml",
+     "OEBPS/Text/Section031.xhtml",
+     "OEBPS/Text/Section032.xhtml",
+     "OEBPS/Text/Section033.xhtml",
+     "OEBPS/Text/Section034-1.xhtml",
+     "OEBPS/Text/Section034-2.xhtml",
+     "OEBPS/Text/contents.xhtml",
+     "OEBPS/Text/message.xhtml",
+     "OEBPS/Text/title.xhtml",
+     "OEBPS/content.opf",
+     "OEBPS/toc.ncx",
+     "mimetype"
+    ],
+    "text_sha256": {
+     "OEBPS/Styles/style.css": "aa08595341f14507e52f325a56ffe4f4f75f189660677f4ac296657e7007239c",
+     "OEBPS/Text/Section001.xhtml": "2d78ecc866cfc933f54a47645761d1f888390d303791492966be27e81c9065b8",
+     "OEBPS/Text/Section002.xhtml": "98cea726445af988cec1404add615a211c8a1e5951ee77217b5441597b31f04f",
+     "OEBPS/Text/Section003.xhtml": "4ff6e62a298f1246ec44774a4815928eeeb9489c831a1aa0caaf057d68059a0a",
+     "OEBPS/Text/Section004.xhtml": "e16ee326d7d1ca482a9c6c4d53d2c8f9f48b5e5c63098c5c9fdc43f31e6af4ed",
+     "OEBPS/Text/Section005.xhtml": "80ccf8531af0e8f671d555750102eb8fde4d76875849277be1b15f90f21a5297",
+     "OEBPS/Text/Section006.xhtml": "1c17b16df8ee440f357f8b6f7daff5166af7ec68ae1ac74e82eca2f3087afb8e",
+     "OEBPS/Text/Section007.xhtml": "159638fe0d075073d3951bb7bb8381afd79eaffc1f9afc6b463d5142bf18b6d2",
+     "OEBPS/Text/Section008.xhtml": "627bb739d701caa2ee5ff2ed12e2b0895c0d28c5336578c5fa65c6e6550a0d73",
+     "OEBPS/Text/Section009.xhtml": "2f21cbfa4a79b031859a696f0c3b615a4e0d952484ab3b4bbcd75d7d62808055",
+     "OEBPS/Text/Section010.xhtml": "dc7a860a5b753733d29527b213e9719c74a1e35a22e8990b1416bde0922fda04",
+     "OEBPS/Text/Section011.xhtml": "233cb5a968e67f928a0b6517220254e09b032483a13e85c387a070ef05a523fb",
+     "OEBPS/Text/Section012.xhtml": "855da98c7162ac3f0a7939b610053defd450baa404ce51ef8782714696e85d0b",
+     "OEBPS/Text/Section013.xhtml": "184762cf86239fad47235df45d32482df7927c521c73a2063467ba66a0f87021",
+     "OEBPS/Text/Section014.xhtml": "c9c58ac1907051cda4072c4c51d2ce27423f25f3c8d1e96b6c584f0277d8c97d",
+     "OEBPS/Text/Section015.xhtml": "4a301eb65159dffe4632504dbceb2ce9a78543a1c5f5218006d2cba27de9d924",
+     "OEBPS/Text/Section016.xhtml": "19c9ef50eb97e7d32fddd42df919ec4d5a3bf49fcd19ce7ab79733dafaef6481",
+     "OEBPS/Text/Section017.xhtml": "6ecbae35c156896323384f0912286e8d6e613975dfcb7c5b62d56fd81a734c9a",
+     "OEBPS/Text/Section018.xhtml": "fa8334a3ca45cd1a470249404c112388b07664838850263fbda8f8b58cbe451e",
+     "OEBPS/Text/Section019.xhtml": "2ac61dd4b8e691f92085b3b72417bc70110ac36b2d60e9cbd8a695bbde3a3f6c",
+     "OEBPS/Text/Section020.xhtml": "7ab315a1447a13dcf708d88cdd0448f192894417daa90e8b141393024121a39e",
+     "OEBPS/Text/Section021.xhtml": "6c7984f716e1665e1e80d363532c505c7f7bf5a317e28743a732116bb1426a2e",
+     "OEBPS/Text/Section022.xhtml": "38318323d6b4bba585ff1f5480f9ba9b65c387fecc9269e0529ef6cef910a9eb",
+     "OEBPS/Text/Section023.xhtml": "a05a0015d17dbb84e305144356c6f9c11862b45f7d756fdeb6128ea01311cd5c",
+     "OEBPS/Text/Section024.xhtml": "77a1eaa2b6abf26db8d594fe3ab209bca804fe9e21f0f0f9fbf79a65138bb4a4",
+     "OEBPS/Text/Section025.xhtml": "3418f09d5beecc8cb02efa6d587f082334bb34f1ccc2600b08353577efdbc9b5",
+     "OEBPS/Text/Section026.xhtml": "428630382718b35d17c3e139d13a211e52fe346168643474cf703ae948fa3474",
+     "OEBPS/Text/Section027.xhtml": "86ad8d10d4e7219d7f145cbbb1967e52e93e3d6acd87123fb0bf05dfc1216fd2",
+     "OEBPS/Text/Section028.xhtml": "8f56cfe8329fd4a9f1aa340e205f98bc1446488899c80d172c6af7dd0de5b233",
+     "OEBPS/Text/Section029.xhtml": "8c17406056aa53318ec0f6edc8b2d4301328cc206ff05103d5fc800092be6b71",
+     "OEBPS/Text/Section030.xhtml": "d6121bd8b0012003025b2786588b51a0b73553d8ec0536305145e70a7139c7db",
+     "OEBPS/Text/Section031.xhtml": "f7c038df61824edbad0353d6177908804a74d118b690fed1a145d946306fcdc6",
+     "OEBPS/Text/Section032.xhtml": "5c3472482e2a50b7d179cceebc6ded8cedfcd5e90bf070601475b493248cfa3c",
+     "OEBPS/Text/Section033.xhtml": "f8e10ef6097f31c11f905162a2a77590f60e51f960fa178792600b96400ce6a0",
+     "OEBPS/Text/Section034-1.xhtml": "c150d518a5b2a233d386ed587c585cd2f04c1bc740c42715bf0e77cd742f4756",
+     "OEBPS/Text/Section034-2.xhtml": "90ac280d4625c51b3d9c72b40098ffff8b209f07dd0cc77022fd2a8d0133be45",
+     "OEBPS/Text/contents.xhtml": "8697808f3daacae80b1fededd5074334130cb1253a93171129c3bb6361857509",
+     "OEBPS/Text/message.xhtml": "2e7c8e3586cb34096e8b3a62d57214cdc6cb3aa67c6d0e6d039c87d49ed4fb45",
+     "OEBPS/Text/title.xhtml": "cd0308252b4ad59d6838142c256b77c76424a583622fafd9b92b740edf88a10b"
+    },
+    "image_dims": {
+     "OEBPS/Images/01.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/02.jpg": [
+      580,
+      410
+     ],
+     "OEBPS/Images/03.jpg": [
+      580,
+      410
+     ],
+     "OEBPS/Images/04.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/05.jpg": [
+      580,
+      415
+     ],
+     "OEBPS/Images/06.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/07.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/08.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/09.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/10.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/11.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/12.jpg": [
+      580,
+      410
+     ],
+     "OEBPS/Images/13.jpg": [
+      580,
+      417
+     ],
+     "OEBPS/Images/14.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/15.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/16.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/17.jpg": [
+      580,
+      417
+     ],
+     "OEBPS/Images/18.jpg": [
+      580,
+      410
+     ],
+     "OEBPS/Images/19.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/20.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/21.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/22.jpg": [
+      580,
+      416
+     ],
+     "OEBPS/Images/23.jpg": [
+      580,
+      416
+     ],
+     "OEBPS/Images/24.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/25.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/26.jpg": [
+      580,
+      410
+     ],
+     "OEBPS/Images/27.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/28.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/29.jpg": [
+      580,
+      414
+     ],
+     "OEBPS/Images/30.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/31.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/32.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/33.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/Images/34.jpg": [
+      580,
+      413
+     ],
+     "OEBPS/OEBPS/cover.jpg": [
+      1358,
+      1920
+     ]
+    }
+   }
+  },
+  {
+   "category": "05_轻小说_纯文字与免处理",
+   "file": "05_轻小说_纯文字与免处理/约会大作战DATE A LIVE 短篇2.epub",
+   "case": "default",
+   "result": {
+    "ok": true,
+    "msg": "已适配，无需处理",
+    "done": 0,
+    "skipped": 2,
+    "logs": [
+     "      插图页 2（旋转 0）· 图集页 0 · 混排页 1（内嵌图 0）· 封面 0 · 文字页 11 · 跳过小图 2"
+    ],
+    "python_size_mb": 0.12466907501220703,
+    "entries": [
+     "META-INF/container.xml",
+     "content.opf",
+     "cover.jpeg",
+     "mimetype",
+     "page_styles.css",
+     "stylesheet.css",
+     "text/part0000.html",
+     "text/part0001_split_000.html",
+     "text/part0001_split_001.html",
+     "text/part0002.html",
+     "text/part0003.html",
+     "text/part0004.html",
+     "text/part0005.html",
+     "text/part0006.html",
+     "text/part0007.html",
+     "text/part0008.html",
+     "text/part0009.html",
+     "text/part0010.html",
+     "text/part0011.html",
+     "titlepage.xhtml",
+     "toc.ncx"
+    ],
+    "text_sha256": {
+     "page_styles.css": "cd25dd478221b3e7d68afdf7bd31ddb22bdabe0f1ab5a8a5acd7d216ca3d07d2",
+     "stylesheet.css": "c39583b850a2c15a0b26a34f0ab25d87c8d34a252f175e9b95f8bb7838ca2ec0",
+     "text/part0000.html": "fa15810fe0e79b76807552c60fc62c347467c724bde58872a6a5f4b8fa348fde",
+     "text/part0001_split_000.html": "fc8056a0a8b8a01cdc15e3d2207b6e8803cc067e02e2a589f8606743d491722d",
+     "text/part0001_split_001.html": "9c36ef18e4bcf61814ca2dcb52895aa7039529900924e2fe5aeb87da5b92c505",
+     "text/part0002.html": "117431a8e57e2f14f838a13c1aa138b772cf2a0aa77022343d3269a1edadd0ac",
+     "text/part0003.html": "c8b197ab9234ed6f5ac13447a1076c490821f482dd8b621db8b20bd5ef2b2642",
+     "text/part0004.html": "5fa6b937e565920657bc1957433447573340c4d346a8c21b3c3468c943a3b416",
+     "text/part0005.html": "bbfa5c83545089de762215b89aba3099afc7d4e2b0932421b5724a2867248814",
+     "text/part0006.html": "cf18656b651a0caa467dbce302f36b2bdba1057413cd2014095b8d812cbc54f0",
+     "text/part0007.html": "11dfa6a8c56c5d55d3ad41c06d09bbc8a499c30fdb4958fa6cc418171cff6f90",
+     "text/part0008.html": "3007fd45b582fd4f85caeaab347b513751800ff3fa0dfa857c4c82d9adbbfd6b",
+     "text/part0009.html": "6c84cdb3b1369d114a50609f61f6fc68316c2fcc890d38de53bebbd96ba7dfc6",
+     "text/part0010.html": "2f2fccfd2add9bce574e74a1bf28ef83688d5f8185a497a824bebfd55881c35f",
+     "text/part0011.html": "a0c1b0480a54852bfd6f5f0decfdecd9efd627dd919ca9c3c84392a6b9084ec4",
+     "titlepage.xhtml": "bd9daf9667ef981a60381086d54988f4d4f086928dab5766b1f2af0447e3d6c8"
+    },
+    "image_dims": {
+     "cover.jpeg": [
+      100,
+      149
+     ]
+    }
+   }
+  },
+  {
+   "category": "07_路径编码与引用边界",
+   "file": "07_路径编码与引用边界/有五个姐姐的我就注定要单身了啊 01.epub",
+   "case": "default",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 3,
+    "skipped": 1,
+    "logs": [
+     "      插图页 3（旋转 0）· 图集页 0 · 混排页 5（内嵌图 1）· 封面 0 · 文字页 4 · 跳过小图 1"
+    ],
+    "python_size_mb": 1.8202733993530273,
+    "entries": [
+     "META-INF/container.xml",
+     "content.opf",
+     "images/00001.png",
+     "images/00002.jpeg",
+     "images/00004.jpeg",
+     "images/00005.jpeg",
+     "images/00006.jpeg",
+     "images/00007.jpeg",
+     "images/00008.jpeg",
+     "mimetype",
+     "page_styles.css",
+     "stylesheet.css",
+     "text/part0000_split_000.html",
+     "text/part0000_split_001.html",
+     "text/part0001.html",
+     "text/part0002.html",
+     "text/part0003.html",
+     "text/part0004.html",
+     "text/part0005.html",
+     "text/part0006.html",
+     "text/part0007.html",
+     "text/part0008.html",
+     "text/part0009.html",
+     "titlepage.xhtml",
+     "toc.ncx"
+    ],
+    "text_sha256": {
+     "page_styles.css": "abddb62ef7f8f2d5320f862b021693dd94fa12197e07592c1829ab1f4380bce9",
+     "stylesheet.css": "f5c2ca3baa3496f1fb05d35b820fff2397939cc1596c328a3e01fda5c60bddce",
+     "text/part0000_split_000.html": "ac1f3d25191c3b4ded3b13f69c9908b2f97b476bd71dc8dd833f239f80c1ccec",
+     "text/part0000_split_001.html": "c3bc4dc28b99c3e8319579a5522f03ff535ab994aba5bcf930e6c9e353379ee8",
+     "text/part0001.html": "f578b70666f065d454ea75504a5c4b9c81248f045c181b715bfaeb87ebd9deea",
+     "text/part0002.html": "7c97bb05e497f6a8dfe9c6e2795ebe1c9fc7b84d8637593a6c1fb3f08138efce",
+     "text/part0003.html": "57e535a256a2ae14259937347f7f223b3c635a3eb7e53d832a8397a3cb9d80ff",
+     "text/part0004.html": "85b51f800ac8a0576d9620a4cb6696fdbeaa646a18362a3bdff861cb945ac167",
+     "text/part0005.html": "ee186ddeb64b9cae23bf09f954d6a3707ca486fdf71dc090f5507700cefa522d",
+     "text/part0006.html": "08a59db74168d2a4dab67cbc36e814bb25f63b2a6c064417ecb7ff4c5ebb4392",
+     "text/part0007.html": "2fb539b87958b94bb511a38fdb1dad0b8ec0b1a09140a148a13c7f6d0f603d37",
+     "text/part0008.html": "b3f0db554d6257dd10644ffaf80448843fe351d2861a17955a480f9a5ebdeea3",
+     "text/part0009.html": "46ee70b1c894cc081a8f9e8d4009cff2d6fda3df866a5097a04623800ef1613d",
+     "titlepage.xhtml": "b36e166adfea5b1c4768d3d87e41050da7a2e9aba62d5527d713fd34517feb5f"
+    },
+    "image_dims": {
+     "images/00001.png": [
+      102,
+      198
+     ],
+     "images/00002.jpeg": [
+      1272,
+      1920
+     ],
+     "images/00004.jpeg": [
+      663,
+      1000
+     ],
+     "images/00005.jpeg": [
+      1440,
+      1920
+     ],
+     "images/00006.jpeg": [
+      1300,
+      1962
+     ],
+     "images/00007.jpeg": [
+      663,
+      1000
+     ],
+     "images/00008.jpeg": [
+      663,
+      1000
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "calibre_version": "see reports/novel-corpus-node21.md",
+ "fixture": "fixtures/kf8/sample.mobi",
+ "generator": "tools/oracle/export_novel_kf8.py",
+ "node": 21,
+ "output_bytes_positive": true,
+ "output_exists": true,
+ "output_is_mobi": true,
+ "result": {
+  "done": 3,
+  "logs": [
+   "      Calibre 转 EPUB …",
+   "      插图页 1（旋转 1）· 图集页 0 · 混排页 1（内嵌图 2）· 封面 0 · 文字页 0 · 跳过小图 0",
+   "      Calibre 转回 MOBI …"
+  ],
+  "msg": "完成（经 Calibre 往返）",
+  "ok": true,
+  "skipped": 0
+ },
+ "schema": 1
+}

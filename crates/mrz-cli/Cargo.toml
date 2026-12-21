@@ -1,0 +1,27 @@
+[package]
+name = "mrz-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Command-line front end for 墨水屏阅读器点对点适配 (Rust rewrite)"
+
+[[bin]]
+name = "mrz-cli"
+path = "src/main.rs"
+
+[features]
+default = []
+# Node 34: packaged CLI carries PDFium inside its own EXE as well (same
+# embedded DLL + per-user runtime cache as mrz-gui).
+bundled-pdfium = ["mrz-core/bundled-pdfium"]
+
+[dependencies]
+mrz-core = { path = "../mrz-core" }
+serde_json.workspace = true
+
+[dev-dependencies]
+sha2 = "0.10"
+# Crafted malformed archives for the node 26 robustness matrix.
+zip.workspace = true
+

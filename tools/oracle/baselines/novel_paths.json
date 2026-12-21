@@ -1,0 +1,226 @@
+{
+  "corpus481": {
+    "books_with_unrecognized": 151,
+    "by_category": {
+      "01_轻小说_常规": {
+        "books": 91,
+        "sum_need": 1341,
+        "sum_unrecognized": 90,
+        "with_unrecognized": 37
+      },
+      "02_轻小说_SVG插图": {
+        "books": 38,
+        "sum_need": 681,
+        "sum_unrecognized": 0,
+        "with_unrecognized": 0
+      },
+      "03_轻小说_插图页密集": {
+        "books": 21,
+        "sum_need": 880,
+        "sum_unrecognized": 46,
+        "with_unrecognized": 14
+      },
+      "04_轻小说_混排密集": {
+        "books": 8,
+        "sum_need": 334,
+        "sum_unrecognized": 2,
+        "with_unrecognized": 1
+      },
+      "05_轻小说_纯文字与免处理": {
+        "books": 51,
+        "sum_need": 390,
+        "sum_unrecognized": 2,
+        "with_unrecognized": 2
+      },
+      "06_轻小说_固定版式": {
+        "books": 18,
+        "sum_need": 338,
+        "sum_unrecognized": 17,
+        "with_unrecognized": 7
+      },
+      "07_路径编码与引用边界": {
+        "books": 60,
+        "sum_need": 832,
+        "sum_unrecognized": 82,
+        "with_unrecognized": 27
+      },
+      "08_资源边界与未识别": {
+        "books": 89,
+        "sum_need": 1127,
+        "sum_unrecognized": 355,
+        "with_unrecognized": 45
+      },
+      "09_体积极端": {
+        "books": 19,
+        "sum_need": 532,
+        "sum_unrecognized": 1,
+        "with_unrecognized": 1
+      },
+      "10_漫画模式": {
+        "books": 86,
+        "sum_need": 347,
+        "sum_unrecognized": 17,
+        "with_unrecognized": 17
+      }
+    },
+    "max_book": {
+      "category": "08_资源边界与未识别",
+      "file": "08_资源边界与未识别/和美少女同学被关在即使做爱也出不去的居室里，所以想悠闲地度过。.epub",
+      "scan": {
+        "err": "",
+        "mixed": 10,
+        "need": 0,
+        "page": 2,
+        "text": 9,
+        "unrecognized": 52
+      }
+    },
+    "sum_unrecognized": 612,
+    "total_books": 481
+  },
+  "generator": "tools/oracle/export_novel_paths.py",
+  "light_corpus_513": {
+    "corpus": "日轻翻译",
+    "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 21 - 森田季节.epub",
+    "scan": {
+      "err": "",
+      "mixed": 23,
+      "need": 21,
+      "page": 21,
+      "text": 6,
+      "unrecognized": 513
+    },
+    "size_bytes": 16406105
+  },
+  "node": 18,
+  "schema": 1,
+  "target": {
+    "column_w": 1300,
+    "rot_dir": 1,
+    "rot_on": true,
+    "screen_h": 1920,
+    "screen_w": 1440
+  },
+  "top_unrecognized_books": [
+    {
+      "category": "08_资源边界与未识别",
+      "file": "08_资源边界与未识别/和美少女同学被关在即使做爱也出不去的居室里，所以想悠闲地度过。.epub",
+      "scan": {
+        "err": "",
+        "mixed": 10,
+        "need": 0,
+        "page": 2,
+        "text": 9,
+        "unrecognized": 52
+      }
+    },
+    {
+      "category": "07_路径编码与引用边界",
+      "file": "07_路径编码与引用边界/变幻装姬闪耀幻影01 粉碎的尊严，污秽的存在.epub",
+      "scan": {
+        "err": "",
+        "mixed": 7,
+        "need": 17,
+        "page": 2,
+        "text": 5,
+        "unrecognized": 29
+      }
+    },
+    {
+      "category": "08_资源边界与未识别",
+      "file": "08_资源边界与未识别/因为被卷入赌命游戏，所以顺势把讨厌的人杀了 03.epub",
+      "scan": {
+        "err": "",
+        "mixed": 14,
+        "need": 15,
+        "page": 0,
+        "text": 7,
+        "unrecognized": 27
+      }
+    },
+    {
+      "category": "08_资源边界与未识别",
+      "file": "08_资源边界与未识别/不起眼女主角培育法 09.epub",
+      "scan": {
+        "err": "",
+        "mixed": 11,
+        "need": 14,
+        "page": 4,
+        "text": 13,
+        "unrecognized": 17
+      }
+    },
+    {
+      "category": "08_资源边界与未识别",
+      "file": "08_资源边界与未识别/不起眼女主角培育法 13.epub",
+      "scan": {
+        "err": "",
+        "mixed": 6,
+        "need": 12,
+        "page": 5,
+        "text": 19,
+        "unrecognized": 17
+      }
+    },
+    {
+      "category": "08_资源边界与未识别",
+      "file": "08_资源边界与未识别/不起眼女主角培育法 07.epub",
+      "scan": {
+        "err": "",
+        "mixed": 8,
+        "need": 19,
+        "page": 11,
+        "text": 15,
+        "unrecognized": 16
+      }
+    },
+    {
+      "category": "08_资源边界与未识别",
+      "file": "08_资源边界与未识别/不起眼女主角培育法 FD.epub",
+      "scan": {
+        "err": "",
+        "mixed": 8,
+        "need": 20,
+        "page": 12,
+        "text": 9,
+        "unrecognized": 15
+      }
+    },
+    {
+      "category": "08_资源边界与未识别",
+      "file": "08_资源边界与未识别/不起眼女主角培育法 10.epub",
+      "scan": {
+        "err": "",
+        "mixed": 9,
+        "need": 13,
+        "page": 5,
+        "text": 11,
+        "unrecognized": 14
+      }
+    },
+    {
+      "category": "08_资源边界与未识别",
+      "file": "08_资源边界与未识别/不起眼女主角培育法 12.epub",
+      "scan": {
+        "err": "",
+        "mixed": 13,
+        "need": 11,
+        "page": 2,
+        "text": 7,
+        "unrecognized": 14
+      }
+    },
+    {
+      "category": "08_资源边界与未识别",
+      "file": "08_资源边界与未识别/不起眼女主角培育法 FD 2.epub",
+      "scan": {
+        "err": "",
+        "mixed": 10,
+        "need": 14,
+        "page": 7,
+        "text": 13,
+        "unrecognized": 14
+      }
+    }
+  ]
+}

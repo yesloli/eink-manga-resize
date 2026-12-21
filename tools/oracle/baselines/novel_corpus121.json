@@ -1,0 +1,3774 @@
+{
+ "book_count": 121,
+ "books": [
+  {
+   "file": "GAMERS电玩咖/译文/GAMERS电玩咖！DLC2.epub",
+   "result": {
+    "done": 10,
+    "logs": [
+     "      插图页 10（旋转 0）· 图集页 0 · 混排页 7（内嵌图 1）· 封面 0 · 文字页 11 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "5688f73d9f5d2de08010d96949c6c1354d4f2d6890d0acdc51f39ffc9f145f3d",
+     "entries_count": 53,
+     "entries_sha256": "6f1a2d26caf9617906c4d73ee6aafbdf202063384109c35fcaa46856d56642fe",
+     "image_count": 19,
+     "text_count": 30,
+     "text_sha256": "a5ac4e728e9c8c5e37fa37b65d111a7d8dbc20a745ed11a1eb102d4347d132e2",
+     "valid_image_count": 19
+    },
+    "output_bytes": 3372443,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 7,
+    "need": 10,
+    "page": 10,
+    "text": 11,
+    "unrecognized": 0
+   },
+   "size_bytes": 2230011
+  },
+  {
+   "file": "GAMERS电玩咖/译文/GAMERS电玩咖！短篇.epub",
+   "result": {
+    "done": 4,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 6（内嵌图 4）· 封面 0 · 文字页 8 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "996719ed5d933b781668535b283d2665f194a748a5aa16979aca4d54f814b46c",
+     "entries_count": 27,
+     "entries_sha256": "07c84a49f5ebd11c980c6f7cff4f8c092cf95fbd4adc16c1fc6bf265f2658ccc",
+     "image_count": 7,
+     "text_count": 16,
+     "text_sha256": "cdbad408f205e489c319c691705acadd7882dd4063736a2d227b8a25d44d8961",
+     "valid_image_count": 7
+    },
+    "output_bytes": 1939858,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 4,
+    "page": 1,
+    "text": 8,
+    "unrecognized": 0
+   },
+   "size_bytes": 2270117
+  },
+  {
+   "file": "くまクマ熊ベアー/原文/くまクマ熊ベアー_Web版.epub",
+   "result": {
+    "done": 0,
+    "logs": [
+     "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1016 · 跳过小图 0"
+    ],
+    "msg": "已适配，无需处理",
+    "ok": true,
+    "output": {
+     "dims_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "entries_count": 1020,
+     "entries_sha256": "5c8d1d8d8a3e60bf29cb7922a4f8d0067938262f7ca93cdef894d1eb94366123",
+     "image_count": 0,
+     "text_count": 1017,
+     "text_sha256": "a6339eb4abc0ccbd313d616c91e67a5d668b95d953fc257de2a6329c8810444e",
+     "valid_image_count": 0
+    },
+    "output_bytes": 5335011,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 0,
+    "need": 0,
+    "page": 0,
+    "text": 1016,
+    "unrecognized": 0
+   },
+   "size_bytes": 5301221
+  },
+  {
+   "file": "关于我说出「想交个漂亮多金的女友」后，怀有隐情的女生就找上门来一事/原文/V1.epub",
+   "result": {
+    "done": 14,
+    "logs": [
+     "      插图页 14（旋转 3）· 图集页 0 · 混排页 10（内嵌图 10）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "36b7fbcd3355ed8e8a1fe22bf55e2a8a502c373f2c623cd548c38c4a75785176",
+     "entries_count": 68,
+     "entries_sha256": "61892917ba36a1c1c96e0d720ea0bdc3ac3967762fb46a6474931779d59e1e3e",
+     "image_count": 25,
+     "text_count": 38,
+     "text_sha256": "54e16dd03e6643c113c506516427a6ab2ea16aea07e1cfe867c77ac4f40ecd5a",
+     "valid_image_count": 25
+    },
+    "output_bytes": 7184397,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 10,
+    "need": 14,
+    "page": 14,
+    "text": 8,
+    "unrecognized": 0
+   },
+   "size_bytes": 8688046
+  },
+  {
+   "file": "关于我说出「想交个漂亮多金的女友」后，怀有隐情的女生就找上门来一事/原文/V2.epub",
+   "result": {
+    "done": 18,
+    "logs": [
+     "      插图页 14（旋转 2）· 图集页 0 · 混排页 8（内嵌图 8）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "e981eefcf89379e5e0ffceea74ea8088795cc60dbecf3ccb917bb3807f8c2a88",
+     "entries_count": 61,
+     "entries_sha256": "b33d77c5290d5df8c24f2b1dd9e8cdd8cd286439216f76adcadee9782a3c5729",
+     "image_count": 25,
+     "text_count": 32,
+     "text_sha256": "1c48bf2f23ed993907343312ed472d37abd7ca0031ad5ce11799dec554f570f3",
+     "valid_image_count": 25
+    },
+    "output_bytes": 5459189,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 18,
+    "page": 14,
+    "text": 8,
+    "unrecognized": 0
+   },
+   "size_bytes": 2048303
+  },
+  {
+   "file": "关于我说出「想交个漂亮多金的女友」后，怀有隐情的女生就找上门来一事/原文/V3.epub",
+   "result": {
+    "done": 13,
+    "logs": [
+     "      插图页 17（旋转 3）· 图集页 0 · 混排页 9（内嵌图 10）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "079280adc544f73fe74d1d22652a58d2d9e2b061eb15ce4f2cfc239c9b23bbeb",
+     "entries_count": 72,
+     "entries_sha256": "289a06e024e402cb376af052620bcabd4c90330107cea819d6a153970691d7c7",
+     "image_count": 28,
+     "text_count": 41,
+     "text_sha256": "65a383003dd68a2eac8eb69bcee97729daedd90b53fdde62356e11241db13054",
+     "valid_image_count": 28
+    },
+    "output_bytes": 8605058,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 9,
+    "need": 13,
+    "page": 17,
+    "text": 8,
+    "unrecognized": 0
+   },
+   "size_bytes": 9743568
+  },
+  {
+   "file": "关于我说出「想交个漂亮多金的女友」后，怀有隐情的女生就找上门来一事/原文/V4.epub",
+   "result": {
+    "done": 14,
+    "logs": [
+     "      插图页 15（旋转 3）· 图集页 0 · 混排页 7（内嵌图 10）· 封面 0 · 文字页 9 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "4665a4ab3a8d434bf0e520ca16024ed3d25e000a0cfa35dd3ce3af3c7d108074",
+     "entries_count": 67,
+     "entries_sha256": "866652e97228976cecda962173a94281b234efd68bff1436a9877708e0be63d4",
+     "image_count": 25,
+     "text_count": 38,
+     "text_sha256": "0c0e5e6e015d15fec7e68371ad3d30325c9306aef5a6a31a5113e992b3cb8fd0",
+     "valid_image_count": 25
+    },
+    "output_bytes": 7103334,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 7,
+    "need": 14,
+    "page": 15,
+    "text": 9,
+    "unrecognized": 0
+   },
+   "size_bytes": 9373077
+  },
+  {
+   "file": "关于我说出「想交个漂亮多金的女友」后，怀有隐情的女生就找上门来一事/译文/关于我说出「想交个漂亮多金的女友」后，怀有隐情的女生就找上门来一事。01.epub",
+   "result": {
+    "done": 15,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 8（内嵌图 14）· 封面 0 · 文字页 10 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "b3b5a259c4c1206b0f8ebcebf9e0985b0bc98ce2ce01227f8a066545c61fa182",
+     "entries_count": 41,
+     "entries_sha256": "b8864b8030e3df4661942278522bcc95feb55ee4aa8a149904c85753ff48be78",
+     "image_count": 15,
+     "text_count": 21,
+     "text_sha256": "44908336db95814f8eac451ea7659035785208dea1c00e63603b6292df86ba08",
+     "valid_image_count": 15
+    },
+    "output_bytes": 5445512,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 15,
+    "page": 2,
+    "text": 10,
+    "unrecognized": 0
+   },
+   "size_bytes": 3082181
+  },
+  {
+   "file": "关于我说出「想交个漂亮多金的女友」后，怀有隐情的女生就找上门来一事/译文/关于我说出「想交个漂亮多金的女友」后，怀有隐情的女生就找上门来一事。02.epub",
+   "result": {
+    "done": 15,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 8（内嵌图 14）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "8abedda7aef75603b792bae364f8f23a2b7c36e378fbddf42a2f300ec14bde35",
+     "entries_count": 38,
+     "entries_sha256": "e2f7100dadbd68e5e3d439b7ba9e64facc01dea76fb18ad79baa8ee524b98ad1",
+     "image_count": 15,
+     "text_count": 19,
+     "text_sha256": "ab0e84b9cb011497097a173c627720faf42dd31d1f232afdd87e83e4c1803e40",
+     "valid_image_count": 15
+    },
+    "output_bytes": 4816005,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 15,
+    "page": 2,
+    "text": 8,
+    "unrecognized": 0
+   },
+   "size_bytes": 3374175
+  },
+  {
+   "file": "关于我说出「想交个漂亮多金的女友」后，怀有隐情的女生就找上门来一事/译文/关于我说出「想交个漂亮多金的女友」后，怀有隐情的女生就找上门来一事。03.epub",
+   "result": {
+    "done": 13,
+    "logs": [
+     "      插图页 17（旋转 3）· 图集页 0 · 混排页 9（内嵌图 10）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "079280adc544f73fe74d1d22652a58d2d9e2b061eb15ce4f2cfc239c9b23bbeb",
+     "entries_count": 74,
+     "entries_sha256": "85ca1102688f1bfe82f7aeb5268dac3f197b36bcfdd828ad13085073274171cc",
+     "image_count": 28,
+     "text_count": 42,
+     "text_sha256": "dbd5fbe6bd114db488c6a6cd3064cd3997c580e637f9058f0819d2ab21f056d9",
+     "valid_image_count": 28
+    },
+    "output_bytes": 8604246,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 9,
+    "need": 13,
+    "page": 17,
+    "text": 8,
+    "unrecognized": 1
+   },
+   "size_bytes": 9741137
+  },
+  {
+   "file": "关于我说出「想交个漂亮多金的女友」后，怀有隐情的女生就找上门来一事/译文/关于我说出「想交个漂亮多金的女友」后，怀有隐情的女生就找上门来一事。04.epub",
+   "result": {
+    "done": 14,
+    "logs": [
+     "      插图页 15（旋转 3）· 图集页 0 · 混排页 7（内嵌图 10）· 封面 0 · 文字页 9 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "4665a4ab3a8d434bf0e520ca16024ed3d25e000a0cfa35dd3ce3af3c7d108074",
+     "entries_count": 68,
+     "entries_sha256": "3b6f839fb8f71ded917ee23e2ff77cddd3cc3c48e97db53a16fbc996dc809ce4",
+     "image_count": 25,
+     "text_count": 39,
+     "text_sha256": "357c078ba23127a4560b035e8d10f5de97962a8f0e0a4991484978f88b93a6c0",
+     "valid_image_count": 25
+    },
+    "output_bytes": 7100768,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 7,
+    "need": 14,
+    "page": 15,
+    "text": 9,
+    "unrecognized": 0
+   },
+   "size_bytes": 9301764
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 01.epub",
+   "result": {
+    "done": 27,
+    "logs": [
+     "      插图页 18（旋转 0）· 图集页 0 · 混排页 6（内嵌图 10）· 封面 0 · 文字页 5 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "dfbdbb15122290715739b0e838d8a78a52ced6917ff103a82a1e570b53134e82",
+     "entries_count": 69,
+     "entries_sha256": "9ed6448ddcccf11f14fafd3965ee3e6afea1b94d80dbb83956c447b9bba0c9ae",
+     "image_count": 31,
+     "text_count": 30,
+     "text_sha256": "ab588c64eedaa946e56ab7f6dd953d5e8ad4e16aeb3166bd7aa18e91e2c43e64",
+     "valid_image_count": 31
+    },
+    "output_bytes": 9199145,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 27,
+    "page": 18,
+    "text": 5,
+    "unrecognized": 1
+   },
+   "size_bytes": 8908294
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 02.epub",
+   "result": {
+    "done": 36,
+    "logs": [
+     "      插图页 27（旋转 0）· 图集页 0 · 混排页 5（内嵌图 10）· 封面 0 · 文字页 5 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "eb22c2ad8b7cfc4a46452fc638a2aab6553179c7906b9d74dddaf92b730bb764",
+     "entries_count": 86,
+     "entries_sha256": "6ddd8272d9e911a9c986d63319fca01f692688b2bae6f36ce697d40ab4c93011",
+     "image_count": 40,
+     "text_count": 38,
+     "text_sha256": "60718e00f6f3c5f8bd1ef93f9330b0a68dcf9cb403c39ff0b2f4925330bfae8b",
+     "valid_image_count": 40
+    },
+    "output_bytes": 12219749,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 36,
+    "page": 27,
+    "text": 5,
+    "unrecognized": 1
+   },
+   "size_bytes": 12185006
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 03.epub",
+   "result": {
+    "done": 28,
+    "logs": [
+     "      插图页 19（旋转 0）· 图集页 0 · 混排页 5（内嵌图 10）· 封面 0 · 文字页 6 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "da50fac23e220f18246faaae384d24f48817d1adbc685574189b13057d1b74e0",
+     "entries_count": 71,
+     "entries_sha256": "f0f69e512f7899bc6f7ca4308e9bca4a6d5f75d3d65cf585bed5443359c6f33d",
+     "image_count": 32,
+     "text_count": 31,
+     "text_sha256": "4a821dd9b10bfd6bfb58c65563d355f2607b3afa0753febb8c79235bef0f9ae7",
+     "valid_image_count": 32
+    },
+    "output_bytes": 9931770,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 28,
+    "page": 19,
+    "text": 6,
+    "unrecognized": 1
+   },
+   "size_bytes": 9662645
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 04.epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 13（旋转 0）· 图集页 0 · 混排页 5（内嵌图 9）· 封面 0 · 文字页 5 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "a8ebb2938b9a1493c6262cf95855c211741f66c49f8ce238c62895fcec1c06af",
+     "entries_count": 57,
+     "entries_sha256": "959d5cc36bd8aa4e28d2691a1b02bfa9aa64f6e7e86e757eae6179ab12c5c7aa",
+     "image_count": 25,
+     "text_count": 24,
+     "text_sha256": "f0c954c8b7489c49f7da6e1b4c639e219e955fe96fcfe777a21b5109e4f01575",
+     "valid_image_count": 25
+    },
+    "output_bytes": 6684266,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 21,
+    "page": 13,
+    "text": 5,
+    "unrecognized": 1
+   },
+   "size_bytes": 6092185
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 05.epub",
+   "result": {
+    "done": 26,
+    "logs": [
+     "      插图页 18（旋转 0）· 图集页 0 · 混排页 5（内嵌图 9）· 封面 0 · 文字页 6 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "d6d1b4e396dbd967ba362d53926484153e677d7807aaf1967a3de090837a0377",
+     "entries_count": 68,
+     "entries_sha256": "f702f6d38e688078ebb4f07f7d2998f2c20e43e81afeee76d8670aebfa157954",
+     "image_count": 30,
+     "text_count": 30,
+     "text_sha256": "c0e1cb5b60387332d90e497968684710616af9321504c42123e1e2bb750c3ccc",
+     "valid_image_count": 30
+    },
+    "output_bytes": 9315637,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 26,
+    "page": 18,
+    "text": 6,
+    "unrecognized": 1
+   },
+   "size_bytes": 8758144
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 06.epub",
+   "result": {
+    "done": 27,
+    "logs": [
+     "      插图页 18（旋转 0）· 图集页 0 · 混排页 4（内嵌图 10）· 封面 0 · 文字页 6 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "f5c7735481d9a4db179aadfbeeeeb89726934e3349497d9108051b458185b234",
+     "entries_count": 68,
+     "entries_sha256": "f4839349d0992840154b83bf45133954326f2910c64b2d36a615ffefff28825b",
+     "image_count": 31,
+     "text_count": 29,
+     "text_sha256": "980d5ac02fb6257b95eaee190334c1cbfd479b51e803b1efface7edb25be500f",
+     "valid_image_count": 31
+    },
+    "output_bytes": 9262133,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 4,
+    "need": 27,
+    "page": 18,
+    "text": 6,
+    "unrecognized": 1
+   },
+   "size_bytes": 8534156
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 07.epub",
+   "result": {
+    "done": 25,
+    "logs": [
+     "      插图页 16（旋转 0）· 图集页 0 · 混排页 4（内嵌图 10）· 封面 0 · 文字页 6 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "b7a4e8e64613c0239dc4fc3cd377f522ec72aa946774d25c513cb2ef87546cb7",
+     "entries_count": 64,
+     "entries_sha256": "f17c5cc335a514a3dcc74d057029c2626b043d51c1e3abffe193f84c3d96bd42",
+     "image_count": 29,
+     "text_count": 27,
+     "text_sha256": "715e1b53eae852681289b029111260b6f6a157851d90470b20b050ca3daacf95",
+     "valid_image_count": 29
+    },
+    "output_bytes": 9555614,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 4,
+    "need": 25,
+    "page": 16,
+    "text": 6,
+    "unrecognized": 1
+   },
+   "size_bytes": 8663515
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 08.epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 13（旋转 0）· 图集页 0 · 混排页 5（内嵌图 9）· 封面 0 · 文字页 5 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "a04fe8e5550322c1a7da20d7d51f2b6a0268387cc4bfd929ab239a3a49be5714",
+     "entries_count": 58,
+     "entries_sha256": "13de9a6ffa4efe04ad835a25fbff35e5f413053cf13d49ccf3f1a5536c2d21e8",
+     "image_count": 25,
+     "text_count": 24,
+     "text_sha256": "1ffa0809933c5f9524a42780ebbccc9e5c3eb21d5ce84f011c1d750db99e3c91",
+     "valid_image_count": 25
+    },
+    "output_bytes": 7828116,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 21,
+    "page": 13,
+    "text": 5,
+    "unrecognized": 1
+   },
+   "size_bytes": 6775008
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 09.epub",
+   "result": {
+    "done": 26,
+    "logs": [
+     "      插图页 17（旋转 0）· 图集页 0 · 混排页 4（内嵌图 10）· 封面 0 · 文字页 7 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "06e408992a0906a3bf68f7ea554976d5b86071b5dc9ff751fbc464ca063d4b13",
+     "entries_count": 69,
+     "entries_sha256": "3d648bf834019b4f04c7155401db7bb26924d14cd13ac73ad574664bcfa2a8da",
+     "image_count": 30,
+     "text_count": 29,
+     "text_sha256": "f0288fb90deda018d3919cf675851b6c1a78b70141b0dcb976f4a82acafd9e83",
+     "valid_image_count": 30
+    },
+    "output_bytes": 10615520,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 4,
+    "need": 26,
+    "page": 17,
+    "text": 7,
+    "unrecognized": 1
+   },
+   "size_bytes": 9947184
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 10.epub",
+   "result": {
+    "done": 26,
+    "logs": [
+     "      插图页 17（旋转 0）· 图集页 0 · 混排页 7（内嵌图 10）· 封面 0 · 文字页 5 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "72dad1608c83bb78b2620cc1ef323d24d1306928f4622c2b1e8fd6b0e2759689",
+     "entries_count": 69,
+     "entries_sha256": "b3d763ac1ac5865abe4b606c76fdaecde22c0366b51f840c3f4505ee996b7921",
+     "image_count": 30,
+     "text_count": 30,
+     "text_sha256": "8e98143a4ffa10280929b8bca90db628d18771885d07e75da3ecf4fd71ee539c",
+     "valid_image_count": 30
+    },
+    "output_bytes": 10619073,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 7,
+    "need": 26,
+    "page": 17,
+    "text": 5,
+    "unrecognized": 1
+   },
+   "size_bytes": 9782288
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 11.epub",
+   "result": {
+    "done": 28,
+    "logs": [
+     "      插图页 20（旋转 0）· 图集页 0 · 混排页 6（内嵌图 11）· 封面 0 · 文字页 6 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "6db8f515c681e8f460ef5cf957dc63592d6efb5ea5560df16814ed82d836210d",
+     "entries_count": 75,
+     "entries_sha256": "c57cf846744c63ea2df56d5786f8593e0c46fe2fda0885e2af94e4a0b7a4f185",
+     "image_count": 34,
+     "text_count": 33,
+     "text_sha256": "9daa5f373f45ac68f94c56ebb22c06d91dd78219f46f0c0183996baca36a7ce8",
+     "valid_image_count": 34
+    },
+    "output_bytes": 11784849,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 28,
+    "page": 20,
+    "text": 6,
+    "unrecognized": 1
+   },
+   "size_bytes": 10300148
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 12.epub",
+   "result": {
+    "done": 14,
+    "logs": [
+     "      插图页 0（旋转 0）· 图集页 0 · 混排页 8（内嵌图 14）· 封面 0 · 文字页 1 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "dd70781ada3f922193f03df26cbeefb9a0f68595f19451e365bdd2387c5096bf",
+     "entries_count": 28,
+     "entries_sha256": "8e927459bbe803396ba686cf1c74879d1d051ecd0c61f01b64f1b6c88b924180",
+     "image_count": 14,
+     "text_count": 10,
+     "text_sha256": "debb32b32264de626d267766cf5d3bd1ef4f38116a2a771b063ef716d93c03e3",
+     "valid_image_count": 14
+    },
+    "output_bytes": 13684957,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 14,
+    "page": 0,
+    "text": 1,
+    "unrecognized": 0
+   },
+   "size_bytes": 14955081
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 12_2.epub",
+   "result": {
+    "done": 14,
+    "logs": [
+     "      插图页 0（旋转 0）· 图集页 0 · 混排页 8（内嵌图 14）· 封面 0 · 文字页 1 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "dd70781ada3f922193f03df26cbeefb9a0f68595f19451e365bdd2387c5096bf",
+     "entries_count": 28,
+     "entries_sha256": "8e927459bbe803396ba686cf1c74879d1d051ecd0c61f01b64f1b6c88b924180",
+     "image_count": 14,
+     "text_count": 10,
+     "text_sha256": "5bb9d0150f41770a1af316a6db9ea10e28ba66508067634607e07efae4af84a7",
+     "valid_image_count": 14
+    },
+    "output_bytes": 13685002,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 14,
+    "page": 0,
+    "text": 1,
+    "unrecognized": 0
+   },
+   "size_bytes": 14955105
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 13.epub",
+   "result": {
+    "done": 18,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 8（内嵌图 17）· 封面 0 · 文字页 6 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "6ec8b85cb4efca0520dc2fd48335aeff776ffff81a080e6ab3a9199508e4b41a",
+     "entries_count": 40,
+     "entries_sha256": "314f2a3e795a4f900eb8b21dcc5daee47aeec8731d4207c0065deabf1c4e7eae",
+     "image_count": 20,
+     "text_count": 16,
+     "text_sha256": "e2d315ade8bd2f76142d92d2991a2c27b5f87c39d56c3780e171c6587b8842d1",
+     "valid_image_count": 20
+    },
+    "output_bytes": 7520132,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 18,
+    "page": 1,
+    "text": 6,
+    "unrecognized": 0
+   },
+   "size_bytes": 8994916
+  },
+  {
+   "file": "变态王子与不笑猫/译文/变态王子与不笑猫 13_2.epub",
+   "result": {
+    "done": 18,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 8（内嵌图 17）· 封面 0 · 文字页 6 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "6ec8b85cb4efca0520dc2fd48335aeff776ffff81a080e6ab3a9199508e4b41a",
+     "entries_count": 40,
+     "entries_sha256": "314f2a3e795a4f900eb8b21dcc5daee47aeec8731d4207c0065deabf1c4e7eae",
+     "image_count": 20,
+     "text_count": 16,
+     "text_sha256": "87b9f1f0b967a5b3d9331abcf429272fd2c78e863c95ec031d384562bf2c879f",
+     "valid_image_count": 20
+    },
+    "output_bytes": 7520170,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 18,
+    "page": 1,
+    "text": 6,
+    "unrecognized": 0
+   },
+   "size_bytes": 8994427
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/原文/我和班上最讨厌的女生结婚了 07.epub",
+   "result": {
+    "done": 23,
+    "logs": [
+     "      插图页 13（旋转 4）· 图集页 0 · 混排页 6（内嵌图 10）· 封面 0 · 文字页 9 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "b208d0dc2067080f58318a88ea176ea312f891d07e19ae949bba3e7b1c7ed32f",
+     "entries_count": 69,
+     "entries_sha256": "d0b5f276a62be5b6732737fecb4cf2a69973b33c5726897550899a415bb1070a",
+     "image_count": 30,
+     "text_count": 35,
+     "text_sha256": "6d1882b4b2e6ec41b2c7646f8404268257d5c2dfc6b5c67a65a2ef43912b72ad",
+     "valid_image_count": 30
+    },
+    "output_bytes": 9500845,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 23,
+    "page": 13,
+    "text": 9,
+    "unrecognized": 0
+   },
+   "size_bytes": 11893243
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/原文/我和班上最讨厌的女生结婚了 08.epub",
+   "result": {
+    "done": 24,
+    "logs": [
+     "      插图页 14（旋转 5）· 图集页 0 · 混排页 7（内嵌图 10）· 封面 0 · 文字页 9 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "b2e4c0fc8cd21cd9c2079ac6d076156b3bb78c9d288bad66f9eb94f593a36213",
+     "entries_count": 72,
+     "entries_sha256": "0d9b819202cc5bff989641d9488a2f8c9ef31f27e9bb30c8c03743852057d0b8",
+     "image_count": 30,
+     "text_count": 38,
+     "text_sha256": "8071daea16268ec26492abc204b25f47b996aa7d098a70a8caf6f3351bc1fc8b",
+     "valid_image_count": 30
+    },
+    "output_bytes": 10907882,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 7,
+    "need": 24,
+    "page": 14,
+    "text": 9,
+    "unrecognized": 0
+   },
+   "size_bytes": 13924815
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/原文/我和班上最讨厌的女生结婚了 09.epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 10（旋转 3）· 图集页 1 · 混排页 5（内嵌图 12）· 封面 0 · 文字页 3 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "38bb9c03abf36b17a550b02b2327756cd9ce2c38851ac26b08aa9aabc663c355",
+     "entries_count": 45,
+     "entries_sha256": "1349fb1a0a503ce12fdb103fd8cfa9c10a11743d34ca08b21ef1fcc01f45e239",
+     "image_count": 21,
+     "text_count": 20,
+     "text_sha256": "02506e19b20644f6e5fc06697f46d4cc0c17dcf7d52d7a80e9ea68e94007bcfc",
+     "valid_image_count": 21
+    },
+    "output_bytes": 25635157,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 22,
+    "page": 11,
+    "text": 3,
+    "unrecognized": 0
+   },
+   "size_bytes": 23352186
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/原文/我和班上最讨厌的女生结婚了 10.epub",
+   "result": {
+    "done": 23,
+    "logs": [
+     "      插图页 14（旋转 5）· 图集页 0 · 混排页 6（内嵌图 9）· 封面 0 · 文字页 9 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "f7048d7f77941bb5736b1d040b06976117650d065fa48805765964150ce4b5c4",
+     "entries_count": 69,
+     "entries_sha256": "b97cf2064f6c6765ff38f0250c67b277c9ebd705f5ecd1d5eddf9b1c1c26507c",
+     "image_count": 29,
+     "text_count": 37,
+     "text_sha256": "82a49adaa6f71601af52c2602c1d95bd7914891ef7105c35b6e498fdad4f84eb",
+     "valid_image_count": 29
+    },
+    "output_bytes": 10354347,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 23,
+    "page": 14,
+    "text": 9,
+    "unrecognized": 0
+   },
+   "size_bytes": 13549552
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/译文/我和班上最讨厌的女生结婚了 01.epub",
+   "result": {
+    "done": 24,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 6（内嵌图 23）· 封面 0 · 文字页 5 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "4a364dcdc5389c505af3781620f179e0a4eae67b96bba0c188ecf0dd9796e03e",
+     "entries_count": 42,
+     "entries_sha256": "54f55a2061c345e068cf809d149161f616a567ec823d58fbdac407ac7d918917",
+     "image_count": 24,
+     "text_count": 14,
+     "text_sha256": "3442f3f89bd9f3fc5570a733978e6f83950470418229a81f4c5a19d76385ce44",
+     "valid_image_count": 24
+    },
+    "output_bytes": 9688663,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 24,
+    "page": 2,
+    "text": 5,
+    "unrecognized": 0
+   },
+   "size_bytes": 3459597
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/译文/我和班上最讨厌的女生结婚了 02.epub",
+   "result": {
+    "done": 25,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 7（内嵌图 24）· 封面 0 · 文字页 5 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "cb8db0ccb583363f3ce005ba6d7f463feed4de07e113bb9165ece14e68f5c30a",
+     "entries_count": 44,
+     "entries_sha256": "b8f9e59bef07786e630921d2dbe643389fb5a8013137285ced6da247ef3b8c24",
+     "image_count": 25,
+     "text_count": 15,
+     "text_sha256": "67f2231c1a12843a8b64cc3f80fc4564d6728f977fb1fa0816c6cc386116db48",
+     "valid_image_count": 25
+    },
+    "output_bytes": 10924045,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 7,
+    "need": 25,
+    "page": 2,
+    "text": 5,
+    "unrecognized": 0
+   },
+   "size_bytes": 3671193
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/译文/我和班上最讨厌的女生结婚了 03.epub",
+   "result": {
+    "done": 25,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 6（内嵌图 24）· 封面 0 · 文字页 5 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "0b18984209bc0338e8bb180c62dcf951152d8eae1e1ad66527500e011dd6b790",
+     "entries_count": 43,
+     "entries_sha256": "42fea47edb2932b930379a4b9aeaa3b53416b4a3e93205b62ec517f5db8f2900",
+     "image_count": 25,
+     "text_count": 14,
+     "text_sha256": "aff4507c2f7420fe5e48eeee68d513a2e0fcb6fd7753179c82c5763a35a6fa30",
+     "valid_image_count": 25
+    },
+    "output_bytes": 11607487,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 25,
+    "page": 2,
+    "text": 5,
+    "unrecognized": 0
+   },
+   "size_bytes": 3904688
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/译文/我和班上最讨厌的女生结婚了 04.epub",
+   "result": {
+    "done": 24,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 6（内嵌图 23）· 封面 0 · 文字页 4 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "9b4d3b6e20871a81ee043909b96fb6db513638491a144724478d485d4a90ec70",
+     "entries_count": 41,
+     "entries_sha256": "7ab4be3b594fe973534f118743dd714314b231594528311ae08a864108c4148c",
+     "image_count": 24,
+     "text_count": 13,
+     "text_sha256": "d2abc32fa55880725862b1c572e0154a8b7b52af9f47b68460f4aebb63694cf4",
+     "valid_image_count": 24
+    },
+    "output_bytes": 9848497,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 24,
+    "page": 2,
+    "text": 4,
+    "unrecognized": 0
+   },
+   "size_bytes": 3450819
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/译文/我和班上最讨厌的女生结婚了 05.epub",
+   "result": {
+    "done": 24,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 5（内嵌图 23）· 封面 0 · 文字页 5 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "9f505e5897a26c64dc235ca5d8b288a54cca50811a3d174e7414060b5f381a5c",
+     "entries_count": 41,
+     "entries_sha256": "974fecab210434e8e638a1d90987386006ef6b62c471c692bd7d2f091cf95fd1",
+     "image_count": 24,
+     "text_count": 13,
+     "text_sha256": "24705e3436327d028cd1500dad4c3f68d339538f14ff0426597d787816d734ee",
+     "valid_image_count": 24
+    },
+    "output_bytes": 9441919,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 24,
+    "page": 2,
+    "text": 5,
+    "unrecognized": 0
+   },
+   "size_bytes": 3562213
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/译文/我和班上最讨厌的女生结婚了 06.epub",
+   "result": {
+    "done": 19,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 5（内嵌图 18）· 封面 0 · 文字页 5 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "7b0717b8917f5c025dc3c8fdf669052771dde20e4433abc0f6a086ffa4fdaae9",
+     "entries_count": 37,
+     "entries_sha256": "c490a0ff51dea2b323222547318a88e4652ec1fe5715e4caafeca9baccb55bc6",
+     "image_count": 20,
+     "text_count": 13,
+     "text_sha256": "7e3797d81a2e04dee74834b4a902e3eb247a0e3a83fb9f4443baf367427b9fae",
+     "valid_image_count": 20
+    },
+    "output_bytes": 8040647,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 19,
+    "page": 2,
+    "text": 5,
+    "unrecognized": 0
+   },
+   "size_bytes": 4444846
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/译文/我和班上最讨厌的女生结婚了 07（润色版）.epub",
+   "result": {
+    "done": 23,
+    "logs": [
+     "      插图页 13（旋转 4）· 图集页 0 · 混排页 6（内嵌图 10）· 封面 0 · 文字页 9 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "b208d0dc2067080f58318a88ea176ea312f891d07e19ae949bba3e7b1c7ed32f",
+     "entries_count": 69,
+     "entries_sha256": "d0b5f276a62be5b6732737fecb4cf2a69973b33c5726897550899a415bb1070a",
+     "image_count": 30,
+     "text_count": 35,
+     "text_sha256": "e369a8a9b9c12973d25da8897b7daf2e0d02da90c3c3de475a951a6a5bae9fdc",
+     "valid_image_count": 30
+    },
+    "output_bytes": 9370727,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 23,
+    "page": 13,
+    "text": 9,
+    "unrecognized": 1
+   },
+   "size_bytes": 11763704
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/译文/我和班上最讨厌的女生结婚了 08（润色版）.epub",
+   "result": {
+    "done": 24,
+    "logs": [
+     "      插图页 14（旋转 5）· 图集页 0 · 混排页 7（内嵌图 10）· 封面 0 · 文字页 9 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "b2e4c0fc8cd21cd9c2079ac6d076156b3bb78c9d288bad66f9eb94f593a36213",
+     "entries_count": 72,
+     "entries_sha256": "0d9b819202cc5bff989641d9488a2f8c9ef31f27e9bb30c8c03743852057d0b8",
+     "image_count": 30,
+     "text_count": 38,
+     "text_sha256": "4211e5525bbe6e682c01af10a12d1d953a58d8cbc02a4e48dd99b3c01687b049",
+     "valid_image_count": 30
+    },
+    "output_bytes": 10780697,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 7,
+    "need": 24,
+    "page": 14,
+    "text": 9,
+    "unrecognized": 0
+   },
+   "size_bytes": 13798103
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/译文/我和班上最讨厌的女生结婚了 09（润色版）.epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 10（旋转 3）· 图集页 1 · 混排页 5（内嵌图 12）· 封面 0 · 文字页 3 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "38bb9c03abf36b17a550b02b2327756cd9ce2c38851ac26b08aa9aabc663c355",
+     "entries_count": 45,
+     "entries_sha256": "1349fb1a0a503ce12fdb103fd8cfa9c10a11743d34ca08b21ef1fcc01f45e239",
+     "image_count": 21,
+     "text_count": 20,
+     "text_sha256": "84b67820f59eba12aa0fb23ae8b532beffb20c3475fd7617e422d17df44ce213",
+     "valid_image_count": 21
+    },
+    "output_bytes": 25523097,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 22,
+    "page": 11,
+    "text": 3,
+    "unrecognized": 0
+   },
+   "size_bytes": 23240650
+  },
+  {
+   "file": "我和班上最讨厌的女生结婚了/译文/我和班上最讨厌的女生结婚了 10（润色版）.epub",
+   "result": {
+    "done": 23,
+    "logs": [
+     "      插图页 14（旋转 5）· 图集页 0 · 混排页 6（内嵌图 9）· 封面 0 · 文字页 9 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "f7048d7f77941bb5736b1d040b06976117650d065fa48805765964150ce4b5c4",
+     "entries_count": 69,
+     "entries_sha256": "b97cf2064f6c6765ff38f0250c67b277c9ebd705f5ecd1d5eddf9b1c1c26507c",
+     "image_count": 29,
+     "text_count": 37,
+     "text_sha256": "99c89154f3ee1a87967996a8c70fc25ea4026836039f0b3c207a37988ed35463",
+     "valid_image_count": 29
+    },
+    "output_bytes": 10232328,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 23,
+    "page": 14,
+    "text": 9,
+    "unrecognized": 0
+   },
+   "size_bytes": 13428181
+  },
+  {
+   "file": "我家的食客掌握世界/译文/我家的食客掌握世界！10.epub",
+   "result": {
+    "done": 14,
+    "logs": [
+     "      插图页 14（旋转 0）· 图集页 0 · 混排页 8（内嵌图 0）· 封面 0 · 文字页 13 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "4575100f24422b86d714f289d2f4aff8112b80efe849667fe9f92e526f70b4a1",
+     "entries_count": 68,
+     "entries_sha256": "2d8f7ae80b4f65996a668a57da651f633a6485735f243c2d8edcbe95b4db8fd9",
+     "image_count": 24,
+     "text_count": 40,
+     "text_sha256": "496961e2e4889cdae83435486846ea93c138a72498131b070ac1a746bf650589",
+     "valid_image_count": 24
+    },
+    "output_bytes": 5460262,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 14,
+    "page": 14,
+    "text": 13,
+    "unrecognized": 2
+   },
+   "size_bytes": 4843083
+  },
+  {
+   "file": "我家的食客掌握世界/译文/我家的食客掌握世界！11.epub",
+   "result": {
+    "done": 15,
+    "logs": [
+     "      插图页 15（旋转 0）· 图集页 0 · 混排页 8（内嵌图 0）· 封面 0 · 文字页 16 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "3f8ce7771cd0b77ab770cbc8e79026820c481e1381eb6adc8d0a91c5b7282d3c",
+     "entries_count": 73,
+     "entries_sha256": "41e855227ede59337d6036651ba1733b10cc3627c09f3d45158859e1069a83ee",
+     "image_count": 25,
+     "text_count": 44,
+     "text_sha256": "684dac1fc115468a825b4a5c3675489f7e2b0030654f13e6c0ac05d1a2559c5d",
+     "valid_image_count": 25
+    },
+    "output_bytes": 5780720,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 15,
+    "page": 15,
+    "text": 16,
+    "unrecognized": 2
+   },
+   "size_bytes": 5094040
+  },
+  {
+   "file": "我家的食客掌握世界/译文/我家的食客掌握世界！12.epub",
+   "result": {
+    "done": 17,
+    "logs": [
+     "      插图页 17（旋转 0）· 图集页 0 · 混排页 10（内嵌图 0）· 封面 0 · 文字页 17 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "40cac02774e1b34a937122cd1888bfac3b997e93eacc64c6269819730d1d83a6",
+     "entries_count": 82,
+     "entries_sha256": "ec34354a5b556a01e3de0a8a0a212132cb42a9a133daa7520fec04bb88f916e6",
+     "image_count": 29,
+     "text_count": 49,
+     "text_sha256": "c0f8a876f3464c0fede1b07a67a8b84bbf591eff4916a73015166d85fb9578b7",
+     "valid_image_count": 29
+    },
+    "output_bytes": 6722859,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 10,
+    "need": 17,
+    "page": 17,
+    "text": 17,
+    "unrecognized": 2
+   },
+   "size_bytes": 5907446
+  },
+  {
+   "file": "我家的食客掌握世界/译文/我家的食客掌握世界！13.epub",
+   "result": {
+    "done": 17,
+    "logs": [
+     "      插图页 17（旋转 0）· 图集页 0 · 混排页 8（内嵌图 0）· 封面 0 · 文字页 17 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "974da51257e42cb573f4e000d6e14b693b1550b920f424d0cbc0d0707114f80c",
+     "entries_count": 76,
+     "entries_sha256": "6c082a958433b4139040106fff08a3f7c35f3ab501759c68f657c6336a0280aa",
+     "image_count": 25,
+     "text_count": 47,
+     "text_sha256": "f1957c3e2a857491dd72e7fc8142dd1a1bfed8351139e54588babff2d5cf2640",
+     "valid_image_count": 25
+    },
+    "output_bytes": 8006571,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 17,
+    "page": 17,
+    "text": 17,
+    "unrecognized": 0
+   },
+   "size_bytes": 10140071
+  },
+  {
+   "file": "我家的食客掌握世界/译文/我家的食客掌握世界！14.epub",
+   "result": {
+    "done": 9,
+    "logs": [
+     "      插图页 9（旋转 0）· 图集页 0 · 混排页 7（内嵌图 0）· 封面 0 · 文字页 11 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "9fb8da7b0328839ea5e78f18bfcdfe7912a487866dc3b7381fb391fdbd58bee1",
+     "entries_count": 52,
+     "entries_sha256": "ee5a53c2acd4e7ab516826c1c087c2fd370b9a21c76437fc8d37ac038f034aa3",
+     "image_count": 16,
+     "text_count": 32,
+     "text_sha256": "349ad91cd64d0ecd320edd251cf786bf0c4f86a1031285d9149b53c7d45017d6",
+     "valid_image_count": 16
+    },
+    "output_bytes": 3752989,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 7,
+    "need": 9,
+    "page": 9,
+    "text": 11,
+    "unrecognized": 0
+   },
+   "size_bytes": 4782648
+  },
+  {
+   "file": "我家的食客掌握世界/译文/我家的食客掌握世界！15.epub",
+   "result": {
+    "done": 15,
+    "logs": [
+     "      插图页 15（旋转 0）· 图集页 0 · 混排页 8（内嵌图 0）· 封面 0 · 文字页 13 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "37d731a152e110571109dfae71c7953da48197a6beacafaa28df0a84d0b8c0f8",
+     "entries_count": 69,
+     "entries_sha256": "1d117cf50d4f5fdc3fa308ff05c08c6105ad3bbeb3fef992991a088420bc9576",
+     "image_count": 23,
+     "text_count": 41,
+     "text_sha256": "7cb7e1d79eb70b82ca79dc90d5f8e3e6ec79fa0372391e073652e6fab782e56c",
+     "valid_image_count": 23
+    },
+    "output_bytes": 6328752,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 15,
+    "page": 15,
+    "text": 13,
+    "unrecognized": 0
+   },
+   "size_bytes": 8180434
+  },
+  {
+   "file": "我家的食客掌握世界/译文/我家的食客掌握世界！16.epub",
+   "result": {
+    "done": 13,
+    "logs": [
+     "      插图页 13（旋转 0）· 图集页 0 · 混排页 8（内嵌图 0）· 封面 0 · 文字页 12 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "79314793796535fb30545af85a75b2f01af5f1595853f2e7c2afea627988e452",
+     "entries_count": 63,
+     "entries_sha256": "e70eca194bfaa032a5503c6baa9551cea0cca4f7a2e7f2a6bb50b031d35c75ca",
+     "image_count": 21,
+     "text_count": 38,
+     "text_sha256": "ac3a64b1026ce6ae47a6cb4e5ea6abdb326cc2b3066a0a82a3aa2bf1eb64d54f",
+     "valid_image_count": 21
+    },
+    "output_bytes": 6427253,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 13,
+    "page": 13,
+    "text": 12,
+    "unrecognized": 0
+   },
+   "size_bytes": 8190112
+  },
+  {
+   "file": "我的文艺部里不可能会有bitch/译文/我的文艺部里不可能会有bitch 05.epub",
+   "result": {
+    "done": 19,
+    "logs": [
+     "      插图页 19（旋转 4）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 22 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "5162d409060a911308bedcf0d9edf241e1dc6f298ee90de9fdc4d0a41d0f0d23",
+     "entries_count": 68,
+     "entries_sha256": "3cb47dd046441357501151749052c94ed28adef86e57b195cb4662d8be819b45",
+     "image_count": 20,
+     "text_count": 43,
+     "text_sha256": "5640b9b1fc7272ba30134106727cd4f7ba965fa5a33c1c8dff42b2944da24407",
+     "valid_image_count": 20
+    },
+    "output_bytes": 7171305,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 0,
+    "need": 19,
+    "page": 19,
+    "text": 22,
+    "unrecognized": 1
+   },
+   "size_bytes": 3490503
+  },
+  {
+   "file": "我的文艺部里不可能会有bitch/译文/我的文艺部里不可能会有bitch 06.epub",
+   "result": {
+    "done": 20,
+    "logs": [
+     "      插图页 20（旋转 4）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 22 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "3fd257af4940b529d6777c01344f99192240e193c34c8987348ec1b85543d644",
+     "entries_count": 69,
+     "entries_sha256": "f01a1818479ba379a1537c38cf2748b9b01a8af997151d69659add1e78da77ee",
+     "image_count": 20,
+     "text_count": 44,
+     "text_sha256": "ca55d2d40acbec5d6990f06874e22f8c199bbfa0df35e270c5c0ba4ce3dfdaaa",
+     "valid_image_count": 20
+    },
+    "output_bytes": 7845215,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 0,
+    "need": 20,
+    "page": 20,
+    "text": 22,
+    "unrecognized": 0
+   },
+   "size_bytes": 3674027
+  },
+  {
+   "file": "我的文艺部里不可能会有bitch/译文/我的文艺部里不可能会有bitch 07.epub",
+   "result": {
+    "done": 19,
+    "logs": [
+     "      插图页 19（旋转 4）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 21 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "921578c29e988c9b8f65460fecb588522c00ae43f6fb284f0b8e2724406df61d",
+     "entries_count": 66,
+     "entries_sha256": "70809aa08bb0813d82e17e399ce5d98e2626b2989616350509700f465f445ca0",
+     "image_count": 19,
+     "text_count": 42,
+     "text_sha256": "75ea4edfc8349a6465161e169fda862db7e1c083ee2b2b01b073b9e2a547caff",
+     "valid_image_count": 19
+    },
+    "output_bytes": 7361020,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 0,
+    "need": 19,
+    "page": 19,
+    "text": 21,
+    "unrecognized": 0
+   },
+   "size_bytes": 3586405
+  },
+  {
+   "file": "我的文艺部里不可能会有bitch/译文/我的文艺部里不可能会有bitch 08.epub",
+   "result": {
+    "done": 20,
+    "logs": [
+     "      插图页 20（旋转 4）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 21 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "bf98eb0c77260b9c8fd2b23aebbb25bb5a7e060a7d3e40dc5bf9adf85935f9b0",
+     "entries_count": 68,
+     "entries_sha256": "2b7adfde1e38ab4f69929b1366ad4a0cb0d9959fd723eb00497da6eccd7ee84b",
+     "image_count": 20,
+     "text_count": 43,
+     "text_sha256": "85cc6622628c2cfe234ec8f5ca34d31f096e73d8dbc6936cf938c38d2db342b4",
+     "valid_image_count": 20
+    },
+    "output_bytes": 7595953,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 0,
+    "need": 20,
+    "page": 20,
+    "text": 21,
+    "unrecognized": 0
+   },
+   "size_bytes": 3680855
+  },
+  {
+   "file": "我的文艺部里不可能会有bitch/译文/我的文艺部里不可能会有bitch 09.epub",
+   "result": {
+    "done": 18,
+    "logs": [
+     "      插图页 19（旋转 3）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 29 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "4e24548439fe6a26589ab356a8e490cac9ddafdc74965689762346285da98c84",
+     "entries_count": 75,
+     "entries_sha256": "e2e545d3eeb568960f0273d7a5ee0f92f6721993ac77e3e52c53fba465ccc8c5",
+     "image_count": 20,
+     "text_count": 50,
+     "text_sha256": "4c641ac84def6acc615ed12fedf80346c8ded5d47c978507461151d6615529e1",
+     "valid_image_count": 20
+    },
+    "output_bytes": 6857494,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 0,
+    "need": 18,
+    "page": 19,
+    "text": 29,
+    "unrecognized": 1
+   },
+   "size_bytes": 3412859
+  },
+  {
+   "file": "我的文艺部里不可能会有bitch/译文/我的文艺部里不可能会有bitch 10.epub",
+   "result": {
+    "done": 17,
+    "logs": [
+     "      插图页 18（旋转 5）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 24 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "68e4783e2cd968799a03f4e0697a0cc4de981077a8c437dd26207bcc16a6553d",
+     "entries_count": 68,
+     "entries_sha256": "ed350bfaf832d2646f61117cc1cf883622654dc3a3615c3dda0c5d23962f5524",
+     "image_count": 18,
+     "text_count": 44,
+     "text_sha256": "e72ee46b5c5e8a9a0e1eb7368122f0877186a3432f6e54a70a974fc9f62cf92f",
+     "valid_image_count": 18
+    },
+    "output_bytes": 6987544,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 0,
+    "need": 17,
+    "page": 18,
+    "text": 24,
+    "unrecognized": 0
+   },
+   "size_bytes": 3289891
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 10 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 3,
+    "logs": [
+     "      插图页 25（旋转 3）· 图集页 0 · 混排页 16（内嵌图 0）· 封面 0 · 文字页 12 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "a39b6b1fedc52ff04d45d89ab071f22dfee8c5e0234d8c08095d1b639028798f",
+     "entries_count": 111,
+     "entries_sha256": "d341ffbd44549116acc6a91d897caf20cd1b8895b194d22b0b8399cf70e42a04",
+     "image_count": 52,
+     "text_count": 55,
+     "text_sha256": "47417d528a15e44dc5c6be172a7f7180a4a762190a575317cc9c665a9f0abd08",
+     "valid_image_count": 52
+    },
+    "output_bytes": 11680832,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 16,
+    "need": 3,
+    "page": 25,
+    "text": 12,
+    "unrecognized": 0
+   },
+   "size_bytes": 12493009
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 11 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 3,
+    "logs": [
+     "      插图页 23（旋转 3）· 图集页 0 · 混排页 15（内嵌图 0）· 封面 0 · 文字页 13 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "cf8fca3ae172896f9e48f620ef99288c8e18b56e11c3e6a0858b26942eb5b179",
+     "entries_count": 99,
+     "entries_sha256": "1784b347fa7e95da25dd18d9c728e2ed03232c9551053a3d22d37a786c76a077",
+     "image_count": 42,
+     "text_count": 53,
+     "text_sha256": "262639a68bd4c3226809f89519493649b6734ae1d8db35dd7aa097e3a8c76ac5",
+     "valid_image_count": 42
+    },
+    "output_bytes": 13266540,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 15,
+    "need": 3,
+    "page": 23,
+    "text": 13,
+    "unrecognized": 0
+   },
+   "size_bytes": 14148964
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 12 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 3,
+    "logs": [
+     "      插图页 23（旋转 3）· 图集页 0 · 混排页 16（内嵌图 0）· 封面 0 · 文字页 13 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "4e6b3c7e6025c5461d76e2737d54d68244b61fedccaf6b28e83b840deb8b398f",
+     "entries_count": 114,
+     "entries_sha256": "679a69f3260396b680d6ee6c72f6077c13b13e23984d782c7fde84a4ac0a9866",
+     "image_count": 56,
+     "text_count": 54,
+     "text_sha256": "869ae9f28bab1ccdd8d796979b6a5f8e06426df5d89ec4dd645ae34caedd4eb8",
+     "valid_image_count": 56
+    },
+    "output_bytes": 12581382,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 16,
+    "need": 3,
+    "page": 23,
+    "text": 13,
+    "unrecognized": 0
+   },
+   "size_bytes": 13407661
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 13 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 3,
+    "logs": [
+     "      插图页 24（旋转 3）· 图集页 0 · 混排页 19（内嵌图 0）· 封面 0 · 文字页 8 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "e3f2695737710848b374c4d81556caf5cec441a9a1629f3319b244297e4f4911",
+     "entries_count": 117,
+     "entries_sha256": "0b8962f44a4d31a0e6f907cb56ca96160b134109f37804aee735a2107805884c",
+     "image_count": 60,
+     "text_count": 53,
+     "text_sha256": "a48a7c58c689b11dfb050d22fed3fea7dbbb55e51670ab6382bf78cd6db46a43",
+     "valid_image_count": 60
+    },
+    "output_bytes": 13167509,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 19,
+    "need": 3,
+    "page": 24,
+    "text": 8,
+    "unrecognized": 0
+   },
+   "size_bytes": 14087261
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 14 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 3,
+    "logs": [
+     "      插图页 23（旋转 3）· 图集页 0 · 混排页 15（内嵌图 0）· 封面 0 · 文字页 9 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "dcaf6499686405485bd57e88d28af148b26bb505eadc99e6e77808d9d030d69e",
+     "entries_count": 308,
+     "entries_sha256": "620210c743f1a8f88277f725dc30974bc00060c03eb7485d51cdce3475b91991",
+     "image_count": 255,
+     "text_count": 49,
+     "text_sha256": "7b18d9d9e3e829ea2207827827a1e0c4c7259d9ed63f08d516c61423cb872b90",
+     "valid_image_count": 255
+    },
+    "output_bytes": 14167607,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 15,
+    "need": 3,
+    "page": 23,
+    "text": 9,
+    "unrecognized": 0
+   },
+   "size_bytes": 15109835
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 15 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 3,
+    "logs": [
+     "      插图页 24（旋转 3）· 图集页 0 · 混排页 17（内嵌图 0）· 封面 0 · 文字页 7 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "0621feeff77f9d5c37397dfa3266352b6b4728d71a5b9609a728f40a613d6e6a",
+     "entries_count": 226,
+     "entries_sha256": "17d33c5d4d07f3fff0f93d6336fdb7f9f49e4fed6113a0a6c9258fc6dd57b44b",
+     "image_count": 172,
+     "text_count": 50,
+     "text_sha256": "ddf64c37c0387b0eb132b051d3890052cd3e7342ac119565a860847c43ccfa9c",
+     "valid_image_count": 172
+    },
+    "output_bytes": 12963172,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 17,
+    "need": 3,
+    "page": 24,
+    "text": 7,
+    "unrecognized": 0
+   },
+   "size_bytes": 13817704
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 16 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 3,
+    "logs": [
+     "      插图页 24（旋转 3）· 图集页 1 · 混排页 15（内嵌图 0）· 封面 0 · 文字页 11 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "cf6dd467da434bca9c5b80c4f9a98697297fe3b9822b187ab7f9b2cf474a2914",
+     "entries_count": 1221,
+     "entries_sha256": "de4792eb0c5aa5b69592cbc77630cd539e480f617cbfb2dfc540707f8c217db0",
+     "image_count": 1164,
+     "text_count": 53,
+     "text_sha256": "f9005aaecf3f3aa6ab341819c761591ff45c6430a6da848795f87341e758d65a",
+     "valid_image_count": 1164
+    },
+    "output_bytes": 18813049,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 15,
+    "need": 3,
+    "page": 25,
+    "text": 11,
+    "unrecognized": 0
+   },
+   "size_bytes": 19688179
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 17 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 3,
+    "logs": [
+     "      插图页 24（旋转 3）· 图集页 0 · 混排页 15（内嵌图 0）· 封面 0 · 文字页 9 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "0a21fbb5335de30432e65b59b0303967ff0537cfdc0c0bb4aac8b11dc0f93203",
+     "entries_count": 130,
+     "entries_sha256": "8f193bf0c37b74487a9f8d9e327da0bb70b7b63622a843cf068459e3e013bcdd",
+     "image_count": 76,
+     "text_count": 50,
+     "text_sha256": "37c0e624f31ae23573e1b63c5e058cd3e2e958cb970b85f980c814982e3515f8",
+     "valid_image_count": 76
+    },
+    "output_bytes": 11571670,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 15,
+    "need": 3,
+    "page": 24,
+    "text": 9,
+    "unrecognized": 0
+   },
+   "size_bytes": 12400492
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 18 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 3,
+    "logs": [
+     "      插图页 25（旋转 3）· 图集页 0 · 混排页 20（内嵌图 0）· 封面 0 · 文字页 7 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "3cc898b8f2943a06ca9c5b4b3fc1c716ed2f0e06243dd229241c942d6293ed13",
+     "entries_count": 1619,
+     "entries_sha256": "cca2534556d4717d43ea37fe5c653d3b512bf554fb894f73a05ef70930e08bf3",
+     "image_count": 1561,
+     "text_count": 54,
+     "text_sha256": "81c6521d26bd08f269dfbab405227af0c2aee28180dfd0c844dd7ef09d62b9d4",
+     "valid_image_count": 1561
+    },
+    "output_bytes": 18454039,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 20,
+    "need": 3,
+    "page": 25,
+    "text": 7,
+    "unrecognized": 0
+   },
+   "size_bytes": 19380527
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 19 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 3,
+    "logs": [
+     "      插图页 25（旋转 3）· 图集页 0 · 混排页 16（内嵌图 0）· 封面 0 · 文字页 9 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "61e7cc7c03113c745701a97c7ac0c681b68f03df1d98a5df861ab7d1cc756966",
+     "entries_count": 1025,
+     "entries_sha256": "8b034b25b576574f4a94dae67723902a493b3b785d24e4a44ce02ee85446614d",
+     "image_count": 969,
+     "text_count": 52,
+     "text_sha256": "0f4a89980a9187ce9581a66076ac862391f73d12335c2669e7813f9b7751ad62",
+     "valid_image_count": 969
+    },
+    "output_bytes": 15891161,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 16,
+    "need": 3,
+    "page": 25,
+    "text": 9,
+    "unrecognized": 0
+   },
+   "size_bytes": 16786584
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 20 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 29,
+    "logs": [
+     "      插图页 29（旋转 0）· 图集页 0 · 混排页 23（内嵌图 0）· 封面 0 · 文字页 7 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "e2c8487f3b1548949a839ea34e130a4d5f5da93baa7f65c5ff3ebbbccd9c3d10",
+     "entries_count": 1501,
+     "entries_sha256": "88366a73c98c78f53f498892571e65922a47b65188382ceb18c8a548a5fb9d58",
+     "image_count": 1433,
+     "text_count": 65,
+     "text_sha256": "ef6d5dc544a5fb02b956e363fca2ef9326e94f2d47887827c8596dba34cb18cf",
+     "valid_image_count": 1433
+    },
+    "output_bytes": 17187536,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 23,
+    "need": 29,
+    "page": 29,
+    "text": 7,
+    "unrecognized": 1
+   },
+   "size_bytes": 20884225
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 21 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 23,
+    "logs": [
+     "      插图页 23（旋转 0）· 图集页 0 · 混排页 23（内嵌图 0）· 封面 0 · 文字页 7 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "f7e3de15473bfdacf334c6fd2f4742802ebf30cce893b518328b440f5d6d755d",
+     "entries_count": 1569,
+     "entries_sha256": "ba41ee879d81967ed6d97a47b95783bb35373abcdf57d4ed107afc771ad8cf5d",
+     "image_count": 1507,
+     "text_count": 59,
+     "text_sha256": "fcdeab06fddf08492233071b2e32fe63312469d46d9c86c2536071968eb14323",
+     "valid_image_count": 1507
+    },
+    "output_bytes": 12971156,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 23,
+    "need": 23,
+    "page": 23,
+    "text": 7,
+    "unrecognized": 0
+   },
+   "size_bytes": 15679790
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 22 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 21（旋转 3）· 图集页 0 · 混排页 19（内嵌图 1）· 封面 0 · 文字页 10 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "e7ee5836e0969a70e8f2f05112c7f4804b1a3f877de8b69fa8ee14855a5df86b",
+     "entries_count": 1417,
+     "entries_sha256": "ba29aa60d5161babc232e29a2722125e3c6b4b197ee59a442037f41127b90ff7",
+     "image_count": 1358,
+     "text_count": 56,
+     "text_sha256": "c778cc4d1fd17b9e3a484d375725f264e432aa72819648b57d88d4e590120f32",
+     "valid_image_count": 1358
+    },
+    "output_bytes": 12132649,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 19,
+    "need": 22,
+    "page": 21,
+    "text": 10,
+    "unrecognized": 0
+   },
+   "size_bytes": 17470159
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 23 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 26,
+    "logs": [
+     "      插图页 26（旋转 3）· 图集页 0 · 混排页 18（内嵌图 0）· 封面 0 · 文字页 13 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "a75b4fea29730a9a488a722e9374294d99ac84a4dc23336fb281a610201f6953",
+     "entries_count": 906,
+     "entries_sha256": "0987800276061888c230ed831ae3f09b3752e4b55669cf51bd4b38352bdbeada",
+     "image_count": 840,
+     "text_count": 63,
+     "text_sha256": "3acea59226e985660c3a817c3d56084294f9242ded2ab35919ec905ab99df09c",
+     "valid_image_count": 840
+    },
+    "output_bytes": 13903153,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 18,
+    "need": 26,
+    "page": 26,
+    "text": 13,
+    "unrecognized": 0
+   },
+   "size_bytes": 19585800
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 24 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 25,
+    "logs": [
+     "      插图页 24（旋转 3）· 图集页 0 · 混排页 18（内嵌图 1）· 封面 0 · 文字页 12 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "e0f52625fb52a87cfe1647449713304f41fd0448d5a403647608b1e7d8726bcc",
+     "entries_count": 1603,
+     "entries_sha256": "b31225ea0e63be3c86d366a3dd9a38a6fe31eb3a540dae39a7bf5accca7dff64",
+     "image_count": 1540,
+     "text_count": 60,
+     "text_sha256": "b539eefbb09cfe298fc91d869b02dcc01d10d1ae3f9cfbc5126d1a5f93b2f03e",
+     "valid_image_count": 1540
+    },
+    "output_bytes": 11639739,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 18,
+    "need": 25,
+    "page": 24,
+    "text": 12,
+    "unrecognized": 0
+   },
+   "size_bytes": 15444251
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 25 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 22（旋转 3）· 图集页 0 · 混排页 20（内嵌图 0）· 封面 0 · 文字页 9 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "4e016d743f9e1c85eaae3ff19df1c72e1cb9c736bcda8fc56fc58a4b6c85972c",
+     "entries_count": 997,
+     "entries_sha256": "255da925da400135ac4913c1a2d799988b7a808d1055d70d3356437510a8d8ad",
+     "image_count": 937,
+     "text_count": 57,
+     "text_sha256": "4d2724b249f522ff791cacd933151b98224a22df4fa78ba2ce5d9a2601a2c5d4",
+     "valid_image_count": 937
+    },
+    "output_bytes": 10310903,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 20,
+    "need": 22,
+    "page": 22,
+    "text": 9,
+    "unrecognized": 0
+   },
+   "size_bytes": 13449837
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 26 (GAノベル) (森田 季節) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 22（旋转 3）· 图集页 0 · 混排页 16（内嵌图 0）· 封面 0 · 文字页 13 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "c71db9667200fbb324133d01a926a8b99a20e126495068a076c550df3a2eb73c",
+     "entries_count": 1616,
+     "entries_sha256": "58bc6235b24be8b88c79d32fdc2790f2365402d286f13557a10b12b3118b68f1",
+     "image_count": 1556,
+     "text_count": 57,
+     "text_sha256": "b08e3014ced2d884fec69b6b9d432b148b383bfe7ada6ba059c6f8b73c59277b",
+     "valid_image_count": 1556
+    },
+    "output_bytes": 11584176,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 16,
+    "need": 22,
+    "page": 22,
+    "text": 13,
+    "unrecognized": 0
+   },
+   "size_bytes": 16602199
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 27 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 22（旋转 3）· 图集页 0 · 混排页 16（内嵌图 0）· 封面 0 · 文字页 14 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "a111074b63e176810783e8456c4a573eb9240b563e8e02fd4908601a0480baba",
+     "entries_count": 1157,
+     "entries_sha256": "73c49302ba43029cc407a1b9a20e39d1eacdbfea30c235516195692e244ec8e0",
+     "image_count": 1096,
+     "text_count": 58,
+     "text_sha256": "0df9d728975ad2f2a0b2b230081f3c4153da578440da8d47497664b6a5df11b7",
+     "valid_image_count": 1096
+    },
+    "output_bytes": 11854218,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 16,
+    "need": 22,
+    "page": 22,
+    "text": 14,
+    "unrecognized": 0
+   },
+   "size_bytes": 18917569
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 28 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 21（旋转 3）· 图集页 0 · 混排页 16（内嵌图 0）· 封面 0 · 文字页 13 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "8e3b4ef25bf8109cd0caebf062c922b11cea1143f5e2f6536b6166479dcc65ad",
+     "entries_count": 571,
+     "entries_sha256": "795b7a5ac99b22de16b13f9e7a8e81036339ec5712bab7bdb09433093312c7da",
+     "image_count": 512,
+     "text_count": 56,
+     "text_sha256": "5df984f0a7498d76bef50e37f60192ac215951f0a3f41dd1490d6358a92be4e1",
+     "valid_image_count": 512
+    },
+    "output_bytes": 10949601,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 16,
+    "need": 21,
+    "page": 21,
+    "text": 13,
+    "unrecognized": 0
+   },
+   "size_bytes": 18873605
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/原文/スライム倒して300年、知らないうちにレベルMAXになってました 29 (GAノベル) (森田 季節, 紅緒) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+   "result": {
+    "done": 23,
+    "logs": [
+     "      插图页 23（旋转 3）· 图集页 0 · 混排页 19（内嵌图 0）· 封面 0 · 文字页 13 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "929a30d5244647af69f2248c9e06ab1965736419e719db5b99d5cbf71ca73321",
+     "entries_count": 754,
+     "entries_sha256": "1d65343c7b5841e325ea43df489364cd66aada8f3ad10721a539b8cf99239617",
+     "image_count": 690,
+     "text_count": 61,
+     "text_sha256": "206f5c331c395a95ff693415405c6906ea4ace73534500bb90de2ae372bc461f",
+     "valid_image_count": 690
+    },
+    "output_bytes": 10409432,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 19,
+    "need": 23,
+    "page": 23,
+    "text": 13,
+    "unrecognized": 0
+   },
+   "size_bytes": 13515224
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 01 - 森田季节.epub",
+   "result": {
+    "done": 19,
+    "logs": [
+     "      插图页 7（旋转 1）· 图集页 0 · 混排页 10（内嵌图 12）· 封面 0 · 文字页 6 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "9c0ca202d6963688651bdb48172b8bc7ba71c1ca0f6b2cc04e6a9dd4bdc19bf1",
+     "entries_count": 56,
+     "entries_sha256": "a32e9d8702a5d8f78fe6893b0ef52f3f8411d960901468ce0a45c931c4f37a8b",
+     "image_count": 25,
+     "text_count": 24,
+     "text_sha256": "38947c048cba878377d883fc0bba04d8f5ad04b8ced396113ea70723c67668df",
+     "valid_image_count": 25
+    },
+    "output_bytes": 8746944,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 10,
+    "need": 19,
+    "page": 7,
+    "text": 6,
+    "unrecognized": 1
+   },
+   "size_bytes": 6316336
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 02 - 森田季节.epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 10（旋转 1）· 图集页 0 · 混排页 9（内嵌图 12）· 封面 0 · 文字页 9 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "cce394f1cdccb2595c61353c7b5da17c07b975efefbae143830d1efab9e2ed01",
+     "entries_count": 60,
+     "entries_sha256": "727080e2c909ff4e7d494f5ff0f748db7dee9bee68e668b38d9bfabeb0e7ad50",
+     "image_count": 24,
+     "text_count": 29,
+     "text_sha256": "ca88f91d8d9afef9f768c7679006f4383c870099f6bd0be1c37f602e76c56ce3",
+     "valid_image_count": 24
+    },
+    "output_bytes": 9425084,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 9,
+    "need": 22,
+    "page": 10,
+    "text": 9,
+    "unrecognized": 0
+   },
+   "size_bytes": 7367434
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 03 - 森田季节.epub",
+   "result": {
+    "done": 19,
+    "logs": [
+     "      插图页 6（旋转 1）· 图集页 0 · 混排页 8（内嵌图 13）· 封面 0 · 文字页 7 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "028f85d09aff71a7a57f0f9c3ddae180479ce379bc09432258f85424434def03",
+     "entries_count": 51,
+     "entries_sha256": "da8f0bf9dd949f02ba11bb9e85e8aac6fa9615f7777505a328dd6a56fcc1bd2f",
+     "image_count": 22,
+     "text_count": 22,
+     "text_sha256": "0117f8d79903c5041edc728b22f5dd82bb1ca66d2f825cd96e536a8694875d92",
+     "valid_image_count": 22
+    },
+    "output_bytes": 8407709,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 19,
+    "page": 6,
+    "text": 7,
+    "unrecognized": 0
+   },
+   "size_bytes": 5724347
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 04 - 森田季节.epub",
+   "result": {
+    "done": 18,
+    "logs": [
+     "      插图页 4（旋转 1）· 图集页 0 · 混排页 9（内嵌图 14）· 封面 0 · 文字页 5 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "bb36375c57b1b5e02795c455060265dfb266aaf04d6e176f0abd91537323ba29",
+     "entries_count": 49,
+     "entries_sha256": "99f2fd9e02ef8ff4b4cc407a83ad565dd76e0a6c9b76e726a228df3c8d3efa06",
+     "image_count": 23,
+     "text_count": 19,
+     "text_sha256": "7415efd02776afe47b7ffbdc5968c02aadce9ba88eae7b85b8a69199f4b91d21",
+     "valid_image_count": 23
+    },
+    "output_bytes": 9021742,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 9,
+    "need": 18,
+    "page": 4,
+    "text": 5,
+    "unrecognized": 1
+   },
+   "size_bytes": 6152655
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 05 - 森田季节.epub",
+   "result": {
+    "done": 23,
+    "logs": [
+     "      插图页 13（旋转 3）· 图集页 0 · 混排页 9（内嵌图 10）· 封面 0 · 文字页 9 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "f09e9635fb994e307f26193f94610fa3e23541c56c816831dfe2ffc715c88231",
+     "entries_count": 74,
+     "entries_sha256": "16ee1facfb26c23cd26bb4812e736fc5f5a77b317c79e8c84d79d47261796fef",
+     "image_count": 35,
+     "text_count": 32,
+     "text_sha256": "90b89081d50a932b2048bc8afc5d214c89a35e96c9fb4652af99ba100b1b5605",
+     "valid_image_count": 35
+    },
+    "output_bytes": 10604206,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 9,
+    "need": 23,
+    "page": 13,
+    "text": 9,
+    "unrecognized": 2
+   },
+   "size_bytes": 7583315
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 06 - 森田季节.epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 11（旋转 3）· 图集页 0 · 混排页 10（内嵌图 10）· 封面 0 · 文字页 6 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "703bb62eee6de1aa494afb3036b937582cd74f1e8b1fa790ea1e52d57febb3b2",
+     "entries_count": 61,
+     "entries_sha256": "cb7fc9c6ebc1bf0065eef11616bab1ab9859cf9a386d7d1fce85bcfea8975822",
+     "image_count": 26,
+     "text_count": 28,
+     "text_sha256": "45bac807b3bfa29a025282467cf24075537e801c07271fbb5dd60a4164b05fe8",
+     "valid_image_count": 26
+    },
+    "output_bytes": 9384083,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 10,
+    "need": 21,
+    "page": 11,
+    "text": 6,
+    "unrecognized": 1
+   },
+   "size_bytes": 6461934
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 07 - 森田季节.epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 11（旋转 0）· 图集页 0 · 混排页 9（内嵌图 10）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "5aadd4c231b94992e20a1a1202f371f48b81fae8403a94ddc5a8540cba1c7d6a",
+     "entries_count": 77,
+     "entries_sha256": "3adbfb16cfb295f527e8bbc0462dd231a48fdeb5a39390efa889eb7605a5981d",
+     "image_count": 42,
+     "text_count": 29,
+     "text_sha256": "e1e054e223dc619ee9da1d84d1baa2d0255f67e4e7b08082ffb35f96b20c819f",
+     "valid_image_count": 42
+    },
+    "output_bytes": 9730161,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 9,
+    "need": 21,
+    "page": 11,
+    "text": 8,
+    "unrecognized": 1
+   },
+   "size_bytes": 7203536
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 08 - 森田季节.epub",
+   "result": {
+    "done": 23,
+    "logs": [
+     "      插图页 11（旋转 0）· 图集页 0 · 混排页 10（内嵌图 12）· 封面 0 · 文字页 5 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "2b771802bb7caa67b3b6d3162095e44c02ca78230339ec62fdfae387de3fd4c5",
+     "entries_count": 67,
+     "entries_sha256": "8017461703eff2b0b80e69d7f7af96deb2119f4891bb1c7ae1c9f9b3aac6ce56",
+     "image_count": 34,
+     "text_count": 27,
+     "text_sha256": "229dde55243da761da4db365daa56273915c383220fbde490dd7c7bb020c702b",
+     "valid_image_count": 34
+    },
+    "output_bytes": 9799709,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 10,
+    "need": 23,
+    "page": 11,
+    "text": 5,
+    "unrecognized": 1
+   },
+   "size_bytes": 7303291
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 09 - 森田季节.epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 11（旋转 0）· 图集页 0 · 混排页 10（内嵌图 10）· 封面 0 · 文字页 7 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "4ba28c7c85019036cafdbf739fc004aa95ae32aa95c791a6fcf85e207338ed53",
+     "entries_count": 64,
+     "entries_sha256": "d384fb2ab75a53e716517c8bd64114399ad27e162fff4a438e2d34f0df071bf0",
+     "image_count": 29,
+     "text_count": 29,
+     "text_sha256": "05e7e7a326ce4e4172ce75c7f8417443d444badc21bcf3f4797581801fc91c93",
+     "valid_image_count": 29
+    },
+    "output_bytes": 9451035,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 10,
+    "need": 21,
+    "page": 11,
+    "text": 7,
+    "unrecognized": 1
+   },
+   "size_bytes": 7061887
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 10 - 森田季节.epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 11（旋转 0）· 图集页 0 · 混排页 9（内嵌图 10）· 封面 0 · 文字页 6 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "46294187b4f3fd47c8ee18cbf92bea747b4dd6883d70326d8aa08b106262cb1f",
+     "entries_count": 72,
+     "entries_sha256": "377f8e581e9f23a9e72ce6e229efbc8f465455b06442ddb264429674929c14c4",
+     "image_count": 39,
+     "text_count": 27,
+     "text_sha256": "689076a33f210de6cf31a452418e5af8de63d7d98f9354b40ed956f45b1cb6a7",
+     "valid_image_count": 39
+    },
+    "output_bytes": 8991534,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 9,
+    "need": 21,
+    "page": 11,
+    "text": 6,
+    "unrecognized": 1
+   },
+   "size_bytes": 6802752
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 11 - 森田季节.epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 11（旋转 0）· 图集页 0 · 混排页 8（内嵌图 10）· 封面 0 · 文字页 7 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "7962da163a0d95e2a87ee3e5774713d6ef65547f577cbf761c3457f2302242e2",
+     "entries_count": 63,
+     "entries_sha256": "6d5cbefc9c092cb44e0b85be2304c08f6dfaf83b49566948755f5de3509ebcf4",
+     "image_count": 30,
+     "text_count": 27,
+     "text_sha256": "7944e223bc026dfc7f15495a3dbc2cce7d6b9a304682ce216fb4b38fff67b12a",
+     "valid_image_count": 30
+    },
+    "output_bytes": 9620066,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 21,
+    "page": 11,
+    "text": 7,
+    "unrecognized": 1
+   },
+   "size_bytes": 7170243
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 12 - 森田季节.epub",
+   "result": {
+    "done": 23,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 10（内嵌图 22）· 封面 0 · 文字页 5 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "0ea3b5dc2cef2d9bcd70677df53834f2f399e494433bd3dbd0f9664dcdfc6019",
+     "entries_count": 63,
+     "entries_sha256": "d17fa8dd8ca744a5bd2fd3a3598601fa5a0f6d52e278a6a27be92f481bbc4fb2",
+     "image_count": 41,
+     "text_count": 18,
+     "text_sha256": "2d000ed60bdc44068fa1eda1a12aa1d902c299d9c77e6cf43d0cee96510efd19",
+     "valid_image_count": 41
+    },
+    "output_bytes": 10944079,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 10,
+    "need": 23,
+    "page": 2,
+    "text": 5,
+    "unrecognized": 1
+   },
+   "size_bytes": 10128205
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 13 - 森田季节.epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 11（旋转 0）· 图集页 0 · 混排页 10（内嵌图 12）· 封面 0 · 文字页 4 · 跳过小图 1"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "ca5065b2b29ed4c2196ab709152e1194b009b11af3cb535189d54d7221523c37",
+     "entries_count": 72,
+     "entries_sha256": "c2f45714c109b23bf86601f64d8a6cad5686e996a9e1296bdafdd4ce4ded23f6",
+     "image_count": 41,
+     "text_count": 27,
+     "text_sha256": "c396ec57a60eb27775748c7c4c6d50a27b12786b6d1287d3c80ebd8e4fbd8d2b",
+     "valid_image_count": 41
+    },
+    "output_bytes": 10844792,
+    "skipped": 1
+   },
+   "scan": {
+    "err": "",
+    "mixed": 10,
+    "need": 22,
+    "page": 11,
+    "text": 4,
+    "unrecognized": 0
+   },
+   "size_bytes": 7909585
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 14 - 森田季节.epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 8（内嵌图 20）· 封面 0 · 文字页 3 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "cf87b436f8183add0870df1138928df9085ab028fb0146dd8fe0c4076de5ce5f",
+     "entries_count": 44,
+     "entries_sha256": "c3c2de09ecb866bae1c3b2a5397108662297cf7d5456caa75570c07b20ebbaf5",
+     "image_count": 26,
+     "text_count": 14,
+     "text_sha256": "ddc562f1910f76065315eab975b1f2ade4bc7db34cf656526599abfdedd90030",
+     "valid_image_count": 26
+    },
+    "output_bytes": 8970836,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 21,
+    "page": 2,
+    "text": 3,
+    "unrecognized": 0
+   },
+   "size_bytes": 5272333
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 15 - 森田季节.epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 8（内嵌图 20）· 封面 0 · 文字页 3 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "e0f65ef1d58cb64fae89d182bdff19cd2ba354932412ae8891fcc8179d0f26ec",
+     "entries_count": 43,
+     "entries_sha256": "7b92525d1b5a08dd27396f0f241220a1af133e5ffcfca35c5a297ac011eeccf9",
+     "image_count": 25,
+     "text_count": 14,
+     "text_sha256": "d0daa751e5a9e2234a9cf82a6a2a96fcc702c572614f8cf7e582e2ac2a29152c",
+     "valid_image_count": 25
+    },
+    "output_bytes": 8090175,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 21,
+    "page": 2,
+    "text": 3,
+    "unrecognized": 0
+   },
+   "size_bytes": 5200813
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 16 - 森田季节.epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 5（内嵌图 21）· 封面 0 · 文字页 3 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "f901cf573eba438de160c1a73b474b685cc431cf22bbba20c0d50ef9b9000527",
+     "entries_count": 37,
+     "entries_sha256": "72c235cade9305cc6217447d4835711bea8d8edeb12f17cae0cbcef5f90e9880",
+     "image_count": 22,
+     "text_count": 11,
+     "text_sha256": "500e360727dc9d929f6cb890dea69c7d932923e1be0479b951ba51b23be78938",
+     "valid_image_count": 22
+    },
+    "output_bytes": 8893457,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 22,
+    "page": 2,
+    "text": 3,
+    "unrecognized": 0
+   },
+   "size_bytes": 2846816
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 17 - 森田季节.epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 6（内嵌图 20）· 封面 0 · 文字页 4 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "232f2b5ff015cf1bbc0a282f3b4293b93c38c68526620ee7866d744f6c4f32be",
+     "entries_count": 39,
+     "entries_sha256": "a9213c096dec1438c21d57e275f7aded40a438dc177fa461e226d6882a23634b",
+     "image_count": 22,
+     "text_count": 13,
+     "text_sha256": "3535182a12b000fa58e6fa1bf8cd2c1347e6e889f47daa07332854e9e1d04f8c",
+     "valid_image_count": 22
+    },
+    "output_bytes": 8228016,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 21,
+    "page": 2,
+    "text": 4,
+    "unrecognized": 0
+   },
+   "size_bytes": 2796499
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 18 - 森田季节.epub",
+   "result": {
+    "done": 25,
+    "logs": [
+     "      插图页 25（旋转 3）· 图集页 0 · 混排页 22（内嵌图 0）· 封面 0 · 文字页 10 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "a710dddb8d4a055c160a87929a959f5442e0c0046d0164d02ac6c34c365b8c0a",
+     "entries_count": 1527,
+     "entries_sha256": "41e85bab2baa9eed552925dadd708eafb3f2d0aac078474afd976bc76796a719",
+     "image_count": 1464,
+     "text_count": 59,
+     "text_sha256": "4501130ffdc6f21ceb44f3b5364f2acaa485fde6c5193d74f0706c6453982232",
+     "valid_image_count": 1464
+    },
+    "output_bytes": 13172071,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 22,
+    "need": 25,
+    "page": 25,
+    "text": 10,
+    "unrecognized": 49
+   },
+   "size_bytes": 26457060
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 19 - 森田季节.epub",
+   "result": {
+    "done": 24,
+    "logs": [
+     "      插图页 25（旋转 3）· 图集页 0 · 混排页 16（内嵌图 0）· 封面 0 · 文字页 9 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "ed2bc526e7d6dad597c4b70c098bbcd7d70b9ab7cbc87063c71d34b3f57665ed",
+     "entries_count": 1025,
+     "entries_sha256": "322be10ce29ff24c3559fd7b29f1fbe416ffb838df015506cd2a949b199f61a5",
+     "image_count": 969,
+     "text_count": 52,
+     "text_sha256": "d73f7d008cdf830dd84318141ac38e041dbbf061c094aaf4f205136c39fed0d5",
+     "valid_image_count": 969
+    },
+    "output_bytes": 10689658,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 16,
+    "need": 25,
+    "page": 25,
+    "text": 9,
+    "unrecognized": 7
+   },
+   "size_bytes": 14695473
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 20 - 森田季节.epub",
+   "result": {
+    "done": 26,
+    "logs": [
+     "      插图页 27（旋转 3）· 图集页 0 · 混排页 23（内嵌图 0）· 封面 0 · 文字页 6 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "317103023d7aaa14d61217618dd97c1aeb6230787c6dc65547c8b2cab5c616d0",
+     "entries_count": 1491,
+     "entries_sha256": "2df816e675116d8aaa50b55da7a71aa47503817e60ffdc640d467e0f792b759e",
+     "image_count": 1429,
+     "text_count": 58,
+     "text_sha256": "e7fafeddecb643e3af197ad4f9147a19e861612b281e2a8c9ec99d6f008d9812",
+     "valid_image_count": 1429
+    },
+    "output_bytes": 15786104,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 23,
+    "need": 27,
+    "page": 27,
+    "text": 6,
+    "unrecognized": 47
+   },
+   "size_bytes": 20313148
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 21 - 森田季节.epub",
+   "result": {
+    "done": 20,
+    "logs": [
+     "      插图页 21（旋转 3）· 图集页 0 · 混排页 23（内嵌图 0）· 封面 0 · 文字页 6 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "bcafe71d8ed718e8aab3a3cba064149710faddfbc33afa769e44ea7f586eae93",
+     "entries_count": 1560,
+     "entries_sha256": "10390b9fccaae03441b33fb08c2901378f83c0ae90eca79ae4467ce1d4da99c5",
+     "image_count": 1504,
+     "text_count": 52,
+     "text_sha256": "d33e9ac449a8d0bbcdca89f124d901c745484fd3b1dcd776a76a2fa9c4d03e4a",
+     "valid_image_count": 1504
+    },
+    "output_bytes": 12075397,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 23,
+    "need": 21,
+    "page": 21,
+    "text": 6,
+    "unrecognized": 513
+   },
+   "size_bytes": 16406105
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 22 - 森田季节.epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 22（旋转 3）· 图集页 0 · 混排页 19（内嵌图 1）· 封面 0 · 文字页 9 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "8bad2e7a427089bd0278c2b4746809751b80dcaa67e187e120c46ea717fadff2",
+     "entries_count": 1414,
+     "entries_sha256": "f0667291e8d32e7aa39034737c54d75a775ce9075a60593bd6ebd683f2b9dd78",
+     "image_count": 1358,
+     "text_count": 52,
+     "text_sha256": "32aa61cd33323e16b3740a0f3291c8049164780c9f34966cd86334ce66be6086",
+     "valid_image_count": 1358
+    },
+    "output_bytes": 12094780,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 19,
+    "need": 23,
+    "page": 22,
+    "text": 9,
+    "unrecognized": 74
+   },
+   "size_bytes": 15392513
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 23 - 森田季节.epub",
+   "result": {
+    "done": 26,
+    "logs": [
+     "      插图页 27（旋转 3）· 图集页 0 · 混排页 17（内嵌图 0）· 封面 0 · 文字页 13 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "e120ecac9bc1939dd68e73d1eae03e3883f3989e181c3512d3993ab005ae7afb",
+     "entries_count": 903,
+     "entries_sha256": "17be19d175435cbc0f81aea4011ffc5d8a53019e62f1ec264980ec6034559192",
+     "image_count": 840,
+     "text_count": 59,
+     "text_sha256": "6c0c1db63791fc435e306b0814ee1c9b000086de456b5294aaace08d82e50fc8",
+     "valid_image_count": 840
+    },
+    "output_bytes": 13869033,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 17,
+    "need": 27,
+    "page": 27,
+    "text": 13,
+    "unrecognized": 1
+   },
+   "size_bytes": 19253348
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 24 - 森田季节.epub",
+   "result": {
+    "done": 25,
+    "logs": [
+     "      插图页 25（旋转 3）· 图集页 0 · 混排页 18（内嵌图 1）· 封面 0 · 文字页 11 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "3e485e77211db915d244e5be49ae616ddaba83c9ac6dc0ce5d45e5277d2da1fd",
+     "entries_count": 1600,
+     "entries_sha256": "362fa1aa84085efce5b8c879a18521e79001cc61e0d4f82b89114a9ced0b297d",
+     "image_count": 1540,
+     "text_count": 56,
+     "text_sha256": "e918672d8b522e704343744b8d22ecb9d90e12837a1222b2f7ea10161d749650",
+     "valid_image_count": 1540
+    },
+    "output_bytes": 11613056,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 18,
+    "need": 26,
+    "page": 25,
+    "text": 11,
+    "unrecognized": 0
+   },
+   "size_bytes": 15456121
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 25 - 森田季节.epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 23（旋转 3）· 图集页 0 · 混排页 20（内嵌图 0）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "6b7df30b5a07f5a3be69c5227c9c24bd8c655b8cf8d72a81942c6827ab321e87",
+     "entries_count": 994,
+     "entries_sha256": "afffce5d565596dc4d298b8989a217e4e5585307e2c406d559c94c60c980f729",
+     "image_count": 937,
+     "text_count": 53,
+     "text_sha256": "b2e52c64ca11dc1ea158f6ca98080ed337ff4f5570bded4e44e3f8fd45b62bce",
+     "valid_image_count": 937
+    },
+    "output_bytes": 10281645,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 20,
+    "need": 23,
+    "page": 23,
+    "text": 8,
+    "unrecognized": 1
+   },
+   "size_bytes": 13453221
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 26 - 森田季节.epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 23（旋转 3）· 图集页 0 · 混排页 16（内嵌图 0）· 封面 0 · 文字页 12 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "fc3f5dbb65846fd3014a6fd0abb2f23b1a3b756678f1766a981824431c67b1e7",
+     "entries_count": 1613,
+     "entries_sha256": "0112ea58a8bf5ac43daedab493bd413e1e51dbab76d1598dfe73094ef9230ca4",
+     "image_count": 1556,
+     "text_count": 53,
+     "text_sha256": "8d937cfda75e60706890cf2d0e5e00c8cc676677ba6a3460c0bb4e8afd00ba82",
+     "valid_image_count": 1556
+    },
+    "output_bytes": 11572348,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 16,
+    "need": 23,
+    "page": 23,
+    "text": 12,
+    "unrecognized": 133
+   },
+   "size_bytes": 14933304
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 27 - 森田季节.epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 23（旋转 3）· 图集页 0 · 混排页 16（内嵌图 0）· 封面 0 · 文字页 13 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "0f92b4fddb250a2777707e406bf96689edf62bc5831825305f89bdbb6a4f50b8",
+     "entries_count": 1154,
+     "entries_sha256": "1c9103be285c774de2dcbe65376ff4b2501c459b21fe9b4875011237c178817d",
+     "image_count": 1096,
+     "text_count": 54,
+     "text_sha256": "fa56a053a7cc7fce11ebdafe5bbcb0f3f125b40acfbe25462f5f4f0e18d08d9f",
+     "valid_image_count": 1096
+    },
+    "output_bytes": 11826985,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 16,
+    "need": 23,
+    "page": 23,
+    "text": 13,
+    "unrecognized": 13
+   },
+   "size_bytes": 15051968
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 28 - 森田季节.epub",
+   "result": {
+    "done": 21,
+    "logs": [
+     "      插图页 22（旋转 3）· 图集页 0 · 混排页 16（内嵌图 0）· 封面 0 · 文字页 12 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "0c687961c023ead25dc84bcc12fa535d63538a6a4844496cd5be5d63e3ad92ce",
+     "entries_count": 568,
+     "entries_sha256": "2a92c72f08560baa2fc92214823e9e0d67e60edc6acee8466c6265087c6a9c1d",
+     "image_count": 512,
+     "text_count": 52,
+     "text_sha256": "f175f751a84fa06c72cd9dc20c7ab527d9d6335dc9674e08740b281fa6361e10",
+     "valid_image_count": 512
+    },
+    "output_bytes": 10922813,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 16,
+    "need": 22,
+    "page": 22,
+    "text": 12,
+    "unrecognized": 0
+   },
+   "size_bytes": 13219672
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 29 - 森田季节.epub",
+   "result": {
+    "done": 23,
+    "logs": [
+     "      插图页 24（旋转 3）· 图集页 0 · 混排页 19（内嵌图 0）· 封面 0 · 文字页 12 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "13151ba4b0276002b6b2365dba4423639c316eaf284c0d67bc670435f9690ab0",
+     "entries_count": 751,
+     "entries_sha256": "7b4dc6af8ae44294ac25c9a0ebbc069125646b14a390093b3feb8119df194274",
+     "image_count": 690,
+     "text_count": 57,
+     "text_sha256": "116b8d0486f9cbaaf596fb3bc721c6c25d1fc131eed8e393a7d6b5b7e061e279",
+     "valid_image_count": 690
+    },
+    "output_bytes": 10383395,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 19,
+    "need": 24,
+    "page": 24,
+    "text": 12,
+    "unrecognized": 36
+   },
+   "size_bytes": 13515016
+  },
+  {
+   "file": "持续狩猎史莱姆三百年/译文/持续狩猎史莱姆三百年，不知不觉就练到LV MAX 30 - 森田季节.epub",
+   "result": {
+    "done": 48,
+    "logs": [
+     "      插图页 39（旋转 3）· 图集页 0 · 混排页 30（内嵌图 10）· 封面 0 · 文字页 7 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "c35bcac12312bb6d6647e7ffac8be0bb5f423669ebf6b7209de6f15d29023889",
+     "entries_count": 2476,
+     "entries_sha256": "73846884bb6fcd0ec4b195a079a63603758744c560a2fa72ce5973d11a826229",
+     "image_count": 2394,
+     "text_count": 78,
+     "text_sha256": "e0087ed71653689b63fc2a6d80b88bbe6c99bc54a0a2b5686b03315d1a413e35",
+     "valid_image_count": 2394
+    },
+    "output_bytes": 20802162,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 30,
+    "need": 49,
+    "page": 39,
+    "text": 7,
+    "unrecognized": 0
+   },
+   "size_bytes": 25400087
+  },
+  {
+   "file": "星美君的包装/译文/星美君的包装 01 阴角也能变得可爱吗.epub",
+   "result": {
+    "done": 18,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 7（内嵌图 17）· 封面 0 · 文字页 6 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "8661f346fa408bccfb2b4c00723549bbbe2f8589c8b7caae143d14d401dd1388",
+     "entries_count": 38,
+     "entries_sha256": "2f586050db63bd1d7f7f2523acd2ac7d17ba03e383484db771074aa587562177",
+     "image_count": 18,
+     "text_count": 16,
+     "text_sha256": "98ecd2980f5d44732d4ca5e612645b11c0b7794ef24032c12b8ac5e7480b6dd7",
+     "valid_image_count": 18
+    },
+    "output_bytes": 7738799,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 7,
+    "need": 18,
+    "page": 2,
+    "text": 6,
+    "unrecognized": 0
+   },
+   "size_bytes": 5111064
+  },
+  {
+   "file": "星美君的包装/译文/星美君的包装 02 辣妹可以穿不适合自己的衣服吗？.epub",
+   "result": {
+    "done": 29,
+    "logs": [
+     "      插图页 29（旋转 5）· 图集页 0 · 混排页 8（内嵌图 0）· 封面 0 · 文字页 26 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "e0aaabce58c87947072e13c7a061b436127bfdcc79ac360fb7da9f0d898301e6",
+     "entries_count": 114,
+     "entries_sha256": "2120cadf8cddb2456b6831d05030f1993252afd6fc8d7dd0f208d509379d322a",
+     "image_count": 37,
+     "text_count": 72,
+     "text_sha256": "e4da5b8270aa6648b4a6d2c060a82a2a2bdd9606b7114fd43e955b4374b20756",
+     "valid_image_count": 37
+    },
+    "output_bytes": 15374451,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 8,
+    "need": 29,
+    "page": 29,
+    "text": 26,
+    "unrecognized": 0
+   },
+   "size_bytes": 27928545
+  },
+  {
+   "file": "星美君的包装/译文/星美君的包装 03 即使是女装男生也能变得可爱吗？.epub",
+   "result": {
+    "done": 17,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 7（内嵌图 16）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "9b0e8f732dde201633bb81227a6559c2f4e4d372aff82f3760defa7a4e63e40e",
+     "entries_count": 39,
+     "entries_sha256": "47a27e589415360c3b4739f7e369bf6f1b5d04d27386688b88971a7d7fcd526a",
+     "image_count": 17,
+     "text_count": 18,
+     "text_sha256": "d1a179e6f10102f503aa1e96a95066a23a2dd353ba707ea85f1fe19d0f993ae0",
+     "valid_image_count": 17
+    },
+    "output_bytes": 7736869,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 7,
+    "need": 17,
+    "page": 2,
+    "text": 8,
+    "unrecognized": 0
+   },
+   "size_bytes": 3267105
+  },
+  {
+   "file": "最新的游戏太酷炫了吧/译文/最新的游戏太酷炫了吧 02.epub",
+   "result": {
+    "done": 9,
+    "logs": [
+     "      插图页 9（旋转 2）· 图集页 0 · 混排页 6（内嵌图 0）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "79b73746559681338b4a5e3551d785ec0fe35d9362ac639eff7260aa796952cf",
+     "entries_count": 49,
+     "entries_sha256": "26165ccb6043c5b1081b20d411ceda36e460fd3977f61c73e193046ff5c32cb7",
+     "image_count": 19,
+     "text_count": 24,
+     "text_sha256": "421bf1a8d9a06e0c5d66c9e5eed1ddc71b40d53770e5d9830454c0df9bbbc351",
+     "valid_image_count": 19
+    },
+    "output_bytes": 6527969,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 9,
+    "page": 9,
+    "text": 8,
+    "unrecognized": 2
+   },
+   "size_bytes": 4043985
+  },
+  {
+   "file": "最新的游戏太酷炫了吧/译文/最新的游戏太酷炫了吧 03.epub",
+   "result": {
+    "done": 6,
+    "logs": [
+     "      插图页 5（旋转 1）· 图集页 0 · 混排页 6（内嵌图 1）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "22f16f53be31719192f96c8a1cf8256af9ae1b5df0d28b245fbc05ead604b66c",
+     "entries_count": 41,
+     "entries_sha256": "83a349a4a234ad0dea2a8b5e0502783b6b731b4a7b9ae3a2b6a71f24b6730fa4",
+     "image_count": 15,
+     "text_count": 20,
+     "text_sha256": "c7e161d12ab1c1068cb02d7418f49fae487ce4407419f257f429744659d83aff",
+     "valid_image_count": 15
+    },
+    "output_bytes": 4611308,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 6,
+    "page": 5,
+    "text": 8,
+    "unrecognized": 2
+   },
+   "size_bytes": 3406789
+  },
+  {
+   "file": "最新的游戏太酷炫了吧/译文/最新的游戏太酷炫了吧 04.epub",
+   "result": {
+    "done": 5,
+    "logs": [
+     "      插图页 5（旋转 0）· 图集页 0 · 混排页 7（内嵌图 0）· 封面 0 · 文字页 5 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "8331ff4f700ebc29d4ed75ebde362cc08da15d0b3e4687659d84941b6f1d38bf",
+     "entries_count": 40,
+     "entries_sha256": "dd22660f68f27771313f7cd021623f1d5d732813b133a53f5fa79cbb3f05f93b",
+     "image_count": 16,
+     "text_count": 18,
+     "text_sha256": "977e9654a3f8365055a02971cac04d5de11452a18a91f67f595b19b397dfd1bd",
+     "valid_image_count": 16
+    },
+    "output_bytes": 4568786,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 7,
+    "need": 5,
+    "page": 5,
+    "text": 5,
+    "unrecognized": 2
+   },
+   "size_bytes": 3686434
+  },
+  {
+   "file": "最新的游戏太酷炫了吧/译文/最新的游戏太酷炫了吧 05.epub",
+   "result": {
+    "done": 8,
+    "logs": [
+     "      插图页 7（旋转 2）· 图集页 0 · 混排页 5（内嵌图 1）· 封面 0 · 文字页 6 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "f697f86452d7e32892a053147c2944468860613a0d29fdc8c0b94f313f5fffdb",
+     "entries_count": 42,
+     "entries_sha256": "fadd8549f3877c3f4b24fe458a6c12dfa12b6859e8641b025db8a59093e7d320",
+     "image_count": 17,
+     "text_count": 19,
+     "text_sha256": "46c080a93fabd788f610a0ae1ab41caee8b2700c361319cf21b546c0e847b3a9",
+     "valid_image_count": 17
+    },
+    "output_bytes": 6047736,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 7,
+    "page": 7,
+    "text": 6,
+    "unrecognized": 2
+   },
+   "size_bytes": 4212981
+  },
+  {
+   "file": "最新的游戏太酷炫了吧/译文/最新的游戏太酷炫了吧 06.epub",
+   "result": {
+    "done": 8,
+    "logs": [
+     "      插图页 7（旋转 0）· 图集页 0 · 混排页 7（内嵌图 0）· 封面 1 · 文字页 6 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "8596ed620c168791af74f746db20d639409ce260b757b0e2b5a0a2185d0a7153",
+     "entries_count": 45,
+     "entries_sha256": "a38819faafca7d2ebf8a56df7f700fb8e1cb46ffee87ee26c9fed104c0c236ec",
+     "image_count": 17,
+     "text_count": 21,
+     "text_sha256": "271a809a9f1f0b05d0faac45ceadb8cab64b1735523b225946b605323afd8064",
+     "valid_image_count": 17
+    },
+    "output_bytes": 6185550,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 7,
+    "need": 8,
+    "page": 7,
+    "text": 6,
+    "unrecognized": 2
+   },
+   "size_bytes": 4872397
+  },
+  {
+   "file": "重装武器/译文/重装武器 15 最为明智的思考放弃 #不可预测的结局.epub",
+   "result": {
+    "done": 17,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 5（内嵌图 16）· 封面 0 · 文字页 5 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "9d718c7b8575add5f07e1c53135af83eb9f220f6f32ec3b099e453db8a943e89",
+     "entries_count": 38,
+     "entries_sha256": "ec7b276bb82b4acaa3195046792104b438b6e5d14a4ad3079b0d886f76030c1c",
+     "image_count": 20,
+     "text_count": 13,
+     "text_sha256": "b509bc10f429f343dcd1fb0f9f831abf17d7d5015800860d5e2a4fdb224de550",
+     "valid_image_count": 20
+    },
+    "output_bytes": 7047875,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 17,
+    "page": 2,
+    "text": 5,
+    "unrecognized": 0
+   },
+   "size_bytes": 6578705
+  },
+  {
+   "file": "重装武器/译文/重装武器 15 最为明智的思考放弃 #不可预测的结局（台版）.epub",
+   "result": {
+    "done": 17,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 5（内嵌图 16）· 封面 0 · 文字页 5 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "09a5ebde4ce6cde70c728a7f592cae4a45e21af16cd6c96a075bc6f3d5f46014",
+     "entries_count": 38,
+     "entries_sha256": "ec7b276bb82b4acaa3195046792104b438b6e5d14a4ad3079b0d886f76030c1c",
+     "image_count": 20,
+     "text_count": 13,
+     "text_sha256": "3352fe68e16fc4dcc08b17dab91cafdf3d567fd73562268a8ee494a850722882",
+     "valid_image_count": 20
+    },
+    "output_bytes": 7020655,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 17,
+    "page": 2,
+    "text": 5,
+    "unrecognized": 0
+   },
+   "size_bytes": 6380424
+  },
+  {
+   "file": "重装武器/译文/重装武器 15 最明智的放弃思考#不可预测的结论-曼哈顿的登场.epub",
+   "result": {
+    "done": 13,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 5（内嵌图 12）· 封面 0 · 文字页 7 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "8e54f2cfc5e02923b31bd7fc078d2a4866df278481c9ae8cf9e422f4a4023ea1",
+     "entries_count": 39,
+     "entries_sha256": "c9db173df2666aaba6172a1d59c4af116affb5a9e63dc275c23df60c6cab816a",
+     "image_count": 20,
+     "text_count": 14,
+     "text_sha256": "78ddb792d7f160824b52a7ba303edb4a6f9b22be65ac1f157046e3f787ca4d53",
+     "valid_image_count": 20
+    },
+    "output_bytes": 6102892,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 13,
+    "page": 1,
+    "text": 7,
+    "unrecognized": 0
+   },
+   "size_bytes": 6360413
+  },
+  {
+   "file": "重装武器/译文/重装武器 16 欺瞒伪装库温子 生动的伪装.epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 5（内嵌图 21）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "0a6a1499582d5d6647fb9fc41cd705d668ab39d6e5a745f2cd3d2817abc82dbe",
+     "entries_count": 43,
+     "entries_sha256": "1a2e4bd030d4444ee4e85cb87b3441ba58019805669cc89fdb5e57e682da9a2f",
+     "image_count": 23,
+     "text_count": 15,
+     "text_sha256": "caed1b1e87b8d99b5519246c565fbf01a0b99cc4e6f386dae82d6bac3ec76699",
+     "valid_image_count": 23
+    },
+    "output_bytes": 9583873,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 22,
+    "page": 1,
+    "text": 8,
+    "unrecognized": 0
+   },
+   "size_bytes": 5641425
+  },
+  {
+   "file": "重装武器/译文/重装武器 16 欺瞒伪装库温子 生动的伪装（校对润色版）.epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 5（内嵌图 21）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "0a6a1499582d5d6647fb9fc41cd705d668ab39d6e5a745f2cd3d2817abc82dbe",
+     "entries_count": 43,
+     "entries_sha256": "1a2e4bd030d4444ee4e85cb87b3441ba58019805669cc89fdb5e57e682da9a2f",
+     "image_count": 23,
+     "text_count": 15,
+     "text_sha256": "69ea54d196c4d40575539b1dfe88ad1f49d63f10a5deb1a88c1ca7f3ce351e1a",
+     "valid_image_count": 23
+    },
+    "output_bytes": 9584081,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 22,
+    "page": 1,
+    "text": 8,
+    "unrecognized": 0
+   },
+   "size_bytes": 5641622
+  },
+  {
+   "file": "重装武器/译文/重装武器 16 欺瞒伪装库温子—生动的伪装.epub",
+   "result": {
+    "done": 22,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 5（内嵌图 21）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "0a6a1499582d5d6647fb9fc41cd705d668ab39d6e5a745f2cd3d2817abc82dbe",
+     "entries_count": 43,
+     "entries_sha256": "1a2e4bd030d4444ee4e85cb87b3441ba58019805669cc89fdb5e57e682da9a2f",
+     "image_count": 23,
+     "text_count": 15,
+     "text_sha256": "0eb48c548adf9da9e3d186d00638c5ea089ffa43e76af0417b116af0b1eeac3e",
+     "valid_image_count": 23
+    },
+    "output_bytes": 9597439,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 5,
+    "need": 22,
+    "page": 1,
+    "text": 8,
+    "unrecognized": 0
+   },
+   "size_bytes": 5655405
+  },
+  {
+   "file": "重装武器/译文/重装武器 17 纯白的倒计时——倒计时的王国.epub",
+   "result": {
+    "done": 13,
+    "logs": [
+     "      插图页 13（旋转 0）· 图集页 0 · 混排页 2（内嵌图 0）· 封面 0 · 文字页 49 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "ae4bdea7f4af27e7c405832713127c112285e8364a4a528315a305569b4957d4",
+     "entries_count": 87,
+     "entries_sha256": "55a75c50fbb8fda37bc35e5701e636c60fd0077756e35e57ba2d5628885edc22",
+     "image_count": 17,
+     "text_count": 66,
+     "text_sha256": "cdf36db89bdd3120753c495ae68fcc7b16ac1bc408a501ae159ac21cec4f03cb",
+     "valid_image_count": 17
+    },
+    "output_bytes": 18254601,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 2,
+    "need": 13,
+    "page": 13,
+    "text": 49,
+    "unrecognized": 0
+   },
+   "size_bytes": 6437320
+  },
+  {
+   "file": "重装武器/译文/重装武器 18 贯穿天空的欲望之枪.epub",
+   "result": {
+    "done": 17,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 6（内嵌图 16）· 封面 0 · 文字页 4 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "d6f6ce73f0bb2d83ba797ef4b358fa1629d5dc7aac1e4cdbb80928768ee38a14",
+     "entries_count": 33,
+     "entries_sha256": "2ac8c36505b6970d7d089a80b6d3ce5e72ef576edd49c47de025679f0fbd1ade",
+     "image_count": 17,
+     "text_count": 12,
+     "text_sha256": "9c8044f08feedae9d0bdb8f54b57aabcf9b5c2f25e258488722c216a622f3173",
+     "valid_image_count": 17
+    },
+    "output_bytes": 8369766,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 6,
+    "need": 17,
+    "page": 1,
+    "text": 4,
+    "unrecognized": 0
+   },
+   "size_bytes": 2727155
+  },
+  {
+   "file": "重装武器/译文/重装武器 19 人类毁灭人类之日 上.epub",
+   "result": {
+    "done": 14,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 4（内嵌图 13）· 封面 0 · 文字页 7 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "85d3154a1470c7007724906d1740122a47a25afc014f5c094ecd94b94172493f",
+     "entries_count": 32,
+     "entries_sha256": "e2a0212bab1a5f9d028f6aa8d5727e11d2765ae0f031c64f91af66f41db662d6",
+     "image_count": 14,
+     "text_count": 13,
+     "text_sha256": "c5d2a90668e06b4034c2313506a40a4d68f87037ce9fad8a65027e542f24eb08",
+     "valid_image_count": 14
+    },
+    "output_bytes": 5681780,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 4,
+    "need": 14,
+    "page": 1,
+    "text": 7,
+    "unrecognized": 0
+   },
+   "size_bytes": 2690770
+  },
+  {
+   "file": "重装武器/译文/重装武器 20 人类毁灭人类之日 下.epub",
+   "result": {
+    "done": 14,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 4（内嵌图 13）· 封面 0 · 文字页 1 · 跳过小图 0"
+    ],
+    "msg": "完成",
+    "ok": true,
+    "output": {
+     "dims_sha256": "7d05d4e655b51f4fb40119d5cab01638726307a7c9440d95e874f51bb4ab6160",
+     "entries_count": 30,
+     "entries_sha256": "8bc792d21327573684040c827d0e4a5aa5c7a6baf67cba842269dbd577797459",
+     "image_count": 17,
+     "text_count": 8,
+     "text_sha256": "a6ac596e60cc26ebf91302923d1eeb9801cba79394f4cabe2868c034b48ecbaa",
+     "valid_image_count": 17
+    },
+    "output_bytes": 6353183,
+    "skipped": 0
+   },
+   "scan": {
+    "err": "",
+    "mixed": 4,
+    "need": 14,
+    "page": 1,
+    "text": 1,
+    "unrecognized": 0
+   },
+   "size_bytes": 2832151
+  }
+ ],
+ "corpus": "日轻翻译",
+ "generator": "tools/oracle/export_novel_corpus.py",
+ "node": 21,
+ "options": {
+  "ffmpeg": null,
+  "filter_name": "spline",
+  "quality": 2,
+  "workers": 2
+ },
+ "python_runtime": "Python 3.14.7 / Pillow 12.3.0",
+ "schema": 1,
+ "target": {
+  "column_w": 1300,
+  "rot_dir": 1,
+  "rot_on": true,
+  "screen_h": 1920,
+  "screen_w": 1440
+ }
+}

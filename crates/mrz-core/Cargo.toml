@@ -1,0 +1,29 @@
+[package]
+name = "mrz-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Pure-logic core library for 墨水屏阅读器点对点适配 (Rust rewrite)"
+
+[features]
+default = []
+# Node 34: embed vendor/pdfium/pdfium.dll into the binary; packaged single-file
+# EXEs materialise it to %LOCALAPPDATA%\\MangaResize\\runtime\\pdfium on first use.
+bundled-pdfium = []
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+zip.workspace = true
+roxmltree.workspace = true
+image.workspace = true
+image-webp.workspace = true
+rayon.workspace = true
+regex.workspace = true
+encoding_rs.workspace = true
+pdfium-render.workspace = true
+lopdf.workspace = true
+
+[dev-dependencies]
+sha2 = "0.10"

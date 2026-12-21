@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "generated_by": "tools/oracle/export_image_backend.py",
+  "python_runtime": "Python 3.14.7 / Pillow 12.3.0",
+  "ffmpeg_version": "ffmpeg version N-126626-g7070fe638e-20260917 Copyright (c) 2000-2026 the FFmpeg developers",
+  "pillow_quality": {
+    "1": 96,
+    "2": 92,
+    "3": 88,
+    "4": 84,
+    "5": 80,
+    "6": 75,
+    "7": 70,
+    "8": 65
+  },
+  "pillow_quality_clamped": {
+    "0": 96,
+    "9": 65,
+    "-3": 96,
+    "100": 65
+  },
+  "noise": {
+    "w": 320,
+    "h": 240,
+    "formula": "R=(x*37+y*73+x*y*17)%256 G=(x*11+y*97+x*y*29)%256 B=(x*53+y*7+x*y*41)%256"
+  },
+  "resize_to": {
+    "w": 480,
+    "h": 360
+  },
+  "pillow_sizes": {
+    "jpeg_by_quality": {
+      "1": 173557,
+      "2": 137973,
+      "3": 119107,
+      "4": 105494,
+      "5": 95135,
+      "6": 85234,
+      "7": 78130,
+      "8": 71646
+    },
+    "png": 411932,
+    "webp_q92": 144718
+  },
+  "ffmpeg_cases": [
+    {
+      "name": "png_spline_rot0",
+      "input": "fixtures/images/sample_png_640x480.png",
+      "tw": 960,
+      "th": 720,
+      "fmt": "PNG",
+      "filter": "spline",
+      "quality": 2,
+      "rot": 0,
+      "output_sha256": "bcb31053c2b05baef8d872ad1ba99fa369f4a3a4a511c4bd8a791d66e442ffcb",
+      "size_bytes": 3624
+    },
+    {
+      "name": "png_lanczos_rot1",
+      "input": "fixtures/images/sample_png_640x480.png",
+      "tw": 480,
+      "th": 640,
+      "fmt": "PNG",
+      "filter": "lanczos",
+      "quality": 2,
+      "rot": 1,
+      "output_sha256": "cd00ccacdcac3d9d507befdd49d21ab39a1e9931a73874f0ebf299e81527d454",
+      "size_bytes": 2353
+    },
+    {
+      "name": "jpg_bicubic_q3_rot0",
+      "input": "fixtures/images/sample_jpg_641x481.jpg",
+      "tw": 800,
+      "th": 600,
+      "fmt": "JPEG",
+      "filter": "bicubic",
+      "quality": 3,
+      "rot": 0,
+      "output_sha256": "6eaf12fca826f5e8321c183e25eedd681dd6821b660412fcb53a378fa84ab2d0",
+      "size_bytes": 3072
+    },
+    {
+      "name": "webp_spline_rot0",
+      "input": "fixtures/images/sample_png_640x480.png",
+      "tw": 320,
+      "th": 240,
+      "fmt": "WEBP",
+      "filter": "spline",
+      "quality": 2,
+      "rot": 0,
+      "output_sha256": "4883b931a296367cd3427651fdd413884d244148499e1eafea16a25e630d6c40",
+      "size_bytes": 224
+    }
+  ]
+}

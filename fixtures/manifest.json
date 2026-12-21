@@ -1,0 +1,511 @@
+{
+  "schema": 1,
+  "created": "2026-12-17",
+  "generator": "tools/oracle/build_fixtures.py",
+  "python_repo": "MangaResize (Python v1.4)",
+  "python_runtime": "Python 3.14.7 / Pillow 12.3.0",
+  "targets": {
+    "comic": {
+      "w": 1440,
+      "h": 1920
+    },
+    "novel": {
+      "w": 1440,
+      "h": 1920,
+      "column": 1300,
+      "rot_on": true,
+      "rot_dir": 1
+    }
+  },
+  "corpus": {
+    "primary": {
+      "path": "项目测试样本",
+      "note": "481 epub / manifest.json baseline; not copied into this repo"
+    },
+    "supplementary": {
+      "path": "日轻翻译",
+      "note": "121 epub; not copied into this repo"
+    }
+  },
+  "images": [
+    {
+      "path": "fixtures/images/sample_png_640x480.png",
+      "sha256": "7521a88703bb0ae263cc4dd6e307ca850f3bae6a92696aad5d3442989a6a1021",
+      "size_bytes": 1952,
+      "format": "PNG",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "path": "fixtures/images/sample_jpg_641x481.jpg",
+      "sha256": "9d481938eb885dac8112aedb4c90723e0c0060d443718dde2b8e6e0e49148c73",
+      "size_bytes": 5712,
+      "format": "JPEG",
+      "width": 641,
+      "height": 481
+    },
+    {
+      "path": "fixtures/images/sample_webp_642x482.webp",
+      "sha256": "a4dffa5f31d7699682152c21dcb0dde0ebba4f9658fcda06745e432d384a5d63",
+      "size_bytes": 652,
+      "format": "WEBP",
+      "width": 642,
+      "height": 482
+    },
+    {
+      "path": "fixtures/images/sample_gif_643x483.gif",
+      "sha256": "9081a7ea05d2059908f526ffd9d655a32ba315b43f7253fdee181cd8cf6c3d38",
+      "size_bytes": 1757,
+      "format": "GIF",
+      "width": 643,
+      "height": 483
+    },
+    {
+      "path": "fixtures/images/sample_bmp_644x484.bmp",
+      "sha256": "3e71c16685133e8fe3d15cfeca2aa94c6d20f0cc389ef6c026bceeaadbd129ad",
+      "size_bytes": 935142,
+      "format": "BMP",
+      "width": 644,
+      "height": 484
+    },
+    {
+      "path": "fixtures/images/sample_png_1x1.png",
+      "sha256": "2118c6ad75a12f6f4c7bd065738b6ee0faa3353c0f6dab8829740766c710ee1c",
+      "size_bytes": 69,
+      "format": "PNG",
+      "width": 1,
+      "height": 1
+    },
+    {
+      "path": "fixtures/images/sample_png_1440x1920.png",
+      "sha256": "84d450fcbc4216345f1307707c8a5992ba35176f01a1c96087ac7a0d859b8ce2",
+      "size_bytes": 12571,
+      "format": "PNG",
+      "width": 1440,
+      "height": 1920
+    },
+    {
+      "path": "fixtures/images/bad_truncated_png.png",
+      "sha256": "4c4b6a3be1314ab86138bef4314dde022e600960d8689a2c8f8631802d20dab6",
+      "size_bytes": 8,
+      "format": "",
+      "width": null,
+      "height": null
+    },
+    {
+      "path": "fixtures/images/bad_text_named.jpg",
+      "sha256": "97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4",
+      "size_bytes": 25,
+      "format": "",
+      "width": null,
+      "height": null
+    }
+  ],
+  "epubs": [
+    {
+      "id": "ep01_basic_novel",
+      "path": "fixtures/epubs/ep01_basic_novel.epub",
+      "sha256": "7e966bc75bb88f6690031d63b05fb58ea19dcab0625c54e906d27345dae8f772",
+      "size_bytes": 3263,
+      "expected": {
+        "novel": {
+          "page": 1,
+          "mixed": 1,
+          "text": 2,
+          "need": 2,
+          "unrecognized": 0,
+          "err": ""
+        },
+        "comic": {
+          "n_img": 3,
+          "h_med": 800,
+          "h_min": 160,
+          "h_max": 1400,
+          "w_med": 600,
+          "chars": 127,
+          "kind": "comic",
+          "verdict": "需放大",
+          "err": ""
+        }
+      }
+    },
+    {
+      "id": "ep02_svg_image_only",
+      "path": "fixtures/epubs/ep02_svg_image_only.epub",
+      "sha256": "6fbc2169e18de5c247d0a082e57af420a202cce2721022bafee0dca91693cd8e",
+      "size_bytes": 1454,
+      "expected": {
+        "novel": {
+          "page": 1,
+          "mixed": 0,
+          "text": 0,
+          "need": 1,
+          "unrecognized": 0,
+          "err": ""
+        },
+        "comic": {
+          "n_img": 1,
+          "h_med": 600,
+          "h_min": 600,
+          "h_max": 600,
+          "w_med": 1200,
+          "chars": 7,
+          "kind": "comic",
+          "verdict": "需放大",
+          "err": ""
+        }
+      }
+    },
+    {
+      "id": "ep03_gallery_min_side",
+      "path": "fixtures/epubs/ep03_gallery_min_side.epub",
+      "sha256": "1de4be607d0883743f756c0720db99a8e427ababee23cc7fe6fc24aa921c8c7a",
+      "size_bytes": 2435,
+      "expected": {
+        "novel": {
+          "page": 1,
+          "mixed": 0,
+          "text": 0,
+          "need": 3,
+          "unrecognized": 0,
+          "err": ""
+        },
+        "comic": {
+          "n_img": 5,
+          "h_med": 600,
+          "h_min": 160,
+          "h_max": 800,
+          "w_med": 400,
+          "chars": 3,
+          "kind": "comic",
+          "verdict": "需放大",
+          "err": ""
+        }
+      }
+    },
+    {
+      "id": "ep04_mixed_rules",
+      "path": "fixtures/epubs/ep04_mixed_rules.epub",
+      "sha256": "d1bb00e9f84e8bb43e8d9704d0fd3a56769dafbf5d244cb71fed5d2670fa1c22",
+      "size_bytes": 3260,
+      "expected": {
+        "novel": {
+          "page": 1,
+          "mixed": 1,
+          "text": 0,
+          "need": 2,
+          "unrecognized": 0,
+          "err": ""
+        },
+        "comic": {
+          "n_img": 4,
+          "h_med": 1000,
+          "h_min": 160,
+          "h_max": 1200,
+          "w_med": 1200,
+          "chars": 54,
+          "kind": "comic",
+          "verdict": "需放大",
+          "err": ""
+        }
+      }
+    },
+    {
+      "id": "ep05_case_percent",
+      "path": "fixtures/epubs/ep05_case_percent.epub",
+      "sha256": "5df347d5f170be1bc1102b65ef7bcf966734fc8515f7c5685bdf7277bf5c4f0b",
+      "size_bytes": 2405,
+      "expected": {
+        "novel": {
+          "page": 2,
+          "mixed": 0,
+          "text": 0,
+          "need": 2,
+          "unrecognized": 0,
+          "err": ""
+        },
+        "comic": {
+          "n_img": 2,
+          "h_med": 1000,
+          "h_min": 800,
+          "h_max": 1000,
+          "w_med": 700,
+          "chars": 10,
+          "kind": "comic",
+          "verdict": "需放大",
+          "err": ""
+        }
+      }
+    },
+    {
+      "id": "ep06_opf_cover_meta",
+      "path": "fixtures/epubs/ep06_opf_cover_meta.epub",
+      "sha256": "148cd9c38404ad28d33c1d64e45a3781e72ba0a4a20a62318e59bc258dd8f872",
+      "size_bytes": 1885,
+      "expected": {
+        "novel": {
+          "page": 0,
+          "mixed": 0,
+          "text": 1,
+          "need": 1,
+          "unrecognized": 0,
+          "err": ""
+        },
+        "comic": {
+          "n_img": 1,
+          "h_med": 1000,
+          "h_min": 1000,
+          "h_max": 1000,
+          "w_med": 700,
+          "chars": 55,
+          "kind": "comic",
+          "verdict": "需放大",
+          "err": ""
+        }
+      }
+    },
+    {
+      "id": "ep07_opf_cover_prop",
+      "path": "fixtures/epubs/ep07_opf_cover_prop.epub",
+      "sha256": "8fd47bd1b382355ecdc865e6e4f6075960ac7fb5c38714f723297bf4d93da6b0",
+      "size_bytes": 1506,
+      "expected": {
+        "novel": {
+          "page": 0,
+          "mixed": 0,
+          "text": 1,
+          "need": 1,
+          "unrecognized": 0,
+          "err": ""
+        },
+        "comic": {
+          "n_img": 1,
+          "h_med": 800,
+          "h_min": 800,
+          "h_max": 800,
+          "w_med": 600,
+          "chars": 55,
+          "kind": "comic",
+          "verdict": "需放大",
+          "err": ""
+        }
+      }
+    },
+    {
+      "id": "ep08_unrecognized_and_junk",
+      "path": "fixtures/epubs/ep08_unrecognized_and_junk.epub",
+      "sha256": "eb0d9badaf9f418f6092cadf46fb86e1c578b787e0da8aadfd521f48e5484822",
+      "size_bytes": 3348,
+      "expected": {
+        "novel": {
+          "page": 0,
+          "mixed": 0,
+          "text": 1,
+          "need": 0,
+          "unrecognized": 2,
+          "err": ""
+        },
+        "comic": {
+          "n_img": 2,
+          "h_med": 960,
+          "h_min": 800,
+          "h_max": 960,
+          "w_med": 640,
+          "chars": 55,
+          "kind": "comic",
+          "verdict": "需放大",
+          "err": ""
+        }
+      }
+    },
+    {
+      "id": "ep09_comic_mixed",
+      "path": "fixtures/epubs/ep09_comic_mixed.epub",
+      "sha256": "5c6bb8d9cc102e269b1f9ef1f1d3a578c5789790759baebefd838cf26c0facfb",
+      "size_bytes": 2120,
+      "expected": {
+        "novel": {
+          "page": 0,
+          "mixed": 0,
+          "text": 1,
+          "need": 0,
+          "unrecognized": 3,
+          "err": ""
+        },
+        "comic": {
+          "n_img": 3,
+          "h_med": 1200,
+          "h_min": 600,
+          "h_max": 1400,
+          "w_med": 1000,
+          "chars": 55,
+          "kind": "comic",
+          "verdict": "需放大",
+          "err": ""
+        }
+      }
+    },
+    {
+      "id": "ep10_comic_point",
+      "path": "fixtures/epubs/ep10_comic_point.epub",
+      "sha256": "48d23632b5dec3ad79bbb4d45a2f8f52beeacaf361ca5312ab7c23ef1303c481",
+      "size_bytes": 1522,
+      "expected": {
+        "novel": {
+          "page": 0,
+          "mixed": 0,
+          "text": 1,
+          "need": 0,
+          "unrecognized": 1,
+          "err": ""
+        },
+        "comic": {
+          "n_img": 1,
+          "h_med": 1920,
+          "h_min": 1920,
+          "h_max": 1920,
+          "w_med": 1440,
+          "chars": 55,
+          "kind": "comic",
+          "verdict": "点对点",
+          "err": ""
+        }
+      }
+    },
+    {
+      "id": "ep11_comic_text",
+      "path": "fixtures/epubs/ep11_comic_text.epub",
+      "sha256": "b1c7945b9e669397c129a12f69c16cdf3d178ab76b3a940f80907159da6702b6",
+      "size_bytes": 1399,
+      "expected": {
+        "novel": {
+          "page": 0,
+          "mixed": 0,
+          "text": 1,
+          "need": 0,
+          "unrecognized": 1,
+          "err": ""
+        },
+        "comic": {
+          "n_img": 1,
+          "h_med": 800,
+          "h_min": 800,
+          "h_max": 800,
+          "w_med": 600,
+          "chars": 21003,
+          "kind": "text",
+          "verdict": "文字版",
+          "err": ""
+        }
+      }
+    },
+    {
+      "id": "ep12_no_images",
+      "path": "fixtures/epubs/ep12_no_images.epub",
+      "sha256": "03856f62cc3548814f0373a1d73bb3f7ec5c176f004c9df707934dcfd9003b44",
+      "size_bytes": 1205,
+      "expected": {
+        "novel": {
+          "page": 0,
+          "mixed": 0,
+          "text": 1,
+          "need": 0,
+          "unrecognized": 0,
+          "err": ""
+        },
+        "comic": {
+          "n_img": 0,
+          "h_med": 0,
+          "h_min": 0,
+          "h_max": 0,
+          "w_med": 0,
+          "chars": 0,
+          "kind": "",
+          "verdict": "读取失败",
+          "err": "包内没有图片"
+        }
+      }
+    },
+    {
+      "id": "ep13_truncated",
+      "path": "fixtures/epubs/ep13_truncated.epub",
+      "sha256": "d6e9d873b59fc3ba6e77d66444cccdb050b507edd94985281e903acb56108e42",
+      "size_bytes": 120,
+      "expected": {
+        "novel": {
+          "page": 0,
+          "mixed": 0,
+          "text": 0,
+          "need": 0,
+          "unrecognized": 0,
+          "err": "读取失败：File is not a zip file"
+        },
+        "comic": {
+          "n_img": 0,
+          "h_med": 0,
+          "h_min": 0,
+          "h_max": 0,
+          "w_med": 0,
+          "chars": 0,
+          "kind": "",
+          "verdict": "读取失败",
+          "err": "File is not a zip file"
+        }
+      }
+    },
+    {
+      "id": "ep14_not_zip",
+      "path": "fixtures/epubs/ep14_not_zip.epub",
+      "sha256": "683f7e798389190f07409d49e50e469ff764c633d90adaaf52870669b2913567",
+      "size_bytes": 43,
+      "expected": {
+        "novel": {
+          "page": 0,
+          "mixed": 0,
+          "text": 0,
+          "need": 0,
+          "unrecognized": 0,
+          "err": "读取失败：File is not a zip file"
+        },
+        "comic": {
+          "n_img": 0,
+          "h_med": 0,
+          "h_min": 0,
+          "h_max": 0,
+          "w_med": 0,
+          "chars": 0,
+          "kind": "",
+          "verdict": "读取失败",
+          "err": "File is not a zip file"
+        }
+      }
+    },
+    {
+      "id": "ep15_empty_zip",
+      "path": "fixtures/epubs/ep15_empty_zip.epub",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "size_bytes": 22,
+      "expected": {
+        "novel": {
+          "page": 0,
+          "mixed": 0,
+          "text": 0,
+          "need": 0,
+          "unrecognized": 0,
+          "err": ""
+        },
+        "comic": {
+          "n_img": 0,
+          "h_med": 0,
+          "h_min": 0,
+          "h_max": 0,
+          "w_med": 0,
+          "chars": 0,
+          "kind": "",
+          "verdict": "读取失败",
+          "err": "包内没有图片"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3940 @@
+{
+ "schema": 1,
+ "node": 13,
+ "created": "2026-12-18",
+ "generator": "tools/oracle/export_real_corpus_process.py",
+ "python_repo": "MangaResize (Python v1.4)",
+ "python_runtime": "Python 3.14.7 / Pillow 12.3.0",
+ "corpus_root": "项目测试样本",
+ "target": {
+  "w": 1440,
+  "h": 1920
+ },
+ "selection": {
+  "default_count": 90,
+  "comic_category_count": 86,
+  "extra_categories": [
+   "07_路径编码与引用边界",
+   "08_资源边界与未识别",
+   "09_体积极端",
+   "02_轻小说_SVG插图"
+  ],
+  "rotate_count": 22,
+  "rotate_rule": "10_漫画模式 books with any image w >= h*1.15, plus the 点对点 book",
+  "rotate_files": [
+   "10_漫画模式/NO GAME NO LIFE BD VOL.01.epub",
+   "10_漫画模式/NO GAME NO LIFE BD VOL.02.epub",
+   "10_漫画模式/NO GAME NO LIFE BD VOL.03.epub",
+   "10_漫画模式/NO GAME NO LIFE BD VOL.04.epub",
+   "10_漫画模式/WORLD TEACHER 异世界式教育特务 第四卷附赠 SS总集篇小册③.epub",
+   "10_漫画模式/不时轻声地以俄语遮羞的邻座艾莉同学 短篇.epub",
+   "10_漫画模式/不正经的魔术讲师与短篇合集 日历短篇合集.epub",
+   "10_漫画模式/不正经的魔术讲师与禁忌教典 DM杂志2019年5月短篇（秘密之夜的灰姑娘）.epub",
+   "10_漫画模式/不正经的魔术讲师与禁忌教典 DM杂志2024年3月短篇（If 01. 永恒的新神）.epub",
+   "10_漫画模式/不正经的魔术讲师与禁忌教典 DM杂志2024年5月短篇（If 02. 红焰公与影之英雄）.epub",
+   "10_漫画模式/不正经的魔术讲师与禁忌教典 DM杂志2024年7月短篇（If 03. 英雄一家的休息日）.epub",
+   "10_漫画模式/不正经的魔术讲师与禁忌教典 小册子 1.epub",
+   "10_漫画模式/为美好的世界献上祝福!-短篇集 幸运的银发少女.epub",
+   "10_漫画模式/为美好的世界献上祝福!-短篇集 拜启者，致红魔之乡的各位.epub",
+   "10_漫画模式/变幻装姬闪耀幻影 虐打外传 绝望的暴力篇【版本二】.epub",
+   "10_漫画模式/噬血狂袭 Strike The Blood OVA短篇.epub",
+   "10_漫画模式/噬血狂袭 拂晓天空与繁星滑落之夜.epub",
+   "10_漫画模式/噬血狂袭 短篇 某一年的生日.epub",
+   "10_漫画模式/小书痴的下克上～为了成为图书管理员不择手段～ FANBOOK1.epub",
+   "10_漫画模式/我的朋友很少 番外篇.epub",
+   "10_漫画模式/电波女与青春男 外传 8月×日 今夜星光必将灿烂.epub",
+   "10_漫画模式/电波女与青春男 外传 请让我回家.epub"
+  ]
+ },
+ "cases": {
+  "default": {
+   "filter": "spline",
+   "quality": 2,
+   "workers": 2,
+   "ffmpeg": null,
+   "rotate_spread": false,
+   "rotate_dir": 1,
+   "python_elapsed_ms": 98064.2
+  },
+  "rotate_cw": {
+   "filter": "spline",
+   "quality": 2,
+   "workers": 2,
+   "ffmpeg": null,
+   "rotate_spread": true,
+   "rotate_dir": 1,
+   "python_elapsed_ms": 65240.7
+  }
+ },
+ "python_peak_working_set_mb": 751.5,
+ "books": [
+  {
+   "file": "10_漫画模式/NO GAME NO LIFE BD VOL.01.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 615,
+    "h_min": 150,
+    "h_max": 615,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 336.3,
+    "output": {
+     "entries_count": 11,
+     "text_count": 5,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "5ca67ed33012fa437b20175880c338da2a2b1ad7830086d405c6c8b151ef3a62",
+     "text_sha256": "2ed4f93563d13f05b5124492aa51869346d5517b371750b097732ec935be7d15",
+     "dims_sha256": "e83e6882d4373eacec656a21102ec548fbd070d153bdd66f78500c7748fad44a"
+    },
+    "output_bytes": 822624
+   }
+  },
+  {
+   "file": "10_漫画模式/NO GAME NO LIFE BD VOL.02.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 4,
+    "h_med": 999,
+    "h_min": 150,
+    "h_max": 999,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 4,
+    "skipped": 0,
+    "logs": [
+     "      图片 4 张，需处理 4 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 550.7,
+    "output": {
+     "entries_count": 15,
+     "text_count": 7,
+     "image_count": 4,
+     "valid_image_count": 4,
+     "entries_sha256": "a01d57dd11708723be3e7a8a78182f3c8218f858336493099800456c30a412fa",
+     "text_sha256": "cd9e9d5ba55fe99c6785103a0693bfac13fe1eecec8c1c670620c56566595666",
+     "dims_sha256": "dc51c3c74e617da60310b8b61ebfc0c3c12e0a6289e322c5f74bfdf2dfc2b2d1"
+    },
+    "output_bytes": 2054650
+   }
+  },
+  {
+   "file": "10_漫画模式/NO GAME NO LIFE BD VOL.03.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 4,
+    "h_med": 530,
+    "h_min": 18,
+    "h_max": 530,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 4,
+    "skipped": 0,
+    "logs": [
+     "      图片 4 张，需处理 4 张",
+     "      改写 7 个样式/页面文件"
+    ],
+    "elapsed_ms": 1610.1,
+    "output": {
+     "entries_count": 16,
+     "text_count": 8,
+     "image_count": 4,
+     "valid_image_count": 4,
+     "entries_sha256": "74d74faf4edf45a79ec6eb7d4e39bad7b0b59fa53a90c47cf3e11f89e0f8bd93",
+     "text_sha256": "3861d535fc260cfe1a4871887aa628ae0615594312d256c9fc8fcec29e73df0b",
+     "dims_sha256": "bc857316eaa26393c665f2b02672a5daeb05eaaa11d30f5feb8d5af431cc4b71"
+    },
+    "output_bytes": 2180606
+   }
+  },
+  {
+   "file": "10_漫画模式/NO GAME NO LIFE BD VOL.04.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 5,
+    "h_med": 1000,
+    "h_min": 100,
+    "h_max": 1000,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 5,
+    "skipped": 0,
+    "logs": [
+     "      图片 5 张，需处理 5 张",
+     "      改写 7 个样式/页面文件"
+    ],
+    "elapsed_ms": 732.1,
+    "output": {
+     "entries_count": 17,
+     "text_count": 8,
+     "image_count": 5,
+     "valid_image_count": 5,
+     "entries_sha256": "1062b5208e76d3c17b94846f75ee6bf673190cf46a79f9cdb0eb362984b5445f",
+     "text_sha256": "a9c996f6059da8904dd38c5a0e937bb6dbf1c32866edfcb1306866eed6caa257",
+     "dims_sha256": "23ba3e7c1affb4c4a4326ef50c315d6e5694c5a5377ad405c728158e740c2a88"
+    },
+    "output_bytes": 3284776
+   }
+  },
+  {
+   "file": "10_漫画模式/NO GAME NO LIFE BD VOL.05.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 4,
+    "h_med": 1000,
+    "h_min": 18,
+    "h_max": 1000,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 4,
+    "skipped": 0,
+    "logs": [
+     "      图片 4 张，需处理 4 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 1620.3,
+    "output": {
+     "entries_count": 16,
+     "text_count": 7,
+     "image_count": 4,
+     "valid_image_count": 4,
+     "entries_sha256": "28d829f38381b45dae972ff8fe3ab650596811fbfbd04c590980c1d175de999f",
+     "text_sha256": "3f7461e5ea00879ef8526c89f0225797a2c324edfb487c61b28896f182b29b1f",
+     "dims_sha256": "679f182d55cc7f4e921906f1cdc24004c7fa0a0591fa1d193b0d90c9a22dad71"
+    },
+    "output_bytes": 2351486
+   }
+  },
+  {
+   "file": "10_漫画模式/NO GAME NO LIFE BD VOL.06.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 3,
+    "h_med": 1000,
+    "h_min": 1000,
+    "h_max": 1000,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 3,
+    "skipped": 0,
+    "logs": [
+     "      图片 3 张，需处理 3 张",
+     "      改写 10 个样式/页面文件"
+    ],
+    "elapsed_ms": 331.6,
+    "output": {
+     "entries_count": 18,
+     "text_count": 11,
+     "image_count": 3,
+     "valid_image_count": 3,
+     "entries_sha256": "dff257878899cc94202dcb2a53be464d371969c0c377e1bffbdbf544f9cf0800",
+     "text_sha256": "fee60cb3a9fed4ce57afa3fe46cb7475691c8dd187cee8f29f256f68c053eb5b",
+     "dims_sha256": "7d344cf4613f5b78c4d7ad292edefe0888d82a72e630d846f5bbd160381b3733"
+    },
+    "output_bytes": 1651432
+   }
+  },
+  {
+   "file": "10_漫画模式/WORLD TEACHER 异世界式教育特务 第三卷附赠 SS总集篇小册②.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 800,
+    "h_min": 800,
+    "h_max": 800,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 13 个样式/页面文件"
+    ],
+    "elapsed_ms": 207.5,
+    "output": {
+     "entries_count": 19,
+     "text_count": 14,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "29af4be5dab608339705236287ac1055a44fc670570f33f22aa7076ead4d8fcd",
+     "text_sha256": "f9f71c84c2a9fc6f837b5388683a4abdd080ef046cec433f431e9e07c9f57a46",
+     "dims_sha256": "60ad4a208d1101f48a6d770a5b5ebbb96634705543bbed0b4fb363abcbbe00f9"
+    },
+    "output_bytes": 520270
+   }
+  },
+  {
+   "file": "10_漫画模式/WORLD TEACHER 异世界式教育特务 第二卷附赠 SS总集篇小册①.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 1000,
+    "h_min": 1000,
+    "h_max": 1000,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 10 个样式/页面文件"
+    ],
+    "elapsed_ms": 195.3,
+    "output": {
+     "entries_count": 16,
+     "text_count": 11,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "d234401102bf0b05f17fd5e4deb8b0bfc3a672fc7aad54d031381edc0c00e28b",
+     "text_sha256": "a462edfda681c972e8b3e54c096820c5f78ddd44a3321c8e2636907f787335d3",
+     "dims_sha256": "6bcf42344243f21ce691c2282411d08919a229112996e362ec8d346eb1f3a2f7"
+    },
+    "output_bytes": 501141
+   }
+  },
+  {
+   "file": "10_漫画模式/WORLD TEACHER 异世界式教育特务 第六卷附赠 SS总集篇小册④.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 650,
+    "h_min": 650,
+    "h_max": 650,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 12 个样式/页面文件"
+    ],
+    "elapsed_ms": 189.4,
+    "output": {
+     "entries_count": 18,
+     "text_count": 13,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "fdaa32d941e31546769b4a87fb054e50c40557971fab5bbdf1761cc51877ce41",
+     "text_sha256": "c449d10de990cfb11d48966829adb0b758fff6482cc029488e059935c9d68d0c",
+     "dims_sha256": "37b252529ebb33accd61bc1fd667997c5ffd9c306f816d8b667b4d0d97e6cf2e"
+    },
+    "output_bytes": 426745
+   }
+  },
+  {
+   "file": "10_漫画模式/WORLD TEACHER 异世界式教育特务 第四卷附赠 SS总集篇小册③.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1000,
+    "h_min": 1000,
+    "h_max": 1000,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 9 个样式/页面文件"
+    ],
+    "elapsed_ms": 198.5,
+    "output": {
+     "entries_count": 16,
+     "text_count": 10,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "5191e8840f062042e30bf1d6d901ef9a95e16e7cbb7156a1052f416160d9e221",
+     "text_sha256": "868cb4d54d2c558b6ae2818ed55c7df3de61c1bf569a025da96a228964a8c91f",
+     "dims_sha256": "40cdd9a75eb60209c0f1d317e186a5f1c54534bc7458fdfc762b45cd17eddb5a"
+    },
+    "output_bytes": 803767
+   }
+  },
+  {
+   "file": "10_漫画模式/一房两厅三人行 虎之穴特典短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 852,
+    "h_min": 852,
+    "h_max": 852,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 5 个样式/页面文件"
+    ],
+    "elapsed_ms": 161.2,
+    "output": {
+     "entries_count": 11,
+     "text_count": 6,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "22bf0909020a16cc27dac1565f679bf0c605c92b3d8fef3f131e4b5726d6900a",
+     "text_sha256": "2131fddd881ca2e25bfb706e6852c7a8333d044748ea2d0f9824e3112391b101",
+     "dims_sha256": "ff5c62c762c747deea1f58e16f8b6135a6fd88ac876bf81a147ff8bd926a383f"
+    },
+    "output_bytes": 384720
+   }
+  },
+  {
+   "file": "10_漫画模式/三坪房间的侵略者！？番外短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 277,
+    "h_min": 277,
+    "h_max": 277,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 146.1,
+    "output": {
+     "entries_count": 10,
+     "text_count": 5,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "9e448c22c7f88e9a3b016201f501a650bc31b93ae9617914da251aa271063c7a",
+     "text_sha256": "f829415d64ba2d1c0feba48bd2eb3215256695922077053452af8a50caeff43f",
+     "dims_sha256": "0789c2041bb6e5ccb653f6e2e8e7072325b181c104f4c72a3d1afb7a9ed94573"
+    },
+    "output_bytes": 370146
+   }
+  },
+  {
+   "file": "10_漫画模式/不时轻声地以俄语遮羞的邻座艾莉同学 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 4,
+    "h_med": 2048,
+    "h_min": 2048,
+    "h_max": 2048,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 4,
+    "skipped": 0,
+    "logs": [
+     "      图片 4 张，需处理 4 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 374.1,
+    "output": {
+     "entries_count": 13,
+     "text_count": 5,
+     "image_count": 4,
+     "valid_image_count": 4,
+     "entries_sha256": "c542341989b52ce2024e274e310f3c576c11bc4e25eaa2f9436efb666c113dcf",
+     "text_sha256": "9ffd73b58f0808095cb3814c6a76825f90d2e6b7c6820360852a4b5b48e608d8",
+     "dims_sha256": "9fac9ed29b53c43bb02efa9c1be6e1fd99fc8f2a3d6a5bde38af646ec6b2dca7"
+    },
+    "output_bytes": 2019769
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与入学指导.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 3,
+    "h_med": 1136,
+    "h_min": 100,
+    "h_max": 1538,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 3,
+    "skipped": 0,
+    "logs": [
+     "      图片 3 张，需处理 3 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 735.6,
+    "output": {
+     "entries_count": 27,
+     "text_count": 11,
+     "image_count": 3,
+     "valid_image_count": 3,
+     "entries_sha256": "4d50a77a12b8407c1d77b02265465896874e37ea44d9c2409c641191060274c8",
+     "text_sha256": "f19b713a4679508217abb79e977e520693f1ee803e1c97241056d9dc38e2a678",
+     "dims_sha256": "6fa7e60344304ec9fd9a3c7a85259250c3caf42469be84df10cabbbbd2d49126"
+    },
+    "output_bytes": 1874227
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与短篇合集 日历短篇合集.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 15,
+    "h_med": 2046,
+    "h_min": 1538,
+    "h_max": 5500,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 15,
+    "skipped": 0,
+    "logs": [
+     "      图片 15 张，需处理 15 张",
+     "      改写 29 个样式/页面文件"
+    ],
+    "elapsed_ms": 1856.2,
+    "output": {
+     "entries_count": 67,
+     "text_count": 33,
+     "image_count": 15,
+     "valid_image_count": 15,
+     "entries_sha256": "7c9c979875432690fd32f6c7a1a4633a8c3d6ab1f4ce8ebc655fac3d8ca72639",
+     "text_sha256": "9395423a9975112759f53fd2a9a03041aff2d637c11d25e3460beb81564555ff",
+     "dims_sha256": "23c2c969c2733344da65b65d6f0f3d4a63fb0122e5067b89f5ffa4a67e7d333d"
+    },
+    "output_bytes": 5535352
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与禁忌教典 DM杂志2019年5月短篇（秘密之夜的灰姑娘）.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 8,
+    "h_med": 577,
+    "h_min": 100,
+    "h_max": 2046,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 8,
+    "skipped": 0,
+    "logs": [
+     "      图片 8 张，需处理 8 张",
+     "      改写 8 个样式/页面文件"
+    ],
+    "elapsed_ms": 1755.5,
+    "output": {
+     "entries_count": 32,
+     "text_count": 13,
+     "image_count": 8,
+     "valid_image_count": 8,
+     "entries_sha256": "13ad91c9bde4add555e97c8d4dbb09e149648f73f130a6cfa749b53df97fd44f",
+     "text_sha256": "c37dcbf3cfe1f3d985d5bf7b7abbfa32267b24fae3e8f7b850d7aa554a0ecd3a",
+     "dims_sha256": "503a4b61e4beb2cec63ede3150ab9c121c8ebfdb452ce6852f9cf8fe3c824c08"
+    },
+    "output_bytes": 5043102
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与禁忌教典 DM杂志2024年3月短篇（If 01. 永恒的新神）.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 8,
+    "h_med": 577,
+    "h_min": 150,
+    "h_max": 2048,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 8,
+    "skipped": 0,
+    "logs": [
+     "      图片 8 张，需处理 8 张",
+     "      改写 8 个样式/页面文件"
+    ],
+    "elapsed_ms": 1724.5,
+    "output": {
+     "entries_count": 32,
+     "text_count": 13,
+     "image_count": 8,
+     "valid_image_count": 8,
+     "entries_sha256": "13ad91c9bde4add555e97c8d4dbb09e149648f73f130a6cfa749b53df97fd44f",
+     "text_sha256": "f310c0e63ee6e2673c2c456503430879307bd3e5c0e5bcd7ff49780dd8fa00ce",
+     "dims_sha256": "5b71d1e133f8b0c66ee96162ba1103e9e35d97b2f714ea1f140ea6a76d7551ba"
+    },
+    "output_bytes": 5189343
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与禁忌教典 DM杂志2024年5月短篇（If 02. 红焰公与影之英雄）.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 8,
+    "h_med": 577,
+    "h_min": 150,
+    "h_max": 2048,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 8,
+    "skipped": 0,
+    "logs": [
+     "      图片 8 张，需处理 8 张",
+     "      改写 7 个样式/页面文件"
+    ],
+    "elapsed_ms": 1737.5,
+    "output": {
+     "entries_count": 31,
+     "text_count": 12,
+     "image_count": 8,
+     "valid_image_count": 8,
+     "entries_sha256": "6d1aba2659a7c367549191dc495ef98d5497295e9d112369e32deffdf988a5d6",
+     "text_sha256": "42e76184dbc52c1a0a1a25ca82819389879e0f3b7f509b7bf074d0e1a832386f",
+     "dims_sha256": "5b71d1e133f8b0c66ee96162ba1103e9e35d97b2f714ea1f140ea6a76d7551ba"
+    },
+    "output_bytes": 5267909
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与禁忌教典 DM杂志2024年7月短篇（If 03. 英雄一家的休息日）.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 8,
+    "h_med": 577,
+    "h_min": 150,
+    "h_max": 2048,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 8,
+    "skipped": 0,
+    "logs": [
+     "      图片 8 张，需处理 8 张",
+     "      改写 7 个样式/页面文件"
+    ],
+    "elapsed_ms": 1727.4,
+    "output": {
+     "entries_count": 31,
+     "text_count": 12,
+     "image_count": 8,
+     "valid_image_count": 8,
+     "entries_sha256": "6d1aba2659a7c367549191dc495ef98d5497295e9d112369e32deffdf988a5d6",
+     "text_sha256": "150e1c94de23861fec13904e0de2013042388aa8ab53a0956c4dbcdd67f72d22",
+     "dims_sha256": "5b71d1e133f8b0c66ee96162ba1103e9e35d97b2f714ea1f140ea6a76d7551ba"
+    },
+    "output_bytes": 5101685
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与禁忌教典 小册子 1.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 7,
+    "h_med": 2514,
+    "h_min": 141,
+    "h_max": 2985,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 7,
+    "skipped": 0,
+    "logs": [
+     "      图片 7 张，需处理 7 张",
+     "      改写 9 个样式/页面文件"
+    ],
+    "elapsed_ms": 665.9,
+    "output": {
+     "entries_count": 21,
+     "text_count": 10,
+     "image_count": 7,
+     "valid_image_count": 7,
+     "entries_sha256": "caf9b832160ba561cb31485a6ba631044df2f76416c9126dfa2a26435ef2d5c5",
+     "text_sha256": "5989801f40d0fad603e5106c14993643c4cd1ba2aa39b43fa752531098a8deb7",
+     "dims_sha256": "c95d15a37471fef7d645b54cdccb8c41ddc7043fee747cd252b38c524e360980"
+    },
+    "output_bytes": 3590432
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与禁忌教典 小册子 2.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 5,
+    "h_med": 2645,
+    "h_min": 141,
+    "h_max": 3022,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 5,
+    "skipped": 0,
+    "logs": [
+     "      图片 5 张，需处理 5 张",
+     "      改写 10 个样式/页面文件"
+    ],
+    "elapsed_ms": 547.1,
+    "output": {
+     "entries_count": 20,
+     "text_count": 11,
+     "image_count": 5,
+     "valid_image_count": 5,
+     "entries_sha256": "d6b36d2222d8ee44ebc5a4fd0d2386d93b1fb8141e26bf37398bd23037fd3384",
+     "text_sha256": "858eab2a4d815913bda7e622ac3dd064886f11931109fe49d2a921261ad9a0ec",
+     "dims_sha256": "67534ce3aaa44ce33eabc10a08bc82ec025abf9c2b254d91b0ed521bcce46600"
+    },
+    "output_bytes": 2885913
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与禁忌教典 小册子3.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 5,
+    "h_med": 2046,
+    "h_min": 141,
+    "h_max": 2680,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 5,
+    "skipped": 0,
+    "logs": [
+     "      图片 5 张，需处理 5 张",
+     "      改写 9 个样式/页面文件"
+    ],
+    "elapsed_ms": 450.5,
+    "output": {
+     "entries_count": 19,
+     "text_count": 10,
+     "image_count": 5,
+     "valid_image_count": 5,
+     "entries_sha256": "6b077f0497ac285aff740fdd43450d6dc6f733d8ae425c7534fe5be342fc8128",
+     "text_sha256": "8915b6087f8399279ffbfc163e5d3b0a81b4c8710a46713e0dffe9f4369235a4",
+     "dims_sha256": "a78b9ef2828a296027ae5bac5ccaed310acf41764337670cbf4a58c68ae64dbe"
+    },
+    "output_bytes": 2510141
+   }
+  },
+  {
+   "file": "10_漫画模式/为美好的世界献上祝福!-短篇集 幸运的银发少女.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 3,
+    "h_med": 418,
+    "h_min": 130,
+    "h_max": 750,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 3,
+    "skipped": 0,
+    "logs": [
+     "      图片 3 张，需处理 3 张",
+     "      改写 13 个样式/页面文件"
+    ],
+    "elapsed_ms": 1462.8,
+    "output": {
+     "entries_count": 22,
+     "text_count": 15,
+     "image_count": 3,
+     "valid_image_count": 3,
+     "entries_sha256": "38a0ffc519e76b283b9ad57d9563648abf2930e7d547914932fc7d58f57a0248",
+     "text_sha256": "96c6fd246fd8eaf817f16d4730f4dd562f501f30697bc980c06aa39db0666ff9",
+     "dims_sha256": "c7f9530b7623bd883faf5fd40ba968ca212f1cfb197b3f55c6a4d95926443a02"
+    },
+    "output_bytes": 2621595
+   }
+  },
+  {
+   "file": "10_漫画模式/为美好的世界献上祝福!-短篇集 拜启者，致红魔之乡的各位.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 4,
+    "h_med": 1388,
+    "h_min": 747,
+    "h_max": 2048,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 4,
+    "skipped": 0,
+    "logs": [
+     "      图片 4 张，需处理 4 张",
+     "      改写 11 个样式/页面文件"
+    ],
+    "elapsed_ms": 311.1,
+    "output": {
+     "entries_count": 21,
+     "text_count": 13,
+     "image_count": 4,
+     "valid_image_count": 4,
+     "entries_sha256": "632a0686c36aee5077a5da7eb1f5e3d71109ad73bc248f2f53c1b0680f768bd7",
+     "text_sha256": "b09e42829d32c77457e110a8ffea75d4cf2de58ecd8506543be63b9b8158a0d9",
+     "dims_sha256": "11348b6ed7ab2956007f9c3daeab328590787d8a5834a29a8a0ee08fa2521033"
+    },
+    "output_bytes": 1290168
+   }
+  },
+  {
+   "file": "10_漫画模式/义妹生活 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 305,
+    "h_min": 305,
+    "h_max": 305,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 148.0,
+    "output": {
+     "entries_count": 12,
+     "text_count": 7,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "a7a2c7aefd7dadd82b0819b168cb8f5b508b7fad20b0c3a62bdfb9a1e3589afc",
+     "text_sha256": "4d349f215e42df32211f542d3b5296d8f7ea1abcff21e9d6d7e0c65ab492738d",
+     "dims_sha256": "8795cf4b84832b9548bd8b88eb7c6e3c4f6c5979d73f72e7220f36fc6743d24a"
+    },
+    "output_bytes": 301445
+   }
+  },
+  {
+   "file": "10_漫画模式/创约 某魔法禁书目录 SS.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 3,
+    "h_med": 1923,
+    "h_min": 1923,
+    "h_max": 2047,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 3,
+    "skipped": 0,
+    "logs": [
+     "      图片 3 张，需处理 3 张",
+     "      改写 5 个样式/页面文件"
+    ],
+    "elapsed_ms": 354.0,
+    "output": {
+     "entries_count": 14,
+     "text_count": 6,
+     "image_count": 3,
+     "valid_image_count": 3,
+     "entries_sha256": "5d0cff44e210462b259bce5eccf5fdbfe95e4a15ac85bcd3628891758793ffbc",
+     "text_sha256": "cd437ca48e1de94a34e94d25ca584333595f9e8d10364a74d8c1e55fd39611d7",
+     "dims_sha256": "3ff7607a976e7a752d527466c8d9d5dcd36199ec2ccfdca5d784f25807b6cda1"
+    },
+    "output_bytes": 2024854
+   }
+  },
+  {
+   "file": "10_漫画模式/变幻装姬闪耀幻影 外传 没落变身女英雄.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 40,
+    "h_med": 1807,
+    "h_min": 20,
+    "h_max": 1811,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 40,
+    "skipped": 0,
+    "logs": [
+     "      图片 40 张，需处理 40 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 4056.4,
+    "output": {
+     "entries_count": 50,
+     "text_count": 5,
+     "image_count": 40,
+     "valid_image_count": 40,
+     "entries_sha256": "b7b1273bda20138a723b8403974eab03bda7620c948059ffeb48783ba3da3791",
+     "text_sha256": "59eb24472b6611b0ed5861b9766304917897f6ebd24dbd39052b66e1e4db23df",
+     "dims_sha256": "9d841ffc19badb4e87f6dbc4f3d75fc5e375359a271d4ac11dc19c4f5955c341"
+    },
+    "output_bytes": 26504138
+   }
+  },
+  {
+   "file": "10_漫画模式/变幻装姬闪耀幻影 虐打外传 绝望的暴力篇【版本二】.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 327,
+    "h_med": 937,
+    "h_min": 20,
+    "h_max": 2067,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 327,
+    "skipped": 0,
+    "logs": [
+     "      图片 327 张，需处理 327 张",
+     "      改写 17 个样式/页面文件"
+    ],
+    "elapsed_ms": 37791.9,
+    "output": {
+     "entries_count": 350,
+     "text_count": 18,
+     "image_count": 327,
+     "valid_image_count": 327,
+     "entries_sha256": "37de6bf1621491ab71c94a8d078b525b7a7d6758ee1f2e19a52fdb03ffb4e337",
+     "text_sha256": "dfce31a9f002d093d00647f7c7ad703e6fd028cd6bec671d4206fa894a769ad9",
+     "dims_sha256": "d37fa3b2ddaf1a9821f37b3e79dee69c1ddf1b735372881ac35519f11fb8224e"
+    },
+    "output_bytes": 169801143
+   }
+  },
+  {
+   "file": "10_漫画模式/变态王子和不笑猫 NTT Project.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 679,
+    "h_min": 679,
+    "h_max": 679,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 176.2,
+    "output": {
+     "entries_count": 11,
+     "text_count": 5,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "3462319fd12ecb5556119ca93b3edac959d50add28a3e9b609444fd93c787c14",
+     "text_sha256": "452d713164040fa7e98c36ff71348646ee7a2c42bedb03ac5d1873fa63d0de55",
+     "dims_sha256": "6309c6806fd0c66b53c8a1ea673a8d06955f323e495ad8d1e2de7fec4417d7ff"
+    },
+    "output_bytes": 462405
+   }
+  },
+  {
+   "file": "10_漫画模式/变态王子和不笑猫 前传短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 583,
+    "h_min": 583,
+    "h_max": 583,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 180.4,
+    "output": {
+     "entries_count": 11,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "212fa2fe94e9bddc321f9a04ead0803773d0329926ce685bf8edcb0b9a013d97",
+     "text_sha256": "1e13d8d7cd68e202a3fb9c8749829ec92df517c787f5848a08248fd01e1dbb5c",
+     "dims_sha256": "d823b04c78067ea4283dff7f686762d34145e1459feaa3a9ba2a561d8ba4d09f"
+    },
+    "output_bytes": 674576
+   }
+  },
+  {
+   "file": "10_漫画模式/只要长得可爱，即使是变态你也喜欢吗？ 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 292,
+    "h_min": 292,
+    "h_max": 292,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 182.2,
+    "output": {
+     "entries_count": 12,
+     "text_count": 7,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "e2bb0f99e8b4a3ba09cbd4cc70fc3841056850d756b346ebdbb282fc422499b5",
+     "text_sha256": "d445ab567ee96d1160965c398f3edab7ea4edb0110e5438dd34046801ab53a7e",
+     "dims_sha256": "569e811a8d56121d6fd642e04eff7a8740dbcbc74972aaa7f65d37cb907ebb41"
+    },
+    "output_bytes": 366863
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 Strike The Blood OVA短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 695,
+    "h_min": 695,
+    "h_max": 695,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 188.2,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "7ebfbc936d5400a0340b4d4324170b7f84120f57fe114de04d794c3bf883d84b",
+     "text_sha256": "4bf880b329ffdacd848714dc25fb6583b6dfc46f6e6c0ed400dc9a59fde8acfc",
+     "dims_sha256": "8c4e41130e906d99ae3eb83eceb430cea84ba64a7b674ee7b77d13e0b85a2ecc"
+    },
+    "output_bytes": 729942
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 Strike The Blood 短篇SS THE BLOOD.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 1754,
+    "h_min": 1754,
+    "h_max": 1754,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 10 个样式/页面文件"
+    ],
+    "elapsed_ms": 192.2,
+    "output": {
+     "entries_count": 16,
+     "text_count": 11,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "f7a253a0b62fd226e5db9c75f40ff866b70625ad5b50f21b44584e7acf03b684",
+     "text_sha256": "09b44b803473f4223178c301cf1d4e65a8dcf9231642741393def886d5b17e50",
+     "dims_sha256": "4f6f6a1af09899d017621feb3a70287e3215fc6fa8f7363074efa2a00071e5f1"
+    },
+    "output_bytes": 48403
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 拂晓天空与繁星滑落之夜.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1298,
+    "h_min": 1115,
+    "h_max": 1298,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 312.5,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "bf573bf5b59254c590efc64c10852a672a896bdd49d74acaf7ed32e917b7f844",
+     "text_sha256": "61c3eb28594da06861c586ed38ab847b7f2fd88977c068e5ebf49b22d255d62c",
+     "dims_sha256": "cde998a56800faf3ad6121a239e813d5e019785fd464d5f85998e7e438f95c4f"
+    },
+    "output_bytes": 786335
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 短篇 某一年的生日.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 1920,
+    "h_min": 1920,
+    "h_max": 1920,
+    "kind": "comic",
+    "verdict": "点对点",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 2 个样式/页面文件"
+    ],
+    "elapsed_ms": 186.0,
+    "output": {
+     "entries_count": 8,
+     "text_count": 3,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "3cbc67620aff686027f431eedee3e3bd28cbc48179e7c8ba2b3b9b371334de52",
+     "text_sha256": "4b139e9fc74ca71aba9572ab3be2b944b96a3e5d4e3c67522fa00d4f57d0a1ed",
+     "dims_sha256": "344b0531b63b8cced9a044d59d49d1c485542b30a8f120b1b97695cf30890232"
+    },
+    "output_bytes": 343024
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 短篇1.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1005,
+    "h_min": 1005,
+    "h_max": 1005,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 184.3,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "d755e2b9dc4c47b6bcb3911b6e98eee96b2c390af685b87381e56bdf6f86c91e",
+     "text_sha256": "370e7efe656836515066d0ae2048abf5e0b47f0f65235bb17c33f5a190d83f60",
+     "dims_sha256": "8c5151262fccafdd2cc5d641fefcbabd3d76be52c5e7f27e3fa78780a325369e"
+    },
+    "output_bytes": 968921
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 短篇2.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1334,
+    "h_min": 1334,
+    "h_max": 1334,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 226.5,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "25ff48d623bbfddc48cedd34c0c9b45ca00fdf2d665750cc496cdd69ec6c4e15",
+     "text_sha256": "17bcc9cc078b1ac87979c19cbc3a893bb61319af7c8722cce39adaa87fcfe812",
+     "dims_sha256": "5d0830ea1c556e549f0cbfdb611fdff16822782e151242790f04193a3fdab0d9"
+    },
+    "output_bytes": 1275058
+   }
+  },
+  {
+   "file": "10_漫画模式/在男性禁入的游戏世界里，我唯一该做的事情 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 308,
+    "h_min": 308,
+    "h_max": 308,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 161.6,
+    "output": {
+     "entries_count": 10,
+     "text_count": 5,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "089e061d247ba75ee308db04d084a7cf4ddbd0d539b0302c804f00f4b02d51a7",
+     "text_sha256": "5ecce05787d344721847761e60a66ab7131958b121788f09631d1d5061305243",
+     "dims_sha256": "079fd5999a0dd282c3aa0b9d8ce8e3fc58e1c8c9f229086fa35721b504919f3e"
+    },
+    "output_bytes": 407574
+   }
+  },
+  {
+   "file": "10_漫画模式/堤亚穆帝国物语 短篇 ～从断头台开始，公主重生后的逆转人生～.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 444,
+    "h_min": 444,
+    "h_max": 444,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 182.2,
+    "output": {
+     "entries_count": 12,
+     "text_count": 7,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "e2bb0f99e8b4a3ba09cbd4cc70fc3841056850d756b346ebdbb282fc422499b5",
+     "text_sha256": "71b0081a60c132209e5eef6c03fa475179df62cba7a3768396e9c6e47f6259d8",
+     "dims_sha256": "8d49628f0330873830ee672b858e1dd74aa28e6c7407f57551207a97004e0469"
+    },
+    "output_bytes": 464098
+   }
+  },
+  {
+   "file": "10_漫画模式/境界线上的地平线 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 1600,
+    "h_min": 1600,
+    "h_max": 1600,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 2 个样式/页面文件"
+    ],
+    "elapsed_ms": 167.1,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "316059d857fb4ccf852b0a109630232dd1baf90531397173abf33671b36647fb",
+     "text_sha256": "e03a96c785f779f78673b8fe2a8ac900c87a1a390499c3bebd0c4e31133eb277",
+     "dims_sha256": "e0e59e64d8851e47a1ce9285cd7c212189b013b426aa074c9b9a1ef391848db1"
+    },
+    "output_bytes": 101673
+   }
+  },
+  {
+   "file": "10_漫画模式/女性向游戏世界对路人角色很不友好 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 1600,
+    "h_min": 1600,
+    "h_max": 1600,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 10 个样式/页面文件"
+    ],
+    "elapsed_ms": 208.0,
+    "output": {
+     "entries_count": 16,
+     "text_count": 11,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "f1126b148c5119482252b38b11ae5eff3b9d0e5701e5f5c7083cc1458ea78bc3",
+     "text_sha256": "827593f9d501a37e03e1ecac0b8c66e3b66ae5a3f151b0500cd676de71f5317b",
+     "dims_sha256": "046e8ea62a48a7994b89efe354e104f6ac1d68a8bfa6ddfc21fda95afd71ac70"
+    },
+    "output_bytes": 220224
+   }
+  },
+  {
+   "file": "10_漫画模式/安达与岛村 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 295,
+    "h_min": 295,
+    "h_max": 295,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 9 个样式/页面文件"
+    ],
+    "elapsed_ms": 189.3,
+    "output": {
+     "entries_count": 15,
+     "text_count": 10,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "245d695e0b813de7b6a40dd3b505609a7249803a235262669b73376caa450f4e",
+     "text_sha256": "766a6537e771c53ec194ccfa36fc230ea3b85f9cbf69283f52a814c8336b13e0",
+     "dims_sha256": "73247f9fbc1ca1544850953734eebff79dd7d2fc2207972b92abec0ec5fa6286"
+    },
+    "output_bytes": 318429
+   }
+  },
+  {
+   "file": "10_漫画模式/小书痴的下克上～为了成为图书管理员不择手段～ FANBOOK1.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 47,
+    "h_med": 1400,
+    "h_min": 1400,
+    "h_max": 1400,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 47,
+    "skipped": 0,
+    "logs": [
+     "      图片 47 张，需处理 47 张",
+     "      改写 7 个样式/页面文件"
+    ],
+    "elapsed_ms": 3226.3,
+    "output": {
+     "entries_count": 59,
+     "text_count": 8,
+     "image_count": 47,
+     "valid_image_count": 47,
+     "entries_sha256": "02b874c8f18fda41cde56287526ee915beb5c9d243bb4d76f84f41bd00f4d352",
+     "text_sha256": "1966d4f5577ce2ac2109b84d627053acf54618c9de1f5d4c0bc464d7fd815db4",
+     "dims_sha256": "d33f81328d1f4063c45c5e51670493df2eb4617575825e3d0f2d1342ff5055c7"
+    },
+    "output_bytes": 25779537
+   }
+  },
+  {
+   "file": "10_漫画模式/平凡职业造就世界最强 广播剧CD『DHS─大多是始的错─』对话集.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 3,
+    "h_med": 150,
+    "h_min": 20,
+    "h_max": 1504,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 3,
+    "skipped": 0,
+    "logs": [
+     "      图片 3 张，需处理 3 张",
+     "      改写 9 个样式/页面文件"
+    ],
+    "elapsed_ms": 1398.2,
+    "output": {
+     "entries_count": 21,
+     "text_count": 10,
+     "image_count": 3,
+     "valid_image_count": 3,
+     "entries_sha256": "047761181f345582b25675fc3e0154854a62834de0ed7ded2828e329404c564b",
+     "text_sha256": "a6ec929c3957a8727732d330e212c835c98e29895907eaf89ba06dea87fa50aa",
+     "dims_sha256": "dd4cc5521c3ff001fb9624cb03138b614eb63a9b233d86c4a7f2d8d05cce3f72"
+    },
+    "output_bytes": 1964723
+   }
+  },
+  {
+   "file": "10_漫画模式/平凡职业造就世界最强 短篇集 日電子短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1200,
+    "h_min": 1200,
+    "h_max": 1200,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 194.6,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "c329701674bcd602d83819d58634a998e250fc476f23ce9559b2a6a0432d2e61",
+     "text_sha256": "469e31a1770b249e47c7b15b6a48f767c8a77bccb1d7e3b2c113381d4e940fbf",
+     "dims_sha256": "a1bcb688c2d561ebcd30fc243e55226f3d79b8f096f612f01f4f520e07012611"
+    },
+    "output_bytes": 1145408
+   }
+  },
+  {
+   "file": "10_漫画模式/我们没有故事 短篇 一生独爱特摄－2024 summer－.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 13,
+    "h_med": 1988,
+    "h_min": 517,
+    "h_max": 2001,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 13,
+    "skipped": 0,
+    "logs": [
+     "      图片 13 张，需处理 13 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 932.3,
+    "output": {
+     "entries_count": 24,
+     "text_count": 7,
+     "image_count": 13,
+     "valid_image_count": 13,
+     "entries_sha256": "7810699939e631266ad3e3ac28ceaaaa17f36d6f837ca73196ea92332e7bdbd6",
+     "text_sha256": "6b7a2088018f7634651626650b5d347048bf95f352fc4f6dc4dd1f0584bc5829",
+     "dims_sha256": "1a58056d26809b9de360108ac754d2c0e8f6cfab8b27731b5db06c1b9df32fc6"
+    },
+    "output_bytes": 5916747
+   }
+  },
+  {
+   "file": "10_漫画模式/我们没有故事 短篇 一生独爱特摄－2024 winter－.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 14,
+    "h_med": 2111,
+    "h_min": 1731,
+    "h_max": 2118,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 14,
+    "skipped": 0,
+    "logs": [
+     "      图片 14 张，需处理 14 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 1141.9,
+    "output": {
+     "entries_count": 25,
+     "text_count": 7,
+     "image_count": 14,
+     "valid_image_count": 14,
+     "entries_sha256": "3b5d512d1a851f1feea9b3dcde1ed8e92f00cedd0b128e7fa317a5395219b492",
+     "text_sha256": "cb8026bd4e1f630ef694d2e31e605bc7b3e31578e383bcedab4cfa2b58010a83",
+     "dims_sha256": "cfe1da663a3524d3ccbf49615c89daa2507d956ce53331464fa23a878f06e73e"
+    },
+    "output_bytes": 7624312
+   }
+  },
+  {
+   "file": "10_漫画模式/我和班上最讨厌的女生结婚了 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 983,
+    "h_min": 975,
+    "h_max": 983,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 5 个样式/页面文件"
+    ],
+    "elapsed_ms": 197.2,
+    "output": {
+     "entries_count": 12,
+     "text_count": 6,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "090cf922692750f196f29c8313fcf9372e2864e8be19cc55420ad660a72841c1",
+     "text_sha256": "2c711a23d15bc1365d345d5f058ba9a52d6d7369c4e1eda225eaacc157a9a623",
+     "dims_sha256": "8553df667232aa73df558bd08c7fb6a88d9a0786ac279a95969e8ebfd4d6a63b"
+    },
+    "output_bytes": 832730
+   }
+  },
+  {
+   "file": "10_漫画模式/我心爱之人的妹妹 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 300,
+    "h_min": 300,
+    "h_max": 300,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 149.2,
+    "output": {
+     "entries_count": 10,
+     "text_count": 5,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "2bb2c334da378df3c75d3b3beb10602817a5d267bdbf1a6066fdf200568e73a7",
+     "text_sha256": "5ba4b3707cac9cf808a1f8559dec3498aed94b4fad83e12eb060f0d91ba7bc0b",
+     "dims_sha256": "adc869526116137dd097f2bfa9efba48d998933325f0a8786a37ee36b26e052e"
+    },
+    "output_bytes": 322275
+   }
+  },
+  {
+   "file": "10_漫画模式/我的朋友很少 番外篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1000,
+    "h_min": 2,
+    "h_max": 1000,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 198.7,
+    "output": {
+     "entries_count": 11,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "21f8f0a52f4e94bc1fe929fa7bd5fc07a41a9b2891ad3eeef506d97f51d379ed",
+     "text_sha256": "31ccc4e74d01b6c24dabe382e350548d0f0b91a8d9e76a8ed840093f447ef1d7",
+     "dims_sha256": "aa3b27bbe7415f122159c47c54feaff81029c1a6a4b55f924781de3670f43f97"
+    },
+    "output_bytes": 640059
+   }
+  },
+  {
+   "file": "10_漫画模式/新妹魔王の契約者 書き下ろしSS入り12P小冊子.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 2146,
+    "h_min": 2146,
+    "h_max": 2146,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 242.2,
+    "output": {
+     "entries_count": 8,
+     "text_count": 3,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "429d565dd0868e44624a75222cd4cb74385222f23148647ae2814630c43c81e5",
+     "text_sha256": "f2186a04d1ac6ce0c9ad1df8e0b8e75c2bcce995ea4745f04e29cef0a278dd87",
+     "dims_sha256": "28cf7805265acef647f692e77b7c6bbebff579d7470da64a3916b5aa2b19c1e0"
+    },
+    "output_bytes": 1008585
+   }
+  },
+  {
+   "file": "10_漫画模式/新妹魔王的契约者 EX.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 3,
+    "h_med": 1755,
+    "h_min": 1755,
+    "h_max": 1762,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 3,
+    "skipped": 0,
+    "logs": [
+     "      图片 3 张，需处理 3 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 427.2,
+    "output": {
+     "entries_count": 11,
+     "text_count": 4,
+     "image_count": 3,
+     "valid_image_count": 3,
+     "entries_sha256": "e36a1172247c801392f0421527ffdb90fd7970e52775b25d428c903bec58c27d",
+     "text_sha256": "81a6aa8f3b9edbe30d92729892c394689b6c9cf0fc9d0cb32426156965791f51",
+     "dims_sha256": "b7bb5e140ba2651f35d5771901884fa65ba6bfedf6c0d43bf2f3ef305e4651f9"
+    },
+    "output_bytes": 2784068
+   }
+  },
+  {
+   "file": "10_漫画模式/新约 魔法禁书目录 SS.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 812,
+    "h_min": 787,
+    "h_max": 812,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 210.0,
+    "output": {
+     "entries_count": 12,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "dc2266f769d63172f3394556ebe2b3ce214db2df9759735172fb4db399d79ff6",
+     "text_sha256": "d71ca1acb0e3cdba3e97f21eba23e1affe78c8792ea8faa7c1306292e0dbaf75",
+     "dims_sha256": "a6ef697ba30481b62e897de7e2ce629c4951ba6bcffbb0612836293b39992c6d"
+    },
+    "output_bytes": 1194715
+   }
+  },
+  {
+   "file": "10_漫画模式/新约 魔法禁书目录 十周年 食蜂操祈手办篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 800,
+    "h_min": 143,
+    "h_max": 800,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 190.8,
+    "output": {
+     "entries_count": 13,
+     "text_count": 7,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "2c78cb257e6ed25942b4a625273e8cbede6ae514fb24aa1d918a3231efd2eb94",
+     "text_sha256": "69687b4626cd691ec155e8d06419f4e5c36b756b79f96d3936675c785262693a",
+     "dims_sha256": "49543b0140282678b8f2f7dc851e988e9d5693fbfc2b373352911d71adeeaeec"
+    },
+    "output_bytes": 661326
+   }
+  },
+  {
+   "file": "10_漫画模式/新约 魔法禁书目录 玻璃另一侧的BIRTHDAY.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1500,
+    "h_min": 1500,
+    "h_max": 1500,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 5 个样式/页面文件"
+    ],
+    "elapsed_ms": 231.9,
+    "output": {
+     "entries_count": 13,
+     "text_count": 6,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "72c1a1e27a098c2d7f5e0d9ed00976bf908dc996d49f24c061a2b2e837c98605",
+     "text_sha256": "e716940d2435adb2cb92b6360780769537912a97cef2818f2e12fb01e7371e80",
+     "dims_sha256": "3b028112d397796d1ff8c283dd05339af2d8a1ec3dae4ca40357f5339d63a0cf"
+    },
+    "output_bytes": 1053721
+   }
+  },
+  {
+   "file": "10_漫画模式/星美君的包装 短篇「让心宁变成闪闪发亮的网红少女作战」.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 328,
+    "h_min": 328,
+    "h_max": 328,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 13 个样式/页面文件"
+    ],
+    "elapsed_ms": 202.5,
+    "output": {
+     "entries_count": 19,
+     "text_count": 14,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "7f05cc499001524801c31a569f2b501771a6623f06b2d15f8107c7cac37a0d7e",
+     "text_sha256": "85a9a1dfdf3bbcf0c8443e83bcc6d937f8c7aa2b89e443f5b6a9e827f6e9d7bc",
+     "dims_sha256": "e25072557ebf204a98a3ff97282e286311bea29ee34882fe251dfded776606c2"
+    },
+    "output_bytes": 363492
+   }
+  },
+  {
+   "file": "10_漫画模式/月神来我家! 短篇01.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1138,
+    "h_min": 139,
+    "h_max": 1138,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 193.9,
+    "output": {
+     "entries_count": 11,
+     "text_count": 5,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "6f20f131fab28313c0a3738d7189b00e7fefac83c7c0b18de69675c6a8a8bef5",
+     "text_sha256": "8d5674dac3bb127668fa6b77be3b968b23c3b99acfc7645a386487e62e377218",
+     "dims_sha256": "993a2f046a9367b0a46d26f0009ed7398e85238b26367103e89ad2a24f3ad9f8"
+    },
+    "output_bytes": 708958
+   }
+  },
+  {
+   "file": "10_漫画模式/果然我的青春恋爱喜剧搞错了。 BDBOX特典小说.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 145,
+    "h_min": 145,
+    "h_max": 145,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 7 个样式/页面文件"
+    ],
+    "elapsed_ms": 166.9,
+    "output": {
+     "entries_count": 13,
+     "text_count": 8,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "eca5d0cb682337264b4a647a86248aa08209f8021f9775af7a7f91f28c4461bb",
+     "text_sha256": "7af133a3fc86be47178be1a1d4696aa1f5a31de60e8cdd7b1c67619f1102e056",
+     "dims_sha256": "cf65c7ae84ac5292670ea4aa8f9e3b53cf35edd94f621c6ba5ad54809585964a"
+    },
+    "output_bytes": 261686
+   }
+  },
+  {
+   "file": "10_漫画模式/果然我的青春恋爱喜剧搞错了。高三篇 03.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 6,
+    "h_med": 252,
+    "h_min": 48,
+    "h_max": 2514,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 6,
+    "skipped": 0,
+    "logs": [
+     "      图片 6 张，需处理 6 张",
+     "      改写 8 个样式/页面文件"
+    ],
+    "elapsed_ms": 1641.1,
+    "output": {
+     "entries_count": 31,
+     "text_count": 9,
+     "image_count": 6,
+     "valid_image_count": 6,
+     "entries_sha256": "23b45eb5b1743da1f57415874503137c6f7d0511de707e58d29fcd4138160538",
+     "text_sha256": "90e4a116dbae24e82fa84ac7eb75263835a5d9a140e9e1ff64edf8e7a28af245",
+     "dims_sha256": "50068d24acd34cf0b7c799fb7f486a9a596480487c16945e30598cd8c6b97678"
+    },
+    "output_bytes": 4040193
+   }
+  },
+  {
+   "file": "10_漫画模式/梦沉抹大拉 短篇 二股(_)で眠れ.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1024,
+    "h_min": 978,
+    "h_max": 1024,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 213.7,
+    "output": {
+     "entries_count": 13,
+     "text_count": 7,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "19fe4ec8de6dd44d58bce34a217e57d00c37c76e3112f131d4532249ddae0186",
+     "text_sha256": "69b277b3ce071af1b6cac95e5b36421b538699a9724ec1a5ea559ba22e101ee2",
+     "dims_sha256": "8d7f8bafada538da891e89cf61d8b479b312f95c078de674ca49ef1520ffcce4"
+    },
+    "output_bytes": 1060487
+   }
+  },
+  {
+   "file": "10_漫画模式/樱花庄的宠物女孩 BD vol.1 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 7,
+    "h_med": 1200,
+    "h_min": 48,
+    "h_max": 1496,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 7,
+    "skipped": 0,
+    "logs": [
+     "      图片 7 张，需处理 7 张",
+     "      改写 9 个样式/页面文件"
+    ],
+    "elapsed_ms": 2096.8,
+    "output": {
+     "entries_count": 28,
+     "text_count": 10,
+     "image_count": 7,
+     "valid_image_count": 7,
+     "entries_sha256": "d099ca31145aaf7cadea0d6561f688f413c4c9462e0443a00d43b730664da3e4",
+     "text_sha256": "b2dca93768d7004c1b36f8785867fa7e7ba592330d602917cd01d567ff49813d",
+     "dims_sha256": "1fff49afdffa65245734474e3bf29fb066a01c5205291aa113c2a502c627711a"
+    },
+    "output_bytes": 3478504
+   }
+  },
+  {
+   "file": "10_漫画模式/樱花庄的宠物女孩 BD 温泉短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 5,
+    "h_med": 1074,
+    "h_min": 48,
+    "h_max": 1496,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 5,
+    "skipped": 0,
+    "logs": [
+     "      图片 5 张，需处理 5 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 1991.0,
+    "output": {
+     "entries_count": 23,
+     "text_count": 7,
+     "image_count": 5,
+     "valid_image_count": 5,
+     "entries_sha256": "b35e957bb608752d5ad082967971c6c062a666601bc73a68c7b6dcd823998837",
+     "text_sha256": "b0bd68b1cc838aea2f9ca91f7f16f61c6d70afb766b88c20af52923c4fa9864d",
+     "dims_sha256": "aeab88995eabea6c57dbd127c1584ecaf02fbf10b9f9c341adacbad7801c43c0"
+    },
+    "output_bytes": 3310779
+   }
+  },
+  {
+   "file": "10_漫画模式/田中～年龄等于单身资历的魔法师～后日谈 不死王01.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 1600,
+    "h_min": 1600,
+    "h_max": 1600,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 2 个样式/页面文件"
+    ],
+    "elapsed_ms": 143.6,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "83a7518e5dfdab26e90773e01bd62d3d9fc1f96350a6a8de03611d23d4a32a4f",
+     "text_sha256": "e976bf8d4a1734819df62a298f73f83674b2cdb0f9af10533cfdd7face51f587",
+     "dims_sha256": "e0e59e64d8851e47a1ce9285cd7c212189b013b426aa074c9b9a1ef391848db1"
+    },
+    "output_bytes": 161404
+   }
+  },
+  {
+   "file": "10_漫画模式/田中～年龄等于单身资历的魔法师～后日谈 不死王02.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 1600,
+    "h_min": 1600,
+    "h_max": 1600,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 2 个样式/页面文件"
+    ],
+    "elapsed_ms": 135.1,
+    "output": {
+     "entries_count": 9,
+     "text_count": 4,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "8fccda36aa9c30850907a66477f3936d35b0c6ab6766f45f6c8ee5d212dc4c0e",
+     "text_sha256": "3c2020dbddbde67c86d0036f994fc99e69ca297f7ef42efa836e373066d87fea",
+     "dims_sha256": "e0e59e64d8851e47a1ce9285cd7c212189b013b426aa074c9b9a1ef391848db1"
+    },
+    "output_bytes": 123824
+   }
+  },
+  {
+   "file": "10_漫画模式/田中～年龄等于单身资历的魔法师～后日谈 不死王03.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 1600,
+    "h_min": 1600,
+    "h_max": 1600,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 2 个样式/页面文件"
+    ],
+    "elapsed_ms": 140.2,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "83a7518e5dfdab26e90773e01bd62d3d9fc1f96350a6a8de03611d23d4a32a4f",
+     "text_sha256": "374979292185e86df19a015fa9f1c2936b3e21b18bc0792956262ee94a8416f5",
+     "dims_sha256": "e0e59e64d8851e47a1ce9285cd7c212189b013b426aa074c9b9a1ef391848db1"
+    },
+    "output_bytes": 116134
+   }
+  },
+  {
+   "file": "10_漫画模式/田中～年龄等于单身资历的魔法师～后日谈 不死王04.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 1600,
+    "h_min": 1600,
+    "h_max": 1600,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 2 个样式/页面文件"
+    ],
+    "elapsed_ms": 150.2,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "83a7518e5dfdab26e90773e01bd62d3d9fc1f96350a6a8de03611d23d4a32a4f",
+     "text_sha256": "3347401ad0b392938ffbc407b744545405d8e389664b6fc7a447043d157d8e4e",
+     "dims_sha256": "e0e59e64d8851e47a1ce9285cd7c212189b013b426aa074c9b9a1ef391848db1"
+    },
+    "output_bytes": 107314
+   }
+  },
+  {
+   "file": "10_漫画模式/田中～年龄等于单身资历的魔法师～后日谈 不死王05.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 1600,
+    "h_min": 1600,
+    "h_max": 1600,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 2 个样式/页面文件"
+    ],
+    "elapsed_ms": 143.4,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "83a7518e5dfdab26e90773e01bd62d3d9fc1f96350a6a8de03611d23d4a32a4f",
+     "text_sha256": "90d079411308c8ef03bb149c672ccfcfd58e8131b7c2b7707d6a505a917643b5",
+     "dims_sha256": "e0e59e64d8851e47a1ce9285cd7c212189b013b426aa074c9b9a1ef391848db1"
+    },
+    "output_bytes": 132870
+   }
+  },
+  {
+   "file": "10_漫画模式/电波女与青春男 外传 8月×日 今夜星光必将灿烂.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1023,
+    "h_min": 685,
+    "h_max": 1023,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 175.3,
+    "output": {
+     "entries_count": 11,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "4982676cd27812bb10f5952101eba642800d5e3e52907015543840407cad71af",
+     "text_sha256": "7c86f2806eb5117fae4c3630d5885bfc0c856ddecd61115349ed9b5dfdc73cf2",
+     "dims_sha256": "c2fdb53927795ba3400ab09e6fcf172bc7a9d5378763c1ff605fcbea50950cb0"
+    },
+    "output_bytes": 648779
+   }
+  },
+  {
+   "file": "10_漫画模式/电波女与青春男 外传 请让我回家.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 800,
+    "h_min": 800,
+    "h_max": 800,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 146.9,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "e1c5ad769c960cfb41d6d32eec42195e1218084e29b9560c96f01538b832207b",
+     "text_sha256": "b942cabd62d553d30a6c5bfb234ebaf9b1aa882eb45c66f908bc7a3e1dbe68de",
+     "dims_sha256": "73b2438a79d66cf887861411d0907425f58034ca7ea2ff72209c372ddf0f8aeb"
+    },
+    "output_bytes": 264929
+   }
+  },
+  {
+   "file": "10_漫画模式/约会大作战DATE A LIVE 短篇集 精灵会谈.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 149,
+    "h_min": 149,
+    "h_max": 149,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 16 个样式/页面文件"
+    ],
+    "elapsed_ms": 200.0,
+    "output": {
+     "entries_count": 23,
+     "text_count": 18,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "592cc60170e5a4da73ce4bacf93a5986107ae08564f7624450b321a514b422ed",
+     "text_sha256": "34a5dedc91038b4b437ea84807f098f1d47882d553ffd870902081b8311d4315",
+     "dims_sha256": "dea80ebf3e34d4fa4ea3eb3b7c1a1b8ab5be7a6d98100b4adbee929db8a61145"
+    },
+    "output_bytes": 263759
+   }
+  },
+  {
+   "file": "10_漫画模式/终将成为神话的放学后战争 2016感谢祭短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1600,
+    "h_min": 20,
+    "h_max": 1600,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 1453.5,
+    "output": {
+     "entries_count": 12,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "d3eea9861047809245a152dc8ddfb42fe0f9251ddd9accc970a6a6e0734aef40",
+     "text_sha256": "ccff8d0193ca600787b4104d57b4109879bd2c84241b3444adc7d2603906898d",
+     "dims_sha256": "19c7872f7dd3500e410deb54b54217fbc5ef59fc9b32df3504310507f730835c"
+    },
+    "output_bytes": 2947177
+   }
+  },
+  {
+   "file": "10_漫画模式/终将成为神话的放学后战争 2017感谢祭短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 617,
+    "h_min": 20,
+    "h_max": 617,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 1480.0,
+    "output": {
+     "entries_count": 12,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "4ad67ef12fb09b4f1ce00eb87d4d9eb1d1279f8a30dbc553cf389931cc850301",
+     "text_sha256": "c4c8f9245010af41565b1e6ef8774f978ab43386a21cf80b1e127d42c3d08ec3",
+     "dims_sha256": "e98ee6120d8b87b2045829102b58d142aa1398b60f4e3d52eca4e004a877b6f6"
+    },
+    "output_bytes": 3203004
+   }
+  },
+  {
+   "file": "10_漫画模式/终将成为神话的放学后战争 CA短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1600,
+    "h_min": 20,
+    "h_max": 1600,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 1451.6,
+    "output": {
+     "entries_count": 12,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "d3eea9861047809245a152dc8ddfb42fe0f9251ddd9accc970a6a6e0734aef40",
+     "text_sha256": "acb277e84495786643358972fc0af18ac6b31efe5c187695d1e3b455b4d01711",
+     "dims_sha256": "19c7872f7dd3500e410deb54b54217fbc5ef59fc9b32df3504310507f730835c"
+    },
+    "output_bytes": 2931227
+   }
+  },
+  {
+   "file": "10_漫画模式/终将成为神话的放学后战争 DM短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 20,
+    "h_min": 20,
+    "h_max": 20,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 1,
+    "logs": [
+     "      图片 2 张，需处理 1 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 1532.1,
+    "output": {
+     "entries_count": 12,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 1,
+     "entries_sha256": "4ad67ef12fb09b4f1ce00eb87d4d9eb1d1279f8a30dbc553cf389931cc850301",
+     "text_sha256": "15f29421993236387b4fbf0d6640bcfe1531c5c3144d3f28d4ebe6a296113b9d",
+     "dims_sha256": "ab2b0e2deb649f5e08ab8f8587c974a5dd8b156c350c88ce2f79e769cffad2b0"
+    },
+    "output_bytes": 2864278
+   }
+  },
+  {
+   "file": "10_漫画模式/终将成为神话的放学后战争 日历短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1600,
+    "h_min": 20,
+    "h_max": 1600,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 1447.6,
+    "output": {
+     "entries_count": 12,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "d3eea9861047809245a152dc8ddfb42fe0f9251ddd9accc970a6a6e0734aef40",
+     "text_sha256": "dc7cdbce9d46f9065294dca5982b9cf4aa98865154d0fd842db2895baa9da8c6",
+     "dims_sha256": "19c7872f7dd3500e410deb54b54217fbc5ef59fc9b32df3504310507f730835c"
+    },
+    "output_bytes": 2948952
+   }
+  },
+  {
+   "file": "10_漫画模式/终将成为神话的放学后战争 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1600,
+    "h_min": 20,
+    "h_max": 1600,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 1465.9,
+    "output": {
+     "entries_count": 12,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "d3eea9861047809245a152dc8ddfb42fe0f9251ddd9accc970a6a6e0734aef40",
+     "text_sha256": "da5193992545a84cad77d6f27e4446df54a60fe4aba6d5b22ef3bb87c84d5d96",
+     "dims_sha256": "19c7872f7dd3500e410deb54b54217fbc5ef59fc9b32df3504310507f730835c"
+    },
+    "output_bytes": 2951961
+   }
+  },
+  {
+   "file": "10_漫画模式/绯弹的亚莉亚 画册附录小说 唯一一招，我也能用的招式.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1200,
+    "h_min": 692,
+    "h_max": 1200,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 2 个样式/页面文件"
+    ],
+    "elapsed_ms": 184.4,
+    "output": {
+     "entries_count": 10,
+     "text_count": 3,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "1e0de7b7cd4f0256114830ec5a3a8d4e464769981ca03b5cac37be2dc75556b8",
+     "text_sha256": "b5fbf02210a9fad11f0a672373cc6194e31a56952e1f79c6cced5f93d1721960",
+     "dims_sha256": "673641da51ceaeec02bac67812ad71468787509aee1abf88fe8ab8abceb2aac8"
+    },
+    "output_bytes": 785399
+   }
+  },
+  {
+   "file": "10_漫画模式/绯弹的亚莉亚 画集《独唱》附带短篇小说.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 3800,
+    "h_min": 2200,
+    "h_max": 3800,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 2 个样式/页面文件"
+    ],
+    "elapsed_ms": 286.8,
+    "output": {
+     "entries_count": 9,
+     "text_count": 3,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "110336896a2026e59d2ffdd40d65940da82523d53beda85c20bb4fae527e2364",
+     "text_sha256": "481a83b986e1c2d003cee15f20d846023f81e83b626619fb2e9d6047f2baec81",
+     "dims_sha256": "a720a68f0f4c5864af0150def4a2b7d7e1a2daa6a5b858c3ad3fa4d7382d8a41"
+    },
+    "output_bytes": 847513
+   }
+  },
+  {
+   "file": "10_漫画模式/绯弹的亚莉亚 番外篇 成濑由佳里事件.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 3,
+    "h_med": 800,
+    "h_min": 75,
+    "h_max": 800,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 3,
+    "skipped": 0,
+    "logs": [
+     "      图片 3 张，需处理 3 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 2466.9,
+    "output": {
+     "entries_count": 13,
+     "text_count": 5,
+     "image_count": 3,
+     "valid_image_count": 3,
+     "entries_sha256": "ea8dccc87ab43f29c31e914e1428dd42934b84a1e4629837d778caeaaaa92f71",
+     "text_sha256": "744a1096748a97f30265e6e75a852a89a34afa15682ddb7f0aeb9e810b2d9819",
+     "dims_sha256": "333abbe49ca1e2dc246c65af10d3b93f0d6665ff0eb28e23ae83ec4013a72443"
+    },
+    "output_bytes": 2165667
+   }
+  },
+  {
+   "file": "10_漫画模式/绯弹的亚莉亚 番外篇 桃馒头丢失事件.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 4,
+    "h_med": 789,
+    "h_min": 75,
+    "h_max": 789,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 4,
+    "skipped": 0,
+    "logs": [
+     "      图片 4 张，需处理 4 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 2053.7,
+    "output": {
+     "entries_count": 14,
+     "text_count": 4,
+     "image_count": 4,
+     "valid_image_count": 4,
+     "entries_sha256": "2a26b339913a61df2fb68a20cb3cc589efca0be54367d7aab1921a8b727a3e1b",
+     "text_sha256": "d8fdd974734e4b49368ca89e3db96a39ce02319370f29938fce41af5dc5e8330",
+     "dims_sha256": "02132f1140998bdf5b931f52e5e212e743a03bcc0edf3b0dc3a41735ca50fcf6"
+    },
+    "output_bytes": 2470943
+   }
+  },
+  {
+   "file": "10_漫画模式/要听爸爸的话！ 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 1600,
+    "h_min": 1600,
+    "h_max": 1600,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 7 个样式/页面文件"
+    ],
+    "elapsed_ms": 166.5,
+    "output": {
+     "entries_count": 13,
+     "text_count": 8,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "eca5d0cb682337264b4a647a86248aa08209f8021f9775af7a7f91f28c4461bb",
+     "text_sha256": "541468b8458bfb00006b9c0b7a2bfc8fc478b211ebb3c3c74e337a13106c5364",
+     "dims_sha256": "c2c6fed1fb9bc3b0f26ba385e34011f97ae41284b5fc1b5b44944116214ce3a7"
+    },
+    "output_bytes": 77445
+   }
+  },
+  {
+   "file": "10_漫画模式/迷幻魔域 Ecstas Online-短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1080,
+    "h_min": 284,
+    "h_max": 1080,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 178.1,
+    "output": {
+     "entries_count": 13,
+     "text_count": 7,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "8eed630a612c0bd4f7ee631a93debc95ab06604f390c7100265f085314699b56",
+     "text_sha256": "ce28be95c9dd3e43be2d2837cd9c3139cb5f395d4e5a66372c08a03235d8b977",
+     "dims_sha256": "4f2ba3f8a530416c8700cd454e55c313b2fd8d6dd0374767fb8a10871c196862"
+    },
+    "output_bytes": 669062
+   }
+  },
+  {
+   "file": "10_漫画模式/重启人生的千金小姐正在攻略龙帝陛下 短篇01.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 296,
+    "h_min": 296,
+    "h_max": 296,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 154.0,
+    "output": {
+     "entries_count": 10,
+     "text_count": 5,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "ea0ef8840e98049eccb4aeadbe8483dccb496a8f1136522bad80661a9f9dc28c",
+     "text_sha256": "fbbb39e86277eb342f86d1804ad41a4a692c9428595ecbae4fe09d9185c7926a",
+     "dims_sha256": "23ecca2b8ff1fb714105e2c62b22047d3dff796b11165aab95a03a18b3b08005"
+    },
+    "output_bytes": 407152
+   }
+  },
+  {
+   "file": "10_漫画模式/重装武器 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1108,
+    "h_min": 149,
+    "h_max": 1108,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 206.0,
+    "output": {
+     "entries_count": 13,
+     "text_count": 7,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "40ee9b60c2884e876d7fdb5bea732939d3e7c03be0a4e8dc9f95a2568332f394",
+     "text_sha256": "cdc8ca705592f445960f20ac17318c056a1c4f724005be805eee633d7db63309",
+     "dims_sha256": "51df34d0c845d03af3835c199e65454b9628802c7841f57dd53a2dc5d8372e08"
+    },
+    "output_bytes": 828738
+   }
+  },
+  {
+   "file": "10_漫画模式/重装武器 联动短篇 上条当麻的异世界访问.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1108,
+    "h_min": 149,
+    "h_max": 1108,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 216.7,
+    "output": {
+     "entries_count": 13,
+     "text_count": 7,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "40ee9b60c2884e876d7fdb5bea732939d3e7c03be0a4e8dc9f95a2568332f394",
+     "text_sha256": "8c75187711d6354b9d661701af9c91e144ed357227842e7740acec21ac415d4b",
+     "dims_sha256": "51df34d0c845d03af3835c199e65454b9628802c7841f57dd53a2dc5d8372e08"
+    },
+    "output_bytes": 828557
+   }
+  },
+  {
+   "file": "10_漫画模式/铳皇无尽的法夫纳 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "default",
+   "scan": {
+    "n_img": 1,
+    "h_med": 140,
+    "h_min": 140,
+    "h_max": 140,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 155.0,
+    "output": {
+     "entries_count": 12,
+     "text_count": 7,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "e2bb0f99e8b4a3ba09cbd4cc70fc3841056850d756b346ebdbb282fc422499b5",
+     "text_sha256": "8215de7ea67a3d640e5baaf6a5ea8634e40b5f1a8d9ecdd6dc8143743c4f457f",
+     "dims_sha256": "c02f7ef874c9d004a78b2a0119d9981d5e87ce1cb50eaf9a304012201fbdf708"
+    },
+    "output_bytes": 260529
+   }
+  },
+  {
+   "file": "07_路径编码与引用边界/变幻装姬闪耀幻影01 粉碎的尊严，污秽的存在.epub",
+   "category": "07_路径编码与引用边界",
+   "case": "default",
+   "scan": {
+    "n_img": 54,
+    "h_med": 768,
+    "h_min": 768,
+    "h_max": 2067,
+    "kind": "text",
+    "verdict": "文字版",
+    "err": ""
+   },
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 28341 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": [],
+    "elapsed_ms": 306.1
+   }
+  },
+  {
+   "file": "08_资源边界与未识别/异世界药局WEB版（完结）.epub",
+   "category": "08_资源边界与未识别",
+   "case": "default",
+   "scan": {
+    "n_img": 116,
+    "h_med": 743,
+    "h_min": 192,
+    "h_max": 1377,
+    "kind": "text",
+    "verdict": "文字版",
+    "err": ""
+   },
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 61591 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": [],
+    "elapsed_ms": 505.2
+   }
+  },
+  {
+   "file": "09_体积极端/我的姐姐有中二病07.epub",
+   "category": "09_体积极端",
+   "case": "default",
+   "scan": {
+    "n_img": 13,
+    "h_med": 4435,
+    "h_min": 698,
+    "h_max": 4741,
+    "kind": "text",
+    "verdict": "文字版",
+    "err": ""
+   },
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 27371 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": [],
+    "elapsed_ms": 335.9
+   }
+  },
+  {
+   "file": "02_轻小说_SVG插图/小书痴的下克上～为了成为图书管理员不择手段～ FANBOOK5.epub",
+   "category": "02_轻小说_SVG插图",
+   "case": "default",
+   "scan": {
+    "n_img": 73,
+    "h_med": 1200,
+    "h_min": 650,
+    "h_max": 1200,
+    "kind": "text",
+    "verdict": "文字版",
+    "err": ""
+   },
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 46839 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": [],
+    "elapsed_ms": 328.6
+   }
+  },
+  {
+   "file": "10_漫画模式/NO GAME NO LIFE BD VOL.01.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 2,
+    "h_med": 615,
+    "h_min": 150,
+    "h_max": 615,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张，其中横跨页旋转 2 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 454.0,
+    "output": {
+     "entries_count": 11,
+     "text_count": 5,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "5ca67ed33012fa437b20175880c338da2a2b1ad7830086d405c6c8b151ef3a62",
+     "text_sha256": "b5775e5bbc7abb913947cf2455c9fd1eccc0d63353666d7d0900af0272f6b79d",
+     "dims_sha256": "0af93a764df8c7c78d02a4bc339d577eddb69cb830541086267a383aef53aed6"
+    },
+    "output_bytes": 1224012
+   }
+  },
+  {
+   "file": "10_漫画模式/NO GAME NO LIFE BD VOL.02.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 4,
+    "h_med": 999,
+    "h_min": 150,
+    "h_max": 999,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 4,
+    "skipped": 0,
+    "logs": [
+     "      图片 4 张，需处理 4 张，其中横跨页旋转 1 张",
+     "      改写 6 个样式/页面文件"
+    ],
+    "elapsed_ms": 683.5,
+    "output": {
+     "entries_count": 15,
+     "text_count": 7,
+     "image_count": 4,
+     "valid_image_count": 4,
+     "entries_sha256": "a01d57dd11708723be3e7a8a78182f3c8218f858336493099800456c30a412fa",
+     "text_sha256": "cd9e9d5ba55fe99c6785103a0693bfac13fe1eecec8c1c670620c56566595666",
+     "dims_sha256": "2bf96f2586c4e4ec3674d80881d6cbdafd257f6a3242455d2d1f7bb1c7f6aa06"
+    },
+    "output_bytes": 2217749
+   }
+  },
+  {
+   "file": "10_漫画模式/NO GAME NO LIFE BD VOL.03.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 4,
+    "h_med": 530,
+    "h_min": 18,
+    "h_max": 530,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 4,
+    "skipped": 0,
+    "logs": [
+     "      图片 4 张，需处理 4 张，其中横跨页旋转 1 张",
+     "      改写 7 个样式/页面文件"
+    ],
+    "elapsed_ms": 1636.6,
+    "output": {
+     "entries_count": 16,
+     "text_count": 8,
+     "image_count": 4,
+     "valid_image_count": 4,
+     "entries_sha256": "74d74faf4edf45a79ec6eb7d4e39bad7b0b59fa53a90c47cf3e11f89e0f8bd93",
+     "text_sha256": "3861d535fc260cfe1a4871887aa628ae0615594312d256c9fc8fcec29e73df0b",
+     "dims_sha256": "adb6fe383edc1410fff3d46afb00a27565ced2dce55feb3021bad5dd31169623"
+    },
+    "output_bytes": 2343705
+   }
+  },
+  {
+   "file": "10_漫画模式/NO GAME NO LIFE BD VOL.04.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 5,
+    "h_med": 1000,
+    "h_min": 100,
+    "h_max": 1000,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 5,
+    "skipped": 0,
+    "logs": [
+     "      图片 5 张，需处理 5 张，其中横跨页旋转 1 张",
+     "      改写 7 个样式/页面文件"
+    ],
+    "elapsed_ms": 1119.6,
+    "output": {
+     "entries_count": 17,
+     "text_count": 8,
+     "image_count": 5,
+     "valid_image_count": 5,
+     "entries_sha256": "1062b5208e76d3c17b94846f75ee6bf673190cf46a79f9cdb0eb362984b5445f",
+     "text_sha256": "a9c996f6059da8904dd38c5a0e937bb6dbf1c32866edfcb1306866eed6caa257",
+     "dims_sha256": "86f086ad6cef733b3b1ca1bf99e5840d215b91f159a5105e839c3b3811ed19e1"
+    },
+    "output_bytes": 3732649
+   }
+  },
+  {
+   "file": "10_漫画模式/WORLD TEACHER 异世界式教育特务 第四卷附赠 SS总集篇小册③.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1000,
+    "h_min": 1000,
+    "h_max": 1000,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张，其中横跨页旋转 1 张",
+     "      改写 9 个样式/页面文件"
+    ],
+    "elapsed_ms": 238.5,
+    "output": {
+     "entries_count": 16,
+     "text_count": 10,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "5191e8840f062042e30bf1d6d901ef9a95e16e7cbb7156a1052f416160d9e221",
+     "text_sha256": "97bde3d4fd05245e60402db9847e27c5bedb0f199aa7221694e9ac91f0d32721",
+     "dims_sha256": "42336d6c0252dee39d4ceccc763e8bbb5f4e486ac5fb84fe3449b04b5616b464"
+    },
+    "output_bytes": 959174
+   }
+  },
+  {
+   "file": "10_漫画模式/不时轻声地以俄语遮羞的邻座艾莉同学 短篇.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 4,
+    "h_med": 2048,
+    "h_min": 2048,
+    "h_max": 2048,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 4,
+    "skipped": 0,
+    "logs": [
+     "      图片 4 张，需处理 4 张，其中横跨页旋转 2 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 451.0,
+    "output": {
+     "entries_count": 13,
+     "text_count": 5,
+     "image_count": 4,
+     "valid_image_count": 4,
+     "entries_sha256": "c542341989b52ce2024e274e310f3c576c11bc4e25eaa2f9436efb666c113dcf",
+     "text_sha256": "1af0d2646fa2ab15d3d0b3e6ca365f4cc5ddc53056639fc40e3c9e48c6dbe0f1",
+     "dims_sha256": "a3388c611d7957830c2448daae8d25d759c207575ff6f08e22d5675030f1cb8b"
+    },
+    "output_bytes": 2466031
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与短篇合集 日历短篇合集.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 15,
+    "h_med": 2046,
+    "h_min": 1538,
+    "h_max": 5500,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 15,
+    "skipped": 0,
+    "logs": [
+     "      图片 15 张，需处理 15 张，其中横跨页旋转 6 张",
+     "      改写 29 个样式/页面文件"
+    ],
+    "elapsed_ms": 2442.3,
+    "output": {
+     "entries_count": 67,
+     "text_count": 33,
+     "image_count": 15,
+     "valid_image_count": 15,
+     "entries_sha256": "7c9c979875432690fd32f6c7a1a4633a8c3d6ab1f4ce8ebc655fac3d8ca72639",
+     "text_sha256": "9395423a9975112759f53fd2a9a03041aff2d637c11d25e3460beb81564555ff",
+     "dims_sha256": "e629346ec99da23ab53a2f8b8a63ee7144aab70aae52ffe5f5340639cb323804"
+    },
+    "output_bytes": 6767710
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与禁忌教典 DM杂志2019年5月短篇（秘密之夜的灰姑娘）.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 8,
+    "h_med": 577,
+    "h_min": 100,
+    "h_max": 2046,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 8,
+    "skipped": 0,
+    "logs": [
+     "      图片 8 张，需处理 8 张，其中横跨页旋转 2 张",
+     "      改写 8 个样式/页面文件"
+    ],
+    "elapsed_ms": 1998.1,
+    "output": {
+     "entries_count": 32,
+     "text_count": 13,
+     "image_count": 8,
+     "valid_image_count": 8,
+     "entries_sha256": "13ad91c9bde4add555e97c8d4dbb09e149648f73f130a6cfa749b53df97fd44f",
+     "text_sha256": "c37dcbf3cfe1f3d985d5bf7b7abbfa32267b24fae3e8f7b850d7aa554a0ecd3a",
+     "dims_sha256": "5446962f669943a47c393e8caaa5bc23f9ebba9028f848150827675832b6c66a"
+    },
+    "output_bytes": 5441395
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与禁忌教典 DM杂志2024年3月短篇（If 01. 永恒的新神）.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 8,
+    "h_med": 577,
+    "h_min": 150,
+    "h_max": 2048,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 8,
+    "skipped": 0,
+    "logs": [
+     "      图片 8 张，需处理 8 张，其中横跨页旋转 2 张",
+     "      改写 8 个样式/页面文件"
+    ],
+    "elapsed_ms": 1880.0,
+    "output": {
+     "entries_count": 32,
+     "text_count": 13,
+     "image_count": 8,
+     "valid_image_count": 8,
+     "entries_sha256": "13ad91c9bde4add555e97c8d4dbb09e149648f73f130a6cfa749b53df97fd44f",
+     "text_sha256": "f310c0e63ee6e2673c2c456503430879307bd3e5c0e5bcd7ff49780dd8fa00ce",
+     "dims_sha256": "078c62ab0ced5d7ef670075023a5b62011d913d74d410f46202697b8d002b46d"
+    },
+    "output_bytes": 5587636
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与禁忌教典 DM杂志2024年5月短篇（If 02. 红焰公与影之英雄）.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 8,
+    "h_med": 577,
+    "h_min": 150,
+    "h_max": 2048,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 8,
+    "skipped": 0,
+    "logs": [
+     "      图片 8 张，需处理 8 张，其中横跨页旋转 2 张",
+     "      改写 7 个样式/页面文件"
+    ],
+    "elapsed_ms": 1889.8,
+    "output": {
+     "entries_count": 31,
+     "text_count": 12,
+     "image_count": 8,
+     "valid_image_count": 8,
+     "entries_sha256": "6d1aba2659a7c367549191dc495ef98d5497295e9d112369e32deffdf988a5d6",
+     "text_sha256": "42e76184dbc52c1a0a1a25ca82819389879e0f3b7f509b7bf074d0e1a832386f",
+     "dims_sha256": "078c62ab0ced5d7ef670075023a5b62011d913d74d410f46202697b8d002b46d"
+    },
+    "output_bytes": 5666202
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与禁忌教典 DM杂志2024年7月短篇（If 03. 英雄一家的休息日）.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 8,
+    "h_med": 577,
+    "h_min": 150,
+    "h_max": 2048,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 8,
+    "skipped": 0,
+    "logs": [
+     "      图片 8 张，需处理 8 张，其中横跨页旋转 2 张",
+     "      改写 7 个样式/页面文件"
+    ],
+    "elapsed_ms": 1882.3,
+    "output": {
+     "entries_count": 31,
+     "text_count": 12,
+     "image_count": 8,
+     "valid_image_count": 8,
+     "entries_sha256": "6d1aba2659a7c367549191dc495ef98d5497295e9d112369e32deffdf988a5d6",
+     "text_sha256": "150e1c94de23861fec13904e0de2013042388aa8ab53a0956c4dbcdd67f72d22",
+     "dims_sha256": "078c62ab0ced5d7ef670075023a5b62011d913d74d410f46202697b8d002b46d"
+    },
+    "output_bytes": 5499978
+   }
+  },
+  {
+   "file": "10_漫画模式/不正经的魔术讲师与禁忌教典 小册子 1.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 7,
+    "h_med": 2514,
+    "h_min": 141,
+    "h_max": 2985,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 7,
+    "skipped": 0,
+    "logs": [
+     "      图片 7 张，需处理 7 张，其中横跨页旋转 1 张",
+     "      改写 9 个样式/页面文件"
+    ],
+    "elapsed_ms": 685.4,
+    "output": {
+     "entries_count": 21,
+     "text_count": 10,
+     "image_count": 7,
+     "valid_image_count": 7,
+     "entries_sha256": "caf9b832160ba561cb31485a6ba631044df2f76416c9126dfa2a26435ef2d5c5",
+     "text_sha256": "5989801f40d0fad603e5106c14993643c4cd1ba2aa39b43fa752531098a8deb7",
+     "dims_sha256": "c4af73244388108553914b5b5302dbe9c00eed7802e9a6bfab6fb5873801c73b"
+    },
+    "output_bytes": 3730408
+   }
+  },
+  {
+   "file": "10_漫画模式/为美好的世界献上祝福!-短篇集 幸运的银发少女.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 3,
+    "h_med": 418,
+    "h_min": 130,
+    "h_max": 750,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 3,
+    "skipped": 0,
+    "logs": [
+     "      图片 3 张，需处理 3 张，其中横跨页旋转 1 张",
+     "      改写 13 个样式/页面文件"
+    ],
+    "elapsed_ms": 1526.5,
+    "output": {
+     "entries_count": 22,
+     "text_count": 15,
+     "image_count": 3,
+     "valid_image_count": 3,
+     "entries_sha256": "38a0ffc519e76b283b9ad57d9563648abf2930e7d547914932fc7d58f57a0248",
+     "text_sha256": "96c6fd246fd8eaf817f16d4730f4dd562f501f30697bc980c06aa39db0666ff9",
+     "dims_sha256": "81310518d67d47a76c654b2e37be3df5bcfa28fa28d021d22347d301b5c73f78"
+    },
+    "output_bytes": 2757115
+   }
+  },
+  {
+   "file": "10_漫画模式/为美好的世界献上祝福!-短篇集 拜启者，致红魔之乡的各位.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 4,
+    "h_med": 1388,
+    "h_min": 747,
+    "h_max": 2048,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 4,
+    "skipped": 0,
+    "logs": [
+     "      图片 4 张，需处理 4 张，其中横跨页旋转 1 张",
+     "      改写 11 个样式/页面文件"
+    ],
+    "elapsed_ms": 374.3,
+    "output": {
+     "entries_count": 21,
+     "text_count": 13,
+     "image_count": 4,
+     "valid_image_count": 4,
+     "entries_sha256": "632a0686c36aee5077a5da7eb1f5e3d71109ad73bc248f2f53c1b0680f768bd7",
+     "text_sha256": "b09e42829d32c77457e110a8ffea75d4cf2de58ecd8506543be63b9b8158a0d9",
+     "dims_sha256": "670ff0efe4381741f015eda0bcf0cff4921d31a44729cb0fa18b824b02dd2006"
+    },
+    "output_bytes": 1487661
+   }
+  },
+  {
+   "file": "10_漫画模式/变幻装姬闪耀幻影 虐打外传 绝望的暴力篇【版本二】.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 327,
+    "h_med": 937,
+    "h_min": 20,
+    "h_max": 2067,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 327,
+    "skipped": 0,
+    "logs": [
+     "      图片 327 张，需处理 327 张，其中横跨页旋转 1 张",
+     "      改写 17 个样式/页面文件"
+    ],
+    "elapsed_ms": 42270.7,
+    "output": {
+     "entries_count": 350,
+     "text_count": 18,
+     "image_count": 327,
+     "valid_image_count": 327,
+     "entries_sha256": "37de6bf1621491ab71c94a8d078b525b7a7d6758ee1f2e19a52fdb03ffb4e337",
+     "text_sha256": "dfce31a9f002d093d00647f7c7ad703e6fd028cd6bec671d4206fa894a769ad9",
+     "dims_sha256": "87ea9461ff47ce5a5b164843a85ac9cf2d672042bdb0487617520af995245549"
+    },
+    "output_bytes": 170001152
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 Strike The Blood OVA短篇.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 2,
+    "h_med": 695,
+    "h_min": 695,
+    "h_max": 695,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张，其中横跨页旋转 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 232.2,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "7ebfbc936d5400a0340b4d4324170b7f84120f57fe114de04d794c3bf883d84b",
+     "text_sha256": "4bf880b329ffdacd848714dc25fb6583b6dfc46f6e6c0ed400dc9a59fde8acfc",
+     "dims_sha256": "95c3ec8e86b55520263c210a756d36ecff146cdd5e4a3f5a4be7986565279821"
+    },
+    "output_bytes": 1103664
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 拂晓天空与繁星滑落之夜.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1298,
+    "h_min": 1115,
+    "h_max": 1298,
+    "kind": "comic",
+    "verdict": "需缩小",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张，其中横跨页旋转 2 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "elapsed_ms": 246.5,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "bf573bf5b59254c590efc64c10852a672a896bdd49d74acaf7ed32e917b7f844",
+     "text_sha256": "61c3eb28594da06861c586ed38ab847b7f2fd88977c068e5ebf49b22d255d62c",
+     "dims_sha256": "0ba0a387f900ab6259f8db48327d4eda7532cf7432adbb9969e9ca6318ed09b9"
+    },
+    "output_bytes": 1403112
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 短篇 某一年的生日.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 1,
+    "h_med": 1920,
+    "h_min": 1920,
+    "h_max": 1920,
+    "kind": "comic",
+    "verdict": "点对点",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 2 个样式/页面文件"
+    ],
+    "elapsed_ms": 185.2,
+    "output": {
+     "entries_count": 8,
+     "text_count": 3,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "3cbc67620aff686027f431eedee3e3bd28cbc48179e7c8ba2b3b9b371334de52",
+     "text_sha256": "4b139e9fc74ca71aba9572ab3be2b944b96a3e5d4e3c67522fa00d4f57d0a1ed",
+     "dims_sha256": "344b0531b63b8cced9a044d59d49d1c485542b30a8f120b1b97695cf30890232"
+    },
+    "output_bytes": 343024
+   }
+  },
+  {
+   "file": "10_漫画模式/小书痴的下克上～为了成为图书管理员不择手段～ FANBOOK1.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 47,
+    "h_med": 1400,
+    "h_min": 1400,
+    "h_max": 1400,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 47,
+    "skipped": 0,
+    "logs": [
+     "      图片 47 张，需处理 47 张，其中横跨页旋转 8 张",
+     "      改写 7 个样式/页面文件"
+    ],
+    "elapsed_ms": 4204.9,
+    "output": {
+     "entries_count": 59,
+     "text_count": 8,
+     "image_count": 47,
+     "valid_image_count": 47,
+     "entries_sha256": "02b874c8f18fda41cde56287526ee915beb5c9d243bb4d76f84f41bd00f4d352",
+     "text_sha256": "50e1dd701bbc2637ee5e805a148d8b0f5568a92e1e939b0fa5d9f19a5d390c27",
+     "dims_sha256": "e0e6423e6b86c52a74f9423760196301a7dce889b8dda017d4cd980a5634d796"
+    },
+    "output_bytes": 27575412
+   }
+  },
+  {
+   "file": "10_漫画模式/我的朋友很少 番外篇.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1000,
+    "h_min": 2,
+    "h_max": 1000,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张，其中横跨页旋转 1 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 238.6,
+    "output": {
+     "entries_count": 11,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "21f8f0a52f4e94bc1fe929fa7bd5fc07a41a9b2891ad3eeef506d97f51d379ed",
+     "text_sha256": "31ccc4e74d01b6c24dabe382e350548d0f0b91a8d9e76a8ed840093f447ef1d7",
+     "dims_sha256": "93ad840121d42edc9479d2b483c4f8af8fb8b896828dba5dbd2629ff815af708"
+    },
+    "output_bytes": 670026
+   }
+  },
+  {
+   "file": "10_漫画模式/电波女与青春男 外传 8月×日 今夜星光必将灿烂.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 2,
+    "h_med": 1023,
+    "h_min": 685,
+    "h_max": 1023,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张，其中横跨页旋转 2 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 208.5,
+    "output": {
+     "entries_count": 11,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "4982676cd27812bb10f5952101eba642800d5e3e52907015543840407cad71af",
+     "text_sha256": "7c86f2806eb5117fae4c3630d5885bfc0c856ddecd61115349ed9b5dfdc73cf2",
+     "dims_sha256": "def7269e280e4b38c3b986b03bd2e03d5c7cc34b2dd1be2aa8aa480787a2fb61"
+    },
+    "output_bytes": 797338
+   }
+  },
+  {
+   "file": "10_漫画模式/电波女与青春男 外传 请让我回家.epub",
+   "category": "10_漫画模式",
+   "case": "rotate_cw",
+   "scan": {
+    "n_img": 1,
+    "h_med": 800,
+    "h_min": 800,
+    "h_max": 800,
+    "kind": "comic",
+    "verdict": "需放大",
+    "err": ""
+   },
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张，其中横跨页旋转 1 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "elapsed_ms": 175.7,
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "e1c5ad769c960cfb41d6d32eec42195e1218084e29b9560c96f01538b832207b",
+     "text_sha256": "b942cabd62d553d30a6c5bfb234ebaf9b1aa882eb45c66f908bc7a3e1dbe68de",
+     "dims_sha256": "91dcc76fab4404451136276440a1756b16696cb8ff8ad022c09676e441fd1c6d"
+    },
+    "output_bytes": 328559
+   }
+  }
+ ]
+}

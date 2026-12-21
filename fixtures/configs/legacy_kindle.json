@@ -1,0 +1,23 @@
+{
+  "brand": "Amazon Kindle",
+  "model": "Kindle Oasis",
+  "mode": "manual",
+  "width": 1264,
+  "height": 1680,
+  "quality": "3",
+  "scan_subdirs": "false",
+  "overwrite": 1,
+  "rotate_spread": "yes",
+  "rotate_dir": 7,
+  "nv_w": "1500",
+  "nv_h": 2000,
+  "nv_col": 1800,
+  "nv_rot": 1,
+  "future_flag": {
+    "a": [
+      1,
+      2
+    ]
+  },
+  "zeta_unknown": "keep me"
+}

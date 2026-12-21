@@ -1,0 +1,37 @@
+{
+  "brand": "Apple iPad",
+  "model": "iPad mini 6",
+  "custom_devices": {
+    "Alpha Reader": [
+      [
+        "Alpha 1",
+        800,
+        1200,
+        6.0,
+        212,
+        true,
+        ""
+      ],
+      [
+        "Alpha 2",
+        900,
+        1400,
+        7.0,
+        300,
+        0,
+        "note A"
+      ]
+    ],
+    "掌阅 iReader": [
+      [
+        "Custom Ocean",
+        1500,
+        2000,
+        8.0,
+        300,
+        false,
+        "自定义"
+      ]
+    ]
+  }
+}
