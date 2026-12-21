@@ -6,7 +6,7 @@
     <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
     <img alt="rust" src="https://img.shields.io/badge/rust-1.95%2B-orange">
     <img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-lightgrey">
-    <img alt="version" src="https://img.shields.io/badge/version-v2.0-blue">
+    <img alt="version" src="https://img.shields.io/badge/version-v2.1-blue">
   </p>
 </div>
 
@@ -56,18 +56,18 @@
 ## 快速开始
 
 1. 到 [Releases](../../releases) 下载最新版本：
-   - `eink-manga-resize-v2.0-windows-x64.exe`（单文件，约 27 MB，双击即用）
-   - `eink-manga-resize-v2.0-windows-x64-portable.zip`（含 `mrz-gui.exe`、`mrz-cli.exe` 与第三方许可证 / 声明）
+   - `eink-manga-resize-v2.1.0-windows-x64.exe`（单文件，约 27 MB，双击即用）
+   - `eink-manga-resize-v2.1.0-windows-x64-portable.zip`（含 `mrz-gui.exe`、`mrz-cli.exe` 与第三方许可证 / 声明）
 2. 拖动电子书或文件夹到窗口，或点「添加文件 / 添加文件夹」。
 3. 选择目标设备（或手动填屏幕宽高）、轻小说版心、输出方式，点「预演扫描」确认，再点「开始处理」。
 
 **环境要求**：Windows 10 / 11 x64。处理 EPUB / ZIP / CBZ / PDF 不需要任何外部工具；处理 MOBI / AZW3 / AZW 需要安装 [Calibre](https://calibre-ebook.com/download_windows)（需要 `ebook-convert.exe`）。
-图片缩放优先使用已安装的 `ffmpeg`（加入 PATH 或放在 `%LOCALAPPDATA%\Programs\ffmpeg\`）；没有 ffmpeg 时自动使用内置缩放（结果一致，速度较慢）。
+图片缩放优先使用已安装的 `ffmpeg`（加入 PATH 或放在 `%LOCALAPPDATA%\Programs\ffmpeg\`）；没有 ffmpeg 时自动使用内置缩放（结构/尺寸/文本一致；v2.1 起内置画质与 v1.4 内置几乎相同，速度也接近）。
 首次运行如遇 SmartScreen 提示，选「更多信息 → 仍要运行」——便携 EXE 未做代码签名，属正常现象。
 
 ## 与 v1.x（Python 版）的关系
 
-| | v2.0（Rust 原生，当前） | v1.4（Python 旧版，保留） |
+| | v2.1（Rust 原生，当前） | v1.4（Python 旧版，保留） |
 |---|---|---|
 | 下载 | 本 Release | `v1.4` Release（经典版 + Studio 版） |
 | 运行时 | **单 EXE，无额外运行时** | 经典版无依赖；Studio 需 WebView2 + .NET Framework 4.7.2+ |
@@ -78,8 +78,8 @@
 
 ## 已知差异与限制（相对 v1.4 Python 版）
 
-- **速度**：原生缩放的图片处理后端目前比 Python / Pillow 基线慢约 1.5–1.8×（漫画 112 组 290 s vs 163 s、轻小说 121 本 699 s vs 466 s，2 线程同一台机器）；正确性已全量零差异验收。后续可能优化。
-- **输出图片字节**：PNG / JPEG / WebP 编码器与 Pillow 不同，输出文件体积与字节不同；探测尺寸、文本与结构一致（轻小说输出体积约为 Python 的 0.82×）。
+- **速度**：v2.1 起内置缩放改用 SIMD Lanczos3 并存储式打包已压缩图片；4 本真实轻小说内置处理由 7.0 s 降至 5.5 s（Python 5.18 s，差距由 1.35× 缩至 1.06×）；安装 ffmpeg 时由 ffmpeg 处理，两版输出一致。默认测试 264 项通过（另 8 项真实语料处理测试需本地语料）；既有语料扫描基线通过。
+- **输出图片字节**：PNG / JPEG / WebP 编码器与 Pillow 不同（v2.1 内置 JPEG 档位重标定：真实轻小说 JPEG 字节约 1.01×、PSNR −1.2 dB、SSIM −0.003；此前 v2.0 为 0.63× / −6.1 dB）；尺寸、EPUB 结构、文本一致。ffmpeg 启用时 v2 与 Python 输出图片逐字节一致，画质不低于内置（体积约 1.21×）。
 - **字体**：不内嵌中文字体，依赖系统微软雅黑 / 等线 / 黑体；非中文 Windows 可能缺字。
 - **机型管理**：保留并读取配置里的自定义机型（`custom_devices`）与别名迁移，但暂未提供「编辑自定义机型」的独立界面（v1.4 Studio 亦无）。
 - **未签名 / 无安装器**：便携绿色包，无自动更新。
@@ -90,7 +90,7 @@
 需要：Rust 1.95+（`rust-toolchain.toml` 指定 stable，含 rustfmt / clippy）、MSVC Build Tools 2022 + Windows SDK（提供 `rc.exe` 生成 EXE 图标/版本资源）。
 
 ```bash
-# 测试（默认 263 项通过；另 8 项真实语料测试需本地语料，见下）
+# 测试（默认 264 项通过；另 8 项真实语料测试需本地语料，见下）
 cargo test --workspace -j 2 -- --test-threads=2
 
 # 调试运行

@@ -109,7 +109,7 @@ fn pillow_quality_matches_python_baseline() {
 }
 
 #[test]
-fn native_jpeg_quality_tiers_monotonic_and_close_to_pillow() {
+fn native_jpeg_quality_tiers_monotonic_and_noise_ratio_sanity() {
     let doc = baseline();
     let td = TempDir::new("jpeg");
     let src = td.path().join("noise.png");
@@ -146,15 +146,20 @@ fn native_jpeg_quality_tiers_monotonic_and_close_to_pillow() {
             "JPEG size must not grow when quality tier gets lower:\n{table}"
         );
     }
+    // The native JPEG table is calibrated on real illustrations (size ~1.03x,
+    // PSNR within ~1 dB of Pillow, see image_backend.rs). Pure random noise is
+    // the encoder's worst case for the baseline 4:2:2/no-optimize Rust encoder,
+    // so its size ratio is expected around 1.5–1.85x; the band still catches
+    // regressions to the old noise-calibrated low-quality table (~0.9–1.0x).
     for (idx, ratio) in ratios.iter().enumerate() {
         assert!(
-            *ratio > 0.9 && *ratio < 1.15,
-            "q{} size ratio {ratio:.3} out of accepted range\n{table}",
+            *ratio > 1.30 && *ratio < 2.10,
+            "q{} noise size ratio {ratio:.3} out of sanity range [1.30, 2.10]\n{table}",
             idx + 1
         );
     }
     // make the measured table visible with `--nocapture`
-    eprintln!("native JPEG sizes (480x360 noise, quality tier -> Pillow quality):\n{table}");
+    eprintln!("native JPEG sizes (480x360 noise, quality tier -> re-calibrated q):\n{table}");
 }
 
 #[test]
@@ -313,6 +318,35 @@ fn resize_image_prefers_ffmpeg_and_falls_back_to_native() {
         BackendUsed::Native
     );
     assert_eq!(decode(&out_none).width(), 100);
+}
+
+/// In-place EPUB jobs write to `<orig>.mrz_tmp`: ffmpeg must still succeed
+/// through an explicit `-f` muxer instead of failing and falling back.
+#[test]
+fn ffmpeg_writes_mrz_tmp_destination_for_all_formats() {
+    if !ffmpeg_available() {
+        eprintln!("SKIP: ffmpeg not available in PATH; mrz_tmp ffmpeg test requires it");
+        return;
+    }
+    let root = repo_root();
+    let src = root.join("fixtures/images/sample_png_640x480.png");
+    let opts = Options::new("spline", 2);
+    let td = TempDir::new("fftmp");
+    for (fmt, ext, want) in [
+        ("JPEG", "jpg", image::ImageFormat::Jpeg),
+        ("PNG", "png", image::ImageFormat::Png),
+        ("WEBP", "webp", image::ImageFormat::WebP),
+        ("GIF", "gif", image::ImageFormat::Gif),
+    ] {
+        let dst = td.path().join(format!("out.{ext}.mrz_tmp"));
+        resize_with_ffmpeg("ffmpeg", &src, &dst, 320, 240, &opts, fmt, 0)
+            .unwrap_or_else(|e| panic!("{fmt} to .mrz_tmp failed: {e}"));
+        let bytes = fs::read(&dst).unwrap();
+        assert!(bytes.len() > 100, "{fmt} output too small");
+        let img = decode(&dst);
+        assert_eq!((img.width(), img.height()), (320, 240), "{fmt} dims");
+        assert_eq!(image::guess_format(&bytes).ok(), Some(want), "{fmt} format");
+    }
 }
 
 #[test]

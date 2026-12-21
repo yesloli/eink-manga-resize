@@ -1,5 +1,25 @@
 # 更新日志
 
+## 2.1 — 2026-12-22
+
+### 优化与修复
+
+- **内置 JPEG 画质对齐 v1.4**：重标定 `NATIVE_JPEG_QUALITY = [94,88,82,78,70,64,55,50]`（真实插图实测）。
+  真实 4 本轻小说：内置输出 JPEG 字节约为 Python Pillow 的 **1.01×**、相对 Lanczos 参考 PSNR 平均 **−1.2 dB**、
+  SSIM **−0.003**（v2.0 为 0.63× / −6.1 dB / −0.015）。
+- **ffmpeg 调用修复（Rust 与 Python v1.4 同步）**：原地替换临时文件名 `*.mrz_tmp` 无扩展名导致 ffmpeg
+  `Unable to choose an output format` 后静默回退到内置编码器；现显式指定输出格式
+  （`-f image2 -update 1` / `-f webp` / `-f gif`），默认档 mjpeg 使用 `-q:v 1 -qmin 1`。
+  实测 ffmpeg 可用时 62/62 张图真正走 ffmpeg，Rust 与 Python 输出图片 **逐字节一致**；相对参考 PSNR/SSIM
+  不低于内置后端（体积约 1.21×）。
+- **内置处理性能**：缩放改用 `fast_image_resize`（SIMD Lanczos3，单张 1400×1900 约 199 ms → 10 ms）；
+  EPUB 打包时已压缩媒体（JPEG/PNG/WebP/GIF/BMP）改用 Stored 省去无效 deflate。4 本真实轻小说内置处理
+  7.0 s → **5.5 s**（Python 5.18 s，差距 1.35× → 1.06×）。
+- **界面**：选中态改为实心强调色 + 白字（顶部漫画/轻小说切换、型号库/手动、旋转方向、输出三磁贴、开关）；
+  次要按钮改为灰底描边提升辨识度；新增分段滑块滑动、开关滑动、按钮悬停过渡、输出磁贴选中着色、
+  Toast 滑入淡出、模态弹窗淡入位移等动画。
+- **兼容性**：配置键与 v1.x 完全共用；输出尺寸/EPUB 结构/文本与 v1.4 基线一致；默认测试 **264 passed / 8 ignored**。
+
 ## 2.0 — 2026-12-21
 
 ### 新增：Rust 原生重写（V2.0）

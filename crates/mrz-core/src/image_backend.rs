@@ -13,8 +13,11 @@
 //!
 //! Native JPEG quality uses a recalibrated table (`NATIVE_JPEG_QUALITY`) rather
 //! than raw Pillow quality numbers: the `image` crate encoder (baseline 4:2:2)
-//! is larger than Pillow's (optimize + progressive + 4:2:0), so measured mapping
-//! keeps each tier's file size close (~1%) to the Python baseline.
+//! differs from Pillow's (optimize + progressive + 4:2:0). The table is tuned
+//! on real light-novel/manga illustrations so each tier matches both the Pillow
+//! file size (±4%) and fidelity (PSNR within ~1 dB) at the same nominal tier
+//! (2026-12-22 re-calibration; previous noise-only table gave ~0.6x size and
+//! ~6 dB lower fidelity on real color illustrations).
 //! - WEBP encoder is pure-Rust image-webp lossy (no libwebp C dependency);
 //!   sizes differ from libwebp (~1.8x on noise) but remain valid WebP.
 //! - GIF/BMP sources follow Pillow's fallback branch: native output is JPEG
@@ -37,14 +40,23 @@ use crate::image_probe::image_format_file;
 
 /// Python `resize_core.PILLOW_QUALITY`: Options.quality (ffmpeg -q:v 1..8) -> Pillow JPEG quality.
 pub const PILLOW_QUALITY: [u8; 8] = [96, 92, 88, 84, 80, 75, 70, 65];
-/// Recalibrated JPEG encoder quality for the native `image` backend (node 7).
+/// Recalibrated JPEG encoder quality for the native `image` backend.
 ///
-/// The `image` crate's JPEG encoder (baseline, 4:2:2) produces larger files than
-/// Pillow (optimize + progressive + 4:2:0) at the same nominal quality. These
-/// values were measured on the deterministic noise fixture (480x360) so each
-/// tier (Options.quality 1..8) lands within ~1% of Python's Pillow byte size;
-/// see DECISIONS.md node 7 for the measured table.
-pub const NATIVE_JPEG_QUALITY: [u8; 8] = [77, 65, 55, 46, 40, 35, 31, 28];
+/// The `image` crate encoder (baseline 4:2:2, no optimize/progressive) differs
+/// from Pillow (optimize + progressive + 4:2:0). These values were measured on
+/// 8 real illustration crops (1066–1440 × 985–1920) so that each tier matches
+/// Pillow's file size and fidelity at the same nominal tier; see
+/// `mrz-quality-compare/tune/tune_eval.py` (2026-12-22).
+///   tier  Pillow q   Rust q   mean size ratio   mean dPSNR
+///   1     96         94       1.035             +0.57 dB
+///   2     92         88       1.030             -0.07 dB
+///   3     88         82       0.993             -0.45 dB
+///   4     84         78       1.033             -0.26 dB
+///   5     80         70       0.993             -0.73 dB
+///   6     75         64       1.013             -0.71 dB
+///   7     70         55       0.988             -1.01 dB
+///   8     65         50       1.023             -0.78 dB
+pub const NATIVE_JPEG_QUALITY: [u8; 8] = [94, 88, 82, 78, 70, 64, 55, 50];
 /// Fixed WebP quality used by both Python backends (libwebp / Pillow quality=92).
 pub const WEBP_QUALITY: u8 = 92;
 
@@ -140,11 +152,38 @@ pub fn apply_rotation(img: DynamicImage, rot: u8) -> DynamicImage {
 }
 
 /// Rotation followed by Lanczos3 resize; exposed for tests and later nodes.
+///
+/// Uses `fast_image_resize` SIMD convolution (Lanczos3), falling back to the
+/// `image` crate resize if the fast path cannot run. Pixel values may differ by
+/// tiny rounding from `image::imageops::resize` (both Lanczos3), but target
+/// dimensions and all downstream structure/text logic are unchanged.
 pub fn rotate_and_resize(img: &DynamicImage, tw: u32, th: u32, rot: u8) -> DynamicImage {
     let rotated = apply_rotation(img.clone(), rot);
     let rgba = rotated.to_rgba8();
+    if let Some(resized) = resize_rgba_fast(&rgba, tw, th) {
+        return DynamicImage::ImageRgba8(resized);
+    }
     let resized: RgbaImage = image::imageops::resize(&rgba, tw, th, ResizeFilter::Lanczos3);
     DynamicImage::ImageRgba8(resized)
+}
+
+/// SIMD-accelerated Lanczos3 RGBA resize via `fast_image_resize`.
+fn resize_rgba_fast(rgba: &RgbaImage, tw: u32, th: u32) -> Option<RgbaImage> {
+    let (sw, sh) = (rgba.width(), rgba.height());
+    let src = fast_image_resize::images::ImageRef::new(
+        sw,
+        sh,
+        rgba.as_raw().as_slice(),
+        fast_image_resize::PixelType::U8x4,
+    )
+    .ok()?;
+    let mut dst = fast_image_resize::images::Image::new(tw, th, fast_image_resize::PixelType::U8x4);
+    let opts = fast_image_resize::ResizeOptions::new().resize_alg(
+        fast_image_resize::ResizeAlg::Convolution(fast_image_resize::FilterType::Lanczos3),
+    );
+    let mut resizer = fast_image_resize::Resizer::new();
+    resizer.resize(&src, &mut dst, &opts).ok()?;
+    RgbaImage::from_raw(tw, th, dst.into_vec())
 }
 
 fn encode_error(dst: &Path, message: impl ToString) -> ImageError {
@@ -259,26 +298,51 @@ pub fn resize_with_ffmpeg(
         .arg("-vf")
         .arg(&vf)
         .args(["-frames:v", "1", "-map_metadata", "-1"]);
+    // In-place EPUB jobs write to a sibling `<name>.mrz_tmp`; ffmpeg cannot infer
+    // the container from that suffix, so an explicit muxer (`-f`) is required or
+    // ffmpeg fails with "Unable to choose an output format" and the caller falls
+    // back to the native encoder. Byte-identical to extension-based output.
     match fmt {
         "PNG" => {
-            cmd.args(["-c:v", "png", "-compression_level", "6"]);
+            cmd.args([
+                "-c:v",
+                "png",
+                "-compression_level",
+                "6",
+                "-f",
+                "image2",
+                "-update",
+                "1",
+            ]);
         }
         "WEBP" => {
-            cmd.args(["-c:v", "libwebp", "-quality", "92"]);
+            cmd.args(["-c:v", "libwebp", "-quality", "92", "-f", "webp"]);
         }
         "GIF" => {
-            cmd.args(["-c:v", "gif"]);
+            cmd.args(["-c:v", "gif", "-f", "gif"]);
         }
         _ => {
+            // ffmpeg mjpeg defaults to qmin=2 which clamps `-q:v 1` back to qscale 2.
+            // For the default tier (quality=2) target fidelity >= Pillow q92: map the
+            // top two tiers to q:v 1 with `-qmin 1` (measured PSNR/SSIM above Pillow
+            // q92, size ~1.27x); tiers >= 3 are unaffected by `-qmin 1`.
+            let q = opts.quality.clamp(1, 8);
+            let av_q = if q <= 2 { 1 } else { q };
             cmd.args([
                 "-c:v",
                 "mjpeg",
                 "-q:v",
-                &opts.quality.to_string(),
+                &av_q.to_string(),
+                "-qmin",
+                "1",
                 "-pix_fmt",
                 "yuvj420p",
                 "-huffman",
                 "optimal",
+                "-f",
+                "image2",
+                "-update",
+                "1",
             ]);
         }
     }
@@ -424,11 +488,12 @@ mod tests {
 
     #[test]
     fn native_jpeg_quality_tiers_and_clamping() {
-        assert_eq!(NATIVE_JPEG_QUALITY, [77, 65, 55, 46, 40, 35, 31, 28]);
-        assert_eq!(native_jpeg_quality(1), 77);
-        assert_eq!(native_jpeg_quality(8), 28);
-        assert_eq!(native_jpeg_quality(0), 77);
-        assert_eq!(native_jpeg_quality(9), 28);
+        assert_eq!(NATIVE_JPEG_QUALITY, [94, 88, 82, 78, 70, 64, 55, 50]);
+        assert_eq!(native_jpeg_quality(1), 94);
+        assert_eq!(native_jpeg_quality(2), 88);
+        assert_eq!(native_jpeg_quality(8), 50);
+        assert_eq!(native_jpeg_quality(0), 94);
+        assert_eq!(native_jpeg_quality(9), 50);
         // strictly decreasing as quality tier gets lower
         for i in 1..NATIVE_JPEG_QUALITY.len() {
             assert!(NATIVE_JPEG_QUALITY[i] < NATIVE_JPEG_QUALITY[i - 1]);

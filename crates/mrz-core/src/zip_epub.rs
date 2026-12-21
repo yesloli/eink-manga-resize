@@ -21,6 +21,8 @@ use std::path::{Path, PathBuf};
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, DateTime, ZipArchive, ZipWriter};
 
+use crate::epub_process::is_image_file;
+
 /// EPUB root mimetype content.
 pub const EPUB_MIMETYPE: &[u8] = b"application/epub+zip";
 /// Fixed timestamp so rebuilt archives are deterministic.
@@ -436,11 +438,23 @@ fn pack_epub_impl(work: &Path, dst: &Path, skip_junk: bool) -> Result<(), Archiv
             .compression_method(CompressionMethod::Deflated)
             .compression_level(Some(DEFLATE_LEVEL))
             .last_modified_time(fixed_datetime());
+        // Already-compressed media (JPEG/PNG/WebP/GIF/BMP) gains only ~1–4%
+        // from deflate while costing most of the packer's CPU time, so store
+        // them verbatim. Text/XML entries stay deflated level 6 (EPUB valid;
+        // mimetype remains first + stored).
+        let media_opts = SimpleFileOptions::default()
+            .compression_method(CompressionMethod::Stored)
+            .last_modified_time(fixed_datetime());
         for (rel, path) in &files {
             if rel == "mimetype" || (skip_junk && is_macos_junk(rel)) {
                 continue;
             }
-            write_entry_from_file(&mut writer, rel, path, tmp, deflate_opts)?;
+            let opts = if is_image_file(Path::new(rel)) {
+                media_opts
+            } else {
+                deflate_opts
+            };
+            write_entry_from_file(&mut writer, rel, path, tmp, opts)?;
         }
         writer.finish().map_err(|e| ArchiveError::WriteZip {
             path: tmp.to_path_buf(),

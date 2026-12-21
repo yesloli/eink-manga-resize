@@ -2443,49 +2443,65 @@ fn draw_output_card(app: &mut GuiApp, ui: &mut Ui, t: &Tokens, rect: Rect) {
         if resp.clicked() {
             app.set_out_mode(key);
         }
-        let fill = if active { t.accent_soft } else { t.input_fill };
+        // Animated selected tile: idle grey-white surface -> hover accent tint
+        // -> solid accent with white text (0.16 s), so the active output mode is
+        // obvious at a glance.
+        let p =
+            ctx.animate_bool_with_time(egui::Id::unique(("out.mode.active", key)), active, 0.16);
+        let h = ctx.animate_bool_with_time(
+            egui::Id::unique(("out.mode.hover", key)),
+            resp.hovered() && !active,
+            0.12,
+        );
+        let idle_fill = widgets::mix_color(t.input_fill, t.accent_soft, h * 0.9);
+        let fill = widgets::mix_color(idle_fill, t.accent, p);
+        painter.add(
+            egui::Shadow {
+                offset: [0, 3],
+                blur: 10,
+                spread: 0,
+                color: widgets::fade_color(Color32::from_rgb(0, 122, 255), 0.28 * p),
+            }
+            .as_shape(r, t.tile()),
+        );
         painter.rect_filled(r, t.tile(), fill);
         painter.rect_stroke(
             r,
             t.tile(),
-            if active {
-                Stroke::new(1.4, t.accent)
-            } else {
-                Stroke::new(1.0, t.input_stroke)
-            },
+            Stroke::new(
+                1.0 + 0.8 * p,
+                widgets::mix_color(widgets::mix_color(t.input_stroke, t.accent, h), t.accent, p),
+            ),
             StrokeKind::Inside,
         );
         let dot = Pos2::new(r.min.x + 16.0, r.min.y + 18.0);
+        let ring = widgets::mix_color(
+            widgets::mix_color(t.text_muted, t.accent, h),
+            t.text_on_accent,
+            p,
+        );
         painter.circle_filled(
             dot,
             6.0,
-            if active {
-                t.accent
-            } else {
-                Color32::TRANSPARENT
-            },
+            widgets::mix_color(t.input_fill, t.text_on_accent, p * 0.18),
         );
-        painter.circle_stroke(
-            dot,
-            6.0,
-            Stroke::new(1.2, if active { t.accent } else { t.text_muted }),
-        );
-        if active {
-            painter.circle_filled(dot, 2.2, Color32::WHITE);
+        if p > 0.01 {
+            painter.circle_filled(dot, 2.2, widgets::fade_color(t.text_on_accent, p));
         }
+        painter.circle_stroke(dot, 6.0, Stroke::new(1.2, ring));
         painter.text(
             Pos2::new(dot.x + 12.0, dot.y),
             Align2::LEFT_CENTER,
             widgets::fit_text(&ctx, title, 12.0, tw - 38.0),
             widgets::font(12.0),
-            if active { t.accent } else { t.text_primary },
+            widgets::mix_color(t.text_primary, t.text_on_accent, p),
         );
         painter.text(
             Pos2::new(r.min.x + 12.0, r.min.y + 42.0),
             Align2::LEFT_CENTER,
             widgets::fit_text(&ctx, sub, 10.0, tw - 20.0),
             widgets::font(10.0),
-            t.text_muted,
+            widgets::mix_color(t.text_muted, t.text_on_accent, p),
         );
     }
     y += 62.0 + 10.0;
@@ -3104,7 +3120,16 @@ fn draw_footer(
 // ---------------------------------------------------------------------------
 
 fn draw_modal(app: &mut GuiApp, ctx: &egui::Context, screen: Rect, t: &Tokens) -> Option<Rect> {
-    let modal: Modal = app.modal.clone()?;
+    let modal_id = egui::Id::unique(("mrz-gui", "modal.open"));
+    let modal: Modal = match app.modal.clone() {
+        Some(m) => m,
+        None => {
+            // Drive the open animation back to 0 so the next modal fades in.
+            ctx.animate_bool_with_time(modal_id, false, 0.10);
+            return None;
+        }
+    };
+    let open = ctx.animate_bool_with_time(modal_id, true, 0.16);
     let card_w = MODAL_W.min((screen.width() - 60.0).max(300.0));
     let inner_w = card_w - 44.0;
     let is_env = modal.kind == ModalKind::Env;
@@ -3122,7 +3147,7 @@ fn draw_modal(app: &mut GuiApp, ctx: &egui::Context, screen: Rect, t: &Tokens) -
     }
     let card_h = 50.0 + env_h + body_h + 14.0 + 32.0 + 16.0;
     let cx = screen.min.x + (screen.width() - card_w) * 0.5;
-    let cy = screen.min.y + ((screen.height() - card_h) * 0.42).max(16.0);
+    let cy = screen.min.y + ((screen.height() - card_h) * 0.42).max(16.0) + (1.0 - open) * 12.0;
     let card = Rect::from_min_size(Pos2::new(cx, cy), Vec2::new(card_w, card_h));
     let area_id = egui::Id::unique(("mrz-gui-modal", modal.title.as_str()));
     let mut chosen: Option<usize> = None;
@@ -3135,6 +3160,7 @@ fn draw_modal(app: &mut GuiApp, ctx: &egui::Context, screen: Rect, t: &Tokens) -
         .order(egui::Order::Foreground)
         .fixed_pos(Pos2::ZERO)
         .show(ctx, |ui| {
+            ui.set_opacity(open.clamp(0.0, 1.0));
             let full = Rect::from_min_size(Pos2::ZERO, screen.size());
             let backdrop = ui.interact(
                 full,
@@ -3142,10 +3168,11 @@ fn draw_modal(app: &mut GuiApp, ctx: &egui::Context, screen: Rect, t: &Tokens) -
                 Sense::click(),
             );
             let p = ui.painter().clone();
+            // Backdrop fades with the card (max 36% black); card scaled in from +12 px.
             p.rect_filled(
                 full,
                 CornerRadius::ZERO,
-                Color32::from_rgba_unmultiplied(0, 0, 0, 92),
+                Color32::from_rgba_unmultiplied(0, 0, 0, (92.0 * open) as u8),
             );
             p.add(t.shadow.as_shape(card, CornerRadius::same(18)));
             p.rect_filled(card, CornerRadius::same(18), t.popup_fill);
@@ -3374,17 +3401,33 @@ fn draw_toasts(
         .show(ctx, |ui| {
             let p = ui.painter().clone();
             for (r, toast) in &layouts {
+                // Slide up 12 px + fade in (0.16 s) and fade out near TTL expiry.
+                let tsec = toast.created.elapsed().as_secs_f32();
+                let appear = (tsec / 0.16).clamp(0.0, 1.0);
+                let ease = 1.0 - (1.0 - appear).powi(3);
+                let ttl = toast.ttl_ms as f32 / 1000.0;
+                let remain = if ttl > 0.25 {
+                    ((ttl - tsec) / 0.22).clamp(0.0, 1.0)
+                } else {
+                    1.0
+                };
+                let a = ease * remain;
+                let r = &r.translate(Vec2::new(0.0, (1.0 - ease) * 12.0));
+                if appear < 1.0 || remain < 1.0 {
+                    ctx.request_repaint();
+                }
                 let bg = if dark {
                     Color32::from_rgba_unmultiplied(56, 58, 66, 236)
                 } else {
                     Color32::from_rgba_unmultiplied(28, 28, 32, 228)
                 };
+                let bg = widgets::fade_color(bg, a);
                 p.add(
                     egui::Shadow {
                         offset: [0, 8],
                         blur: 22,
                         spread: 0,
-                        color: Color32::from_rgba_unmultiplied(0, 0, 0, 90),
+                        color: Color32::from_rgba_unmultiplied(0, 0, 0, (90.0 * a) as u8),
                     }
                     .as_shape(*r, Tokens::pill()),
                 );
@@ -3392,7 +3435,10 @@ fn draw_toasts(
                 p.rect_stroke(
                     *r,
                     Tokens::pill(),
-                    Stroke::new(1.0, Color32::from_rgba_unmultiplied(255, 255, 255, 40)),
+                    Stroke::new(
+                        1.0,
+                        Color32::from_rgba_unmultiplied(255, 255, 255, (40.0 * a) as u8),
+                    ),
                     StrokeKind::Inside,
                 );
                 let (icon, color) = match toast.level.as_str() {
@@ -3401,6 +3447,7 @@ fn draw_toasts(
                     "err" => (Some(Icon::Alert), Color32::from_rgb(255, 69, 58)),
                     _ => (None, Color32::from_rgb(100, 210, 255)),
                 };
+                let color = widgets::fade_color(color, a);
                 let ic = Pos2::new(r.min.x + 22.0, r.center().y);
                 if let Some(icon) = icon {
                     widgets::draw_icon(&p, icon, ic, 15.0, color);
@@ -3413,7 +3460,7 @@ fn draw_toasts(
                     Align2::LEFT_CENTER,
                     text,
                     widgets::font(12.0),
-                    Color32::from_rgb(245, 245, 247),
+                    widgets::fade_color(Color32::from_rgb(245, 245, 247), a),
                 );
                 rects.push(*r);
             }

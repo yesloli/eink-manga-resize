@@ -238,39 +238,52 @@ pub fn pill_button(
         spec.enabled,
     );
     let hovered = resp.hovered() && spec.enabled;
+    // Smooth hover transition (0.12 s) so pale glass buttons visibly react.
+    let hov =
+        ui.ctx()
+            .animate_bool_with_time(egui::Id::unique(("pill.hover", spec.id)), hovered, 0.12);
     let radius = Tokens::pill();
     let (bg, fg, stroke) = match spec.kind {
         PillKind::Primary => {
             let bg = if !spec.enabled {
                 with_alpha(t.accent, 0.42)
-            } else if hovered {
-                t.accent_hover
             } else {
-                t.accent
+                mix_color(t.accent, t.accent_hover, hov)
             };
             (bg, t.text_on_accent, Stroke::NONE)
         }
         PillKind::Ghost => {
-            let bg = if hovered {
-                t.accent_soft
+            // Clear secondary-button affordance: tinted grey fill + visible border
+            // at rest, accent-tinted fill + accent border on hover.
+            let idle_bg = with_alpha(t.text_primary, 0.085);
+            let idle_stroke = with_alpha(t.text_primary, 0.24);
+            let bg = if !spec.enabled {
+                with_alpha(t.text_primary, 0.02)
             } else {
-                t.glass_strong
+                mix_color(idle_bg, t.accent_soft, hov)
             };
             let fg = if spec.enabled {
                 t.text_primary
             } else {
                 t.text_muted
             };
-            let stroke = if hovered {
-                Stroke::new(1.0, t.accent)
-            } else {
-                Stroke::new(1.0, t.input_stroke)
-            };
+            let stroke = Stroke::new(
+                1.0,
+                mix_color(
+                    if spec.enabled {
+                        idle_stroke
+                    } else {
+                        t.input_stroke
+                    },
+                    t.accent,
+                    hov,
+                ),
+            );
             (bg, fg, stroke)
         }
         PillKind::Quiet => {
-            let bg = if hovered {
-                t.neutral_soft
+            let bg = if spec.enabled {
+                mix_color(Color32::TRANSPARENT, t.neutral_soft, hov)
             } else {
                 Color32::TRANSPARENT
             };
@@ -282,8 +295,8 @@ pub fn pill_button(
             (bg, fg, Stroke::NONE)
         }
         PillKind::Danger => {
-            let bg = if hovered {
-                t.danger_soft
+            let bg = if spec.enabled {
+                mix_color(with_alpha(t.danger, 0.08), t.danger_soft, hov)
             } else {
                 Color32::TRANSPARENT
             };
@@ -312,6 +325,28 @@ pub fn pill_button(
 
 fn with_alpha(c: Color32, alpha: f32) -> Color32 {
     Color32::from_rgba_unmultiplied(c.r(), c.g(), c.b(), (alpha.clamp(0.0, 1.0) * 255.0) as u8)
+}
+
+/// Linear interpolation of two colours (straight-alpha channels).
+pub fn mix_color(a: Color32, b: Color32, t: f32) -> Color32 {
+    let t = t.clamp(0.0, 1.0);
+    let m = |x: u8, y: u8| (x as f32 + (y as f32 - x as f32) * t).round() as u8;
+    Color32::from_rgba_unmultiplied(
+        m(a.r(), b.r()),
+        m(a.g(), b.g()),
+        m(a.b(), b.b()),
+        m(a.a(), b.a()),
+    )
+}
+
+/// Multiply the alpha of a colour (used for fade/slide animations).
+pub fn fade_color(c: Color32, factor: f32) -> Color32 {
+    Color32::from_rgba_unmultiplied(
+        c.r(),
+        c.g(),
+        c.b(),
+        ((c.a() as f32) * factor.clamp(0.0, 1.0)).round() as u8,
+    )
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -348,6 +383,51 @@ pub fn segmented(
     painter.rect_stroke(rect, pill, track_stroke, StrokeKind::Inside);
     let n = options.len().max(1);
     let seg_w = (rect.width() - 4.0) / n as f32;
+    // Animated solid-accent thumb: slides between segments (0.16 s) and uses a
+    // saturated fill + white text so the active choice (漫画 / 轻小说, 型号库 /
+    // 手动, 顺/逆时针) is unmistakable against the pale glass track.
+    let anim = ui.ctx().animate_value_with_time(
+        egui::Id::unique((id_prefix, "seg.thumb")),
+        active as f32,
+        0.16,
+    );
+    let anim = anim.clamp(0.0, (n - 1) as f32);
+    let thumb = Rect::from_min_size(
+        Pos2::new(rect.min.x + 2.0 + seg_w * anim, rect.min.y + 2.0),
+        Vec2::new(seg_w, rect.height() - 4.0),
+    );
+    painter.add(
+        egui::Shadow {
+            offset: [0, 2],
+            blur: 6,
+            spread: 0,
+            color: with_alpha(
+                Color32::BLACK,
+                if t.mode == crate::theme::ThemeMode::Dark {
+                    0.35
+                } else {
+                    0.16
+                },
+            ),
+        }
+        .as_shape(thumb, pill),
+    );
+    painter.rect_filled(
+        thumb,
+        pill,
+        if enabled {
+            t.accent
+        } else {
+            with_alpha(t.accent, 0.42)
+        },
+    );
+    painter.rect_stroke(
+        thumb,
+        pill,
+        Stroke::new(1.0, with_alpha(Color32::WHITE, 0.24)),
+        StrokeKind::Inside,
+    );
+
     let mut clicked = None;
     for (i, (key, label)) in options.iter().enumerate() {
         let r = Rect::from_min_size(
@@ -356,47 +436,13 @@ pub fn segmented(
         );
         let id = format!("{id_prefix}.{key}");
         let resp = hit(ui, &id, r, hits, label, None, enabled);
-        if i == active {
-            painter.rect_filled(r, pill, t.glass);
-            painter.add(
-                egui::Shadow {
-                    offset: [0, 2],
-                    blur: 6,
-                    spread: 0,
-                    color: with_alpha(
-                        Color32::BLACK,
-                        if t.mode == crate::theme::ThemeMode::Dark {
-                            0.35
-                        } else {
-                            0.10
-                        },
-                    ),
-                }
-                .as_shape(r, pill),
-            );
-            // Re-fill after the shadow so the thumb stays bright.
-            painter.rect_filled(
-                r,
-                pill,
-                if t.mode == crate::theme::ThemeMode::Dark {
-                    t.popup_fill
-                } else {
-                    t.glass_strong
-                },
-            );
-            painter.rect_stroke(
-                r,
-                pill,
-                Stroke::new(1.0, t.glass_stroke),
-                StrokeKind::Inside,
-            );
-        } else if resp.hovered() && enabled {
-            painter.rect_filled(r, pill, t.accent_soft);
+        if i != active && resp.hovered() && enabled {
+            painter.rect_filled(r, pill, with_alpha(t.accent, 0.10));
         }
         let fg = if !enabled {
             t.text_muted
         } else if i == active {
-            t.text_primary
+            t.text_on_accent
         } else {
             t.text_secondary
         };
@@ -432,20 +478,20 @@ pub fn switch(
         tooltip,
         enabled,
     );
+    // Animated slide + colour crossfade (0.16 s).
+    let p = ui
+        .ctx()
+        .animate_bool_with_time(egui::Id::unique(("switch", id)), on, 0.16);
     let bg = if !enabled {
         with_alpha(t.switch_off, 0.5)
-    } else if on {
-        t.success
     } else {
-        t.switch_off
+        mix_color(t.switch_off, t.success, p)
     };
     painter.rect_filled(track_rect, radius, bg);
     let r = track_rect.height() * 0.5 - 3.0;
-    let cx = if on {
-        track_rect.max.x - track_rect.height() * 0.5
-    } else {
-        track_rect.min.x + track_rect.height() * 0.5
-    };
+    let x_off = track_rect.min.x + track_rect.height() * 0.5;
+    let x_on = track_rect.max.x - track_rect.height() * 0.5;
+    let cx = x_off + (x_on - x_off) * p.clamp(0.0, 1.0);
     let knob = Pos2::new(cx, track_rect.center().y);
     painter.add(
         egui::Shadow {
