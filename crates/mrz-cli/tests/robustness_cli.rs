@@ -226,7 +226,6 @@ fn corrupt_and_zero_byte_inputs_exit_1_with_readable_errors_and_no_outputs() {
             "--out-dir",
             "out",
             "--skip-kf8",
-            "--no-ffmpeg",
             "--no-calibre",
             "--json",
             "in",
@@ -290,7 +289,6 @@ fn corrupt_and_zero_byte_inputs_exit_1_with_readable_errors_and_no_outputs() {
             "custom",
             "--out-dir",
             "novel_out",
-            "--no-ffmpeg",
             "--no-calibre",
             "--json",
             "novel_in",
@@ -365,7 +363,7 @@ fn empty_and_missing_paths_report_warnings_and_hints() {
         .contains("没有找到支持的文件"));
 
     // preview on empty dir: readable summary and engine validation message.
-    let out = run(root, &["preview", "--no-ffmpeg", "--no-calibre", "empty"]);
+    let out = run(root, &["preview", "--no-calibre", "empty"]);
     assert_eq!(
         out.code,
         Some(1),
@@ -412,16 +410,7 @@ fn empty_and_missing_paths_report_warnings_and_hints() {
 
     // preview shows the same hint and writes nothing.
     let before = walk_files(&root.join("nested"));
-    let out = run(
-        root,
-        &[
-            "preview",
-            "--no-subdirs",
-            "--no-ffmpeg",
-            "--no-calibre",
-            "nested",
-        ],
-    );
+    let out = run(root, &["preview", "--no-subdirs", "--no-calibre", "nested"]);
     assert_eq!(
         out.code,
         Some(1),
@@ -455,7 +444,6 @@ fn unusable_output_paths_fail_with_config_error_and_no_outputs() {
             "custom",
             "--out-dir",
             "afile.txt",
-            "--no-ffmpeg",
             "--no-calibre",
             "in",
         ],
@@ -485,7 +473,6 @@ fn unusable_output_paths_fail_with_config_error_and_no_outputs() {
                 "custom",
                 "--out-dir",
                 out_dir,
-                "--no-ffmpeg",
                 "--no-calibre",
                 "--json",
                 "in",
@@ -535,7 +522,6 @@ fn occupied_or_readonly_destination_fails_without_corrupting_existing_output() {
             "--out-dir",
             "out",
             "--overwrite",
-            "--no-ffmpeg",
             "--no-calibre",
             "--json",
             "in",
@@ -580,7 +566,6 @@ fn occupied_or_readonly_destination_fails_without_corrupting_existing_output() {
             "--out-dir",
             "out2",
             "--overwrite",
-            "--no-ffmpeg",
             "--no-calibre",
             "--json",
             "in",
@@ -631,7 +616,6 @@ fn readonly_inplace_source_is_preserved_and_reported_readably() {
             "--out-mode",
             "inplace",
             "--yes",
-            "--no-ffmpeg",
             "--no-calibre",
             "--json",
             "in",
@@ -691,7 +675,6 @@ fn chinese_and_deep_paths_work_too_long_output_names_fail_readably() {
             "custom",
             "--out-dir",
             "中文 输出",
-            "--no-ffmpeg",
             "--no-calibre",
             "中文 目录（测试）",
         ],
@@ -743,7 +726,6 @@ fn chinese_and_deep_paths_work_too_long_output_names_fail_readably() {
             "custom",
             "--out-dir",
             "deep_out",
-            "--no-ffmpeg",
             "--no-calibre",
             "--json",
             deep_arg,
@@ -776,7 +758,6 @@ fn chinese_and_deep_paths_work_too_long_output_names_fail_readably() {
             "custom",
             "--out-dir",
             "long_out",
-            "--no-ffmpeg",
             "--no-calibre",
             "--json",
             "long_in",
@@ -835,7 +816,6 @@ fn same_name_outputs_never_corrupt_or_leak_temp_files() {
             "custom",
             "--out-dir",
             "shared",
-            "--no-ffmpeg",
             "--no-calibre",
             "--json",
             "s1",
@@ -885,7 +865,6 @@ fn same_name_outputs_never_corrupt_or_leak_temp_files() {
             "--out-dir",
             "shared",
             "--overwrite",
-            "--no-ffmpeg",
             "--no-calibre",
             "--json",
             "s1",
@@ -977,7 +956,6 @@ fn exclusively_locked_input_is_reported_readably() {
             "custom",
             "--out-dir",
             "out",
-            "--no-ffmpeg",
             "--no-calibre",
             "--json",
             "in",
@@ -1077,7 +1055,6 @@ fn acl_denied_output_directories_are_reported_readably() {
             "custom",
             "--out-dir",
             "denied/out",
-            "--no-ffmpeg",
             "--no-calibre",
             "--json",
             "in",
@@ -1110,7 +1087,6 @@ fn acl_denied_output_directories_are_reported_readably() {
             "custom",
             "--out-dir",
             "denied",
-            "--no-ffmpeg",
             "--no-calibre",
             "--json",
             "in",

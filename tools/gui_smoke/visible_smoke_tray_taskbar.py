@@ -12,7 +12,7 @@ screenshots of the whole primary screen (plus taskbar/bottom-right crops):
 - right click callback opens the tray menu (real TrackPopupMenu, screenshot)
   and keyboard Down+Enter activates `显示主窗口`
 - taskbar button shows a green determinate progress bar while processing a
-  synthetic 96-image comic (processed via real ffmpeg), turns yellow when
+  synthetic 200-image comic (processed by the built-in encoder), turns yellow when
   `停止` is clicked, and clears after the stopped run finishes
 - background (window not foreground) completion raises a tray balloon
   (`NIF_INFO`) captured in a screenshot
@@ -150,7 +150,7 @@ def make_config(path, out_dir):
         "overwrite": False,
         "rotate_spread": False,
         "rotate_dir": 1,
-        "ffmpeg": "",
+        "workers": 1,
         "calibre": "",
         "last_dir": "",
         "geom": "",
@@ -262,8 +262,8 @@ def main():
         os.makedirs(d, exist_ok=True)
     shutil.rmtree(os.path.join(RUN, "appdata"), ignore_errors=True)
     cfg_path = os.path.join(RUN, "appdata", "MangaResize", "config.json")
-    big = os.path.join(work, "big96.epub")
-    build_big_epub(big, 96)
+    big = os.path.join(work, "big200.epub")
+    build_big_epub(big, 200)
     medium = os.path.join(work, "medium32.epub")
     build_big_epub(medium, 32)
     print("EXE", EXE, os.path.getsize(EXE), "big", os.path.getsize(big), flush=True)
@@ -368,7 +368,7 @@ def main():
         prog, sub = st.get("progress"), st.get("sub_progress")
         # During the first book the engine reports overall (0, n) while image
         # ticks flow via `sub` (the taskbar bar derives its fraction from them).
-        check("running_progress_visible_state", bool(st.get("busy")) and st.get("phase") == "run" and prog is not None and prog[0] == 0 and prog[1] == 1 and sub is not None and sub[1] == 96 and sub[0] >= 1,
+        check("running_progress_visible_state", bool(st.get("busy")) and st.get("phase") == "run" and prog is not None and prog[0] == 0 and prog[1] == 1 and sub is not None and sub[1] == 200 and sub[0] >= 1,
               {"progress": prog, "sub": sub, "footer": st.get("footer")})
         run_shot = s.shot("04-progress-running.png")
         crop(run_shot, (0, 1380, 2560, 1440), "04b-taskbar-running.png")

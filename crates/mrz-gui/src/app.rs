@@ -74,29 +74,26 @@ impl SizeField {
 }
 
 /// External tool whose configured path can be overridden in the env modal
-/// (node 33: writes back to `cfg.ffmpeg` / `cfg.calibre`).
+/// (node 33: writes back to `cfg.calibre`). ffmpeg was removed in v2.2 —
+/// images always use the built-in encoder.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ToolKind {
-    Ffmpeg,
     Calibre,
 }
 
 impl ToolKind {
     pub fn key(self) -> &'static str {
         match self {
-            Self::Ffmpeg => "ffmpeg",
             Self::Calibre => "calibre",
         }
     }
     pub fn label(self) -> &'static str {
         match self {
-            Self::Ffmpeg => "ffmpeg",
             Self::Calibre => "Calibre",
         }
     }
     pub fn pick_title(self) -> &'static str {
         match self {
-            Self::Ffmpeg => "选择 ffmpeg 可执行文件",
             Self::Calibre => "选择 Calibre 的 ebook-convert.exe",
         }
     }
@@ -343,7 +340,7 @@ pub struct GuiApp {
 
 impl GuiApp {
     /// Real app construction: load `%APPDATA%\MangaResize\config.json` and
-    /// probe the environment (ffmpeg / Calibre / PDFium).
+    /// probe the environment (Calibre / PDFium).
     pub fn new(config_path: PathBuf) -> Self {
         let state = config_store::load_config(&config_path);
         let tool_env = ToolEnv::from_config(&state.config);
@@ -722,6 +719,20 @@ impl GuiApp {
         self.config_state.config.quality = q;
         self.sync_engine_config();
         self.save_config_quietly();
+    }
+
+    /// Worker-thread tier (`1/2/4/8/16`). Invalid values are ignored.
+    pub fn set_workers(&mut self, workers: i64) -> bool {
+        if !mrz_core::config::WORKER_TIERS.contains(&workers) {
+            return false;
+        }
+        if self.config_state.config.workers == workers {
+            return false;
+        }
+        self.config_state.config.workers = workers;
+        self.sync_engine_config();
+        self.save_config_quietly();
+        true
     }
 
     /// Resize filter dropdown (`spline|lanczos|bicubic|bilinear`).
@@ -1785,15 +1796,6 @@ impl GuiApp {
         let env = &self.tool_env;
         let rows = vec![
             EnvRow {
-                name: "ffmpeg".to_owned(),
-                ok: !env.ffmpeg.is_empty(),
-                path: if env.ffmpeg.is_empty() {
-                    "未找到 · 自动退回 Pillow 缩放".to_owned()
-                } else {
-                    env.ffmpeg.clone()
-                },
-            },
-            EnvRow {
                 name: "Calibre".to_owned(),
                 ok: !env.calibre.is_empty(),
                 path: if env.calibre.is_empty() {
@@ -1834,7 +1836,7 @@ impl GuiApp {
         self.open_modal(Modal {
             title: "外部工具".to_owned(),
             body: vec![
-                "ffmpeg 与 Calibre 为可选组件：缺少 ffmpeg 时自动用 Pillow 缩放；缺少 Calibre 时 MOBI / AZW3 会被跳过。安装后点「重新检测」即时生效，不必重启。".to_owned(),
+                "Calibre 与 PDF 组件为可选组件：缺少 Calibre 时 MOBI / AZW3 会被跳过；缺少 PDF 组件时 PDF 无法处理。安装后点「重新检测」即时生效，不必重启。图像缩放已全部使用内置编码器，无需安装 ffmpeg。".to_owned(),
             ],
             actions,
             kind: ModalKind::Env,
@@ -1848,17 +1850,12 @@ impl GuiApp {
             self.push_log(l.level, l.msg);
         }
         self.tool_env = env;
-        let ff = if self.tool_env.ffmpeg.is_empty() {
-            None
-        } else {
-            Some(self.tool_env.ffmpeg.clone())
-        };
         let cal = if self.tool_env.calibre.is_empty() {
             None
         } else {
             Some(self.tool_env.calibre.clone())
         };
-        self.engine.set_resolved_tools(ff, cal);
+        self.engine.set_resolved_calibre(cal);
     }
 
     // ---------------- node 32: task control ----------------
@@ -2121,10 +2118,9 @@ impl GuiApp {
         true
     }
 
-    /// Configured tool override (`cfg.ffmpeg` / `cfg.calibre`), if non-empty.
+    /// Configured tool override (`cfg.calibre`), if non-empty.
     pub fn tool_override(&self, kind: ToolKind) -> Option<&str> {
         let raw = match kind {
-            ToolKind::Ffmpeg => &self.config_state.config.ffmpeg,
             ToolKind::Calibre => &self.config_state.config.calibre,
         };
         let trimmed = raw.trim();
@@ -2135,18 +2131,13 @@ impl GuiApp {
         }
     }
 
-    /// Set or clear a tool path override: writes `cfg.ffmpeg` / `cfg.calibre`,
-    /// persists the config, re-probes tools (which updates `tool_env` + the
-    /// engine) and refreshes the env modal. Empty path = auto-detect.
+    /// Set or clear the Calibre path override: writes `cfg.calibre`, persists
+    /// the config, re-probes tools (which updates `tool_env` + the engine) and
+    /// refreshes the env modal. Empty path = auto-detect.
     /// Returns true when the config value changed.
     pub fn set_tool_override(&mut self, kind: ToolKind, path: Option<&str>) -> bool {
         let val = path.unwrap_or("").trim().to_owned();
         let changed = match kind {
-            ToolKind::Ffmpeg => {
-                let changed = self.config_state.config.ffmpeg != val;
-                self.config_state.config.ffmpeg = val.clone();
-                changed
-            }
             ToolKind::Calibre => {
                 let changed = self.config_state.config.calibre != val;
                 self.config_state.config.calibre = val.clone();

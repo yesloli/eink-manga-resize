@@ -50,7 +50,6 @@ fn repo_root() -> PathBuf {
 
 fn fixture_tools() -> ToolEnv {
     ToolEnv {
-        ffmpeg: "C:\\fixtures\\ffmpeg.exe".to_owned(),
         calibre: "C:\\fixtures\\ebook-convert.exe".to_owned(),
         pdf: true,
         pdfium: None,
@@ -380,19 +379,12 @@ fn window_chrome_sync_is_safe_without_a_real_window_and_logs_once() {
 fn env_modal_tool_overrides_persist_to_config_and_redetect() {
     let td = TempDir::new("tools");
     let (mut app, ctx, fake, _opened) = new_app(&td, r#"{"module":"comic"}"#);
-    type Probe = Arc<Mutex<Vec<(String, String)>>>;
+    type Probe = Arc<Mutex<Vec<String>>>;
     let probes: Probe = Arc::new(Mutex::new(Vec::new()));
     let p2 = probes.clone();
     app = app.with_redetect(Arc::new(move |cfg| {
-        p2.lock()
-            .unwrap()
-            .push((cfg.ffmpeg.clone(), cfg.calibre.clone()));
+        p2.lock().unwrap().push(cfg.calibre.clone());
         ToolEnv {
-            ffmpeg: if cfg.ffmpeg.is_empty() {
-                "C:\\auto\\ffmpeg.exe".to_owned()
-            } else {
-                cfg.ffmpeg.clone()
-            },
             calibre: if cfg.calibre.is_empty() {
                 "C:\\auto\\ebook-convert.exe".to_owned()
             } else {
@@ -404,71 +396,44 @@ fn env_modal_tool_overrides_persist_to_config_and_redetect() {
     }));
     frame(&mut app, &ctx);
 
-    // Open env modal: rows have per-tool pick buttons, PDF does not, no clear
-    // buttons while both overrides are unset.
+    // v2.2: env modal lists Calibre + PDF only (ffmpeg removed); Calibre has a
+    // pick button, PDF does not, no clear button while the override is unset.
     let env_btn = hit_center(&app, "btn.env");
     click(&mut app, &ctx, env_btn);
     frame(&mut app, &ctx);
-    assert!(app.hits.contains("env.pick.ffmpeg"));
     assert!(app.hits.contains("env.pick.calibre"));
     assert!(!app.hits.contains("env.pick.pdf"));
-    assert!(!app.hits.contains("env.auto.ffmpeg"));
     assert!(!app.hits.contains("env.auto.calibre"));
+    assert!(!app.hits.contains("env.pick.ffmpeg"));
+    assert!(!app.hits.contains("env.auto.ffmpeg"));
     // The extra row buttons sit inside the modal card reported in layout.
     let rep = app.layout.clone().unwrap();
     let modal_rect = rep.modal.expect("modal rect").to_rect();
-    for id in ["env.pick.ffmpeg", "env.pick.calibre"] {
-        let r = app.hits.rect(id).unwrap();
-        assert!(modal_rect.contains_rect(r), "{id} outside modal: {r:?}");
-    }
+    let r = app.hits.rect("env.pick.calibre").unwrap();
+    assert!(
+        modal_rect.contains_rect(r),
+        "env.pick.calibre outside modal: {r:?}"
+    );
 
     // Cancel picker -> no config change, no redetect.
     let probes_before = probes.lock().unwrap().len();
     fake.push_executable(None);
-    let pick = hit_center(&app, "env.pick.ffmpeg");
+    let pick = hit_center(&app, "env.pick.calibre");
     click(&mut app, &ctx, pick);
     frame(&mut app, &ctx);
-    assert_eq!(app.config_state.config.ffmpeg, "");
+    assert_eq!(app.config_state.config.calibre, "");
     assert_eq!(probes.lock().unwrap().len(), probes_before);
     assert!(fake.calls().iter().any(|c| matches!(
         c,
-        DialogCall::PickExecutable(_, title) if title == "选择 ffmpeg 可执行文件"
+        DialogCall::PickExecutable(_, title) if title == "选择 Calibre 的 ebook-convert.exe"
     )));
 
-    // Pick ffmpeg -> config written + saved + redetect reads the new override;
+    // Pick Calibre -> config written + saved + redetect reads the new override;
     // env modal reopens with the new path and a clear button.
-    let ff = td.path().join("tools").join("ffmpeg.exe");
-    fake.push_executable(Some(ff.clone()));
-    let pick = hit_center(&app, "env.pick.ffmpeg");
-    click(&mut app, &ctx, pick);
-    frame(&mut app, &ctx);
-    let ff_str = ff.to_string_lossy().into_owned();
-    assert_eq!(app.config_state.config.ffmpeg, ff_str);
-    assert_eq!(saved_cfg(&td)["ffmpeg"], ff_str);
-    assert_eq!(app.tool_env.ffmpeg, ff_str);
-    assert_eq!(
-        probes.lock().unwrap().last().cloned(),
-        Some((ff_str.clone(), String::new()))
-    );
-    let modal = app.modal.clone().expect("env modal reopened after pick");
-    assert_eq!(modal.kind, mrz_gui::app::ModalKind::Env);
-    assert_eq!(modal.env_rows[0].path, ff_str);
-    assert!(app.hits.contains("env.auto.ffmpeg"));
-    assert!(!app.hits.contains("env.auto.calibre"));
-    assert!(app
-        .toasts
-        .iter()
-        .any(|t| t.level == "info" && t.message == "已更新 ffmpeg 路径"));
-    assert!(app
-        .logs
-        .iter()
-        .any(|l| l.level == "info" && l.msg == format!("已设置 ffmpeg 路径：{ff_str}")));
-
-    // Pick Calibre through row 1 -> second override saved; dialog title.
     let cal = td.path().join("tools").join("ebook-convert.exe");
     fake.push_executable(Some(cal.clone()));
-    let pick_cal = hit_center(&app, "env.pick.calibre");
-    click(&mut app, &ctx, pick_cal);
+    let pick = hit_center(&app, "env.pick.calibre");
+    click(&mut app, &ctx, pick);
     frame(&mut app, &ctx);
     let cal_str = cal.to_string_lossy().into_owned();
     assert_eq!(app.config_state.config.calibre, cal_str);
@@ -476,13 +441,20 @@ fn env_modal_tool_overrides_persist_to_config_and_redetect() {
     assert_eq!(app.tool_env.calibre, cal_str);
     assert_eq!(
         probes.lock().unwrap().last().cloned(),
-        Some((ff_str.clone(), cal_str.clone()))
+        Some(cal_str.clone())
     );
-    assert!(fake.calls().iter().any(|c| matches!(
-        c,
-        DialogCall::PickExecutable(_, title) if title == "选择 Calibre 的 ebook-convert.exe"
-    )));
+    let modal = app.modal.clone().expect("env modal reopened after pick");
+    assert_eq!(modal.kind, mrz_gui::app::ModalKind::Env);
+    assert_eq!(modal.env_rows[0].path, cal_str);
     assert!(app.hits.contains("env.auto.calibre"));
+    assert!(app
+        .toasts
+        .iter()
+        .any(|t| t.level == "info" && t.message == "已更新 Calibre 路径"));
+    assert!(app
+        .logs
+        .iter()
+        .any(|l| l.level == "info" && l.msg == format!("已设置 Calibre 路径：{cal_str}")));
 
     // Click 自动 on the Calibre row -> override cleared, auto-probe result
     // back in tool_env, row path reverts, clear button disappears.
@@ -493,12 +465,8 @@ fn env_modal_tool_overrides_persist_to_config_and_redetect() {
     assert_eq!(saved_cfg(&td)["calibre"], "");
     assert_eq!(app.tool_env.calibre, "C:\\auto\\ebook-convert.exe");
     let modal = app.modal.clone().expect("env modal still open");
-    assert_eq!(modal.env_rows[1].path, "C:\\auto\\ebook-convert.exe");
+    assert_eq!(modal.env_rows[0].path, "C:\\auto\\ebook-convert.exe");
     assert!(!app.hits.contains("env.auto.calibre"));
-    assert!(
-        app.hits.contains("env.auto.ffmpeg"),
-        "ffmpeg override remains"
-    );
     assert!(app
         .toasts
         .iter()
@@ -508,16 +476,15 @@ fn env_modal_tool_overrides_persist_to_config_and_redetect() {
     // path clears; unchanged value returns false and skips probe/toast.
     assert!(!app.set_tool_override(ToolKind::Calibre, None));
     let probes_now = probes.lock().unwrap().len();
-    assert!(!app.set_tool_override(ToolKind::Ffmpeg, Some(&ff_str)));
-    assert_eq!(probes.lock().unwrap().len(), probes_now);
-    assert!(app.set_tool_override(ToolKind::Ffmpeg, None));
-    assert_eq!(app.config_state.config.ffmpeg, "");
-    assert_eq!(app.tool_env.ffmpeg, "C:\\auto\\ffmpeg.exe");
-    assert_eq!(saved_cfg(&td)["ffmpeg"], "");
-    assert_eq!(app.tool_override(ToolKind::Ffmpeg), None);
+    assert!(app.set_tool_override(ToolKind::Calibre, Some(&cal_str)));
+    assert_eq!(probes.lock().unwrap().len(), probes_now + 1);
+    assert!(app.set_tool_override(ToolKind::Calibre, None));
+    assert_eq!(app.config_state.config.calibre, "");
+    assert_eq!(app.tool_env.calibre, "C:\\auto\\ebook-convert.exe");
+    assert_eq!(saved_cfg(&td)["calibre"], "");
+    assert_eq!(app.tool_override(ToolKind::Calibre), None);
 
-    // Close the modal with Esc, reopen clean: no custom overrides -> no
-    // 自动 buttons.
+    // Close the modal with Esc, reopen clean: no override -> no 自动 button.
     press_key(&mut app, &ctx, Key::Escape);
     frame(&mut app, &ctx);
     assert!(app.modal.is_none());
@@ -525,7 +492,6 @@ fn env_modal_tool_overrides_persist_to_config_and_redetect() {
     click(&mut app, &ctx, env_btn);
     frame(&mut app, &ctx);
     assert!(app.modal.is_some());
-    assert!(!app.hits.contains("env.auto.ffmpeg"));
     assert!(!app.hits.contains("env.auto.calibre"));
 }
 

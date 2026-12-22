@@ -19,6 +19,7 @@ zip.workspace = true
 roxmltree.workspace = true
 image.workspace = true
 image-webp.workspace = true
+jpeg-encoder.workspace = true
 fast_image_resize.workspace = true
 rayon.workspace = true
 regex.workspace = true

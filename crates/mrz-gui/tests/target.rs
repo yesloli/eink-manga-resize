@@ -47,7 +47,6 @@ fn repo_root() -> PathBuf {
 
 fn fixture_tools() -> ToolEnv {
     ToolEnv {
-        ffmpeg: "C:\\fixtures\\ffmpeg.exe".to_owned(),
         calibre: "C:\\fixtures\\ebook-convert.exe".to_owned(),
         pdf: true,
         pdfium: None,

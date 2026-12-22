@@ -14,8 +14,8 @@
 //! - Errors: corrupt/not-zip archives report Python's `"File is not a zip file"`
 //!   (matching the fixture manifest), missing images `"包内没有图片"`, etc.
 //!
-//! `scan_paths` parallelises through an explicit rayon pool capped at 2 threads
-//! (resource limit in the plan; never the global rayon pool default).
+//! `scan_paths` parallelises through an explicit rayon pool capped at 16 threads
+//! (callers pass the user-selected worker tier; never the global rayon pool).
 
 use std::fs::{self, File};
 use std::io::{self, Read, Seek, SeekFrom};
@@ -431,7 +431,7 @@ pub fn scan(path: &Path, target: Option<&Target>) -> ScanInfo {
 /// Result order matches `paths`. Falls back to sequential if the pool cannot be
 /// built (never panics).
 pub fn scan_paths(paths: &[PathBuf], target: Option<&Target>, threads: usize) -> Vec<ScanInfo> {
-    let n = threads.clamp(1, 2);
+    let n = threads.clamp(1, 16);
     if n <= 1 || paths.len() <= 1 {
         return paths.iter().map(|p| scan(p, target)).collect();
     }

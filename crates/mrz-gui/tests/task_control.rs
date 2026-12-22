@@ -49,7 +49,6 @@ fn repo_root() -> PathBuf {
 
 fn fixture_tools() -> ToolEnv {
     ToolEnv {
-        ffmpeg: "C:\\fixtures\\ffmpeg.exe".to_owned(),
         calibre: "C:\\fixtures\\ebook-convert.exe".to_owned(),
         pdf: true,
         pdfium: None,
@@ -718,7 +717,7 @@ fn calibre_gate_modal_cancel_download_and_skip_paths() {
         &td,
         r#"{"module":"comic","mode":"manual","width":600,"height":800}"#,
     );
-    app.engine.set_resolved_tools(None, None);
+    app.engine.set_resolved_calibre(None);
     app.tool_env.calibre.clear();
     let mobi = copy_fixture_as(&td, "kf8/sample.mobi", "sample.mobi");
     app.toasts.clear();
@@ -829,7 +828,6 @@ fn env_modal_rows_redetect_and_calibre_download_links() {
     let td = TempDir::new("env");
     let (mut app, ctx, _fake, opened) = new_app(&td, r#"{"module":"comic"}"#);
     let missing = ToolEnv {
-        ffmpeg: String::new(),
         calibre: String::new(),
         pdf: false,
         pdfium: None,
@@ -845,15 +843,10 @@ fn env_modal_rows_redetect_and_calibre_download_links() {
     let modal = app.modal.clone().expect("env modal");
     assert_eq!(modal.kind, ModalKind::Env);
     assert_eq!(modal.title, "外部工具");
-    assert!(modal.body[0].contains("ffmpeg 与 Calibre 为可选组件"));
+    assert!(modal.body[0].contains("Calibre 与 PDF 组件为可选组件"));
     assert_eq!(
         modal.env_rows,
         vec![
-            EnvRow {
-                name: "ffmpeg".to_owned(),
-                ok: true,
-                path: "C:\\fixtures\\ffmpeg.exe".to_owned(),
-            },
             EnvRow {
                 name: "Calibre".to_owned(),
                 ok: true,
@@ -907,11 +900,6 @@ fn env_modal_rows_redetect_and_calibre_download_links() {
         modal.env_rows,
         vec![
             EnvRow {
-                name: "ffmpeg".to_owned(),
-                ok: false,
-                path: "未找到 · 自动退回 Pillow 缩放".to_owned(),
-            },
-            EnvRow {
                 name: "Calibre".to_owned(),
                 ok: false,
                 path: "未找到 · MOBI / AZW3 无法处理".to_owned(),
@@ -928,10 +916,6 @@ fn env_modal_rows_redetect_and_calibre_download_links() {
         .toasts
         .iter()
         .any(|t| t.message == "已重新检测外部工具" && t.level == "info"));
-    assert!(app
-        .logs
-        .iter()
-        .any(|l| l.level == "warn" && l.msg == "未找到 ffmpeg，将退化为内置缩放（速度略慢）。"));
     assert!(app.logs.iter().any(|l| l.level == "warn"
         && l.msg == "未找到 Calibre：MOBI / AZW3 无法处理，加入这类文件时会提示。"));
     assert!(app
@@ -976,7 +960,7 @@ fn add_paths_toasts_for_hint_no_new_files_and_missing_calibre_once() {
         &td,
         r#"{"module":"comic","scan_subdirs":false,"mode":"manual","width":600,"height":800}"#,
     );
-    app.engine.set_resolved_tools(None, None);
+    app.engine.set_resolved_calibre(None);
     frame(&mut app, &ctx);
 
     // Folder with only a nested book: no top-level book -> subdir hint toast.
@@ -1062,4 +1046,56 @@ fn add_paths_toasts_for_hint_no_new_files_and_missing_calibre_once() {
         .iter()
         .any(|t| t.level == "warn" && t.message == "正在处理，等当前任务结束再添加"));
     app3.wait_idle();
+}
+
+#[test]
+fn workers_selector_updates_config_engine_and_persists() {
+    let td = TempDir::new("workers");
+    let (mut app, ctx, _fake, _opened) = new_app(&td, r#"{"module":"comic"}"#);
+    frame(&mut app, &ctx);
+    // Default tier 8; all five tiers have hit targets in the output card header
+    // (v2.2: inline selector, no extra inspector height).
+    assert_eq!(app.config_state.config.workers, 8);
+    assert_eq!(app.engine.config().workers, 8);
+    for tier in ["1", "2", "4", "8", "16"] {
+        assert!(
+            app.hits.contains(&format!("workers.{tier}")),
+            "workers.{tier} hit missing"
+        );
+    }
+    assert!(app.hits.contains("workers.label"));
+
+    // Pick 4 -> config + saved JSON + engine updated.
+    let hit = hit_center(&app, "workers.4");
+    click(&mut app, &ctx, hit);
+    frame(&mut app, &ctx);
+    assert_eq!(app.config_state.config.workers, 4);
+    assert_eq!(saved_cfg(&td)["workers"], 4);
+    assert_eq!(app.engine.config().workers, 4);
+
+    // Pick 16, then 2.
+    let hit = hit_center(&app, "workers.16");
+    click(&mut app, &ctx, hit);
+    frame(&mut app, &ctx);
+    assert_eq!(app.config_state.config.workers, 16);
+    assert_eq!(app.engine.config().workers, 16);
+    let hit = hit_center(&app, "workers.2");
+    click(&mut app, &ctx, hit);
+    frame(&mut app, &ctx);
+    assert_eq!(app.config_state.config.workers, 2);
+    assert_eq!(saved_cfg(&td)["workers"], 2);
+
+    // Invalid / unchanged values are ignored.
+    assert!(!app.set_workers(3));
+    assert_eq!(app.config_state.config.workers, 2);
+    assert!(!app.set_workers(2));
+    assert!(app.set_workers(8));
+    assert_eq!(app.engine.config().workers, 8);
+
+    // Selector is visible in novel mode too.
+    app.set_module("novel");
+    frame(&mut app, &ctx);
+    frame(&mut app, &ctx);
+    assert!(app.hits.contains("workers.8"));
+    assert!(app.hits.contains("workers.16"));
 }

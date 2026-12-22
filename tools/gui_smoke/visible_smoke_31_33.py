@@ -28,6 +28,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 from pathlib import Path
 
 from PIL import ImageGrab
@@ -438,14 +439,48 @@ mobi_book = wcopy("kf8/sample.mobi", "mobi_books/sample.mobi")
 shot_ok = wcopy("calib/shot_ok_1072x1448.png", "shots/shot_ok.png")
 shot_blank = wcopy("calib/shot_blank_1000x1400.png", "shots/shot_blank.png")
 
-FFMPEG_REAL = os.environ.get("MRZ_FFMPEG") or shutil.which("ffmpeg") or r"C://ffmpeg//ffmpeg.exe"
+def build_big_epub(dst, n_pages):
+    """Deterministic heavy gallery EPUB (v2.2 fast encoder needs a many-image
+    book so the stop-button smoke window stays observable)."""
+    z0 = zipfile.ZipFile(os.path.join(ROOT, "fixtures", "epubs", "ep03_gallery_min_side.epub"))
+    imgs = [z0.read(f"OEBPS/Images/g{i}.png") for i in range(1, 6)]
+    with zipfile.ZipFile(dst, "w") as z:
+        zi = zipfile.ZipInfo("mimetype")
+        zi.compress_type = zipfile.ZIP_STORED
+        z.writestr(zi, "application/epub+zip")
+        z.writestr("META-INF/container.xml", z0.read("META-INF/container.xml"))
+        items = "".join(
+            f'<item id="img{i}" href="Images/g{i + 1:03d}.png" media-type="image/png"/>' for i in range(n_pages)
+        )
+        body = "".join(f'<img src="../Images/g{i + 1:03d}.png"/>' for i in range(n_pages))
+        opf = (
+            '<?xml version="1.0" encoding="utf-8"?>\n'
+            '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid">\n'
+            '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Big Synthetic</dc:title></metadata>\n'
+            f'<manifest><item id="pg0" href="Text/gallery.xhtml" media-type="application/xhtml+xml"/>{items}</manifest>\n'
+            '<spine><itemref idref="pg0"/></spine>\n</package>'
+        )
+        z.writestr("OEBPS/content.opf", opf)
+        z.writestr(
+            "OEBPS/Text/gallery.xhtml",
+            '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n'
+            '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>图集页</title></head>\n'
+            f"<body>{body}</body></html>",
+        )
+        for i in range(n_pages):
+            z.writestr(f"OEBPS/Images/g{i + 1:03d}.png", imgs[i % 5])
+
+
+CALIBRE_REAL = os.environ.get("MRZ_CALIBRE") or shutil.which("ebook-convert") or r"C:\Program Files\Calibre2\ebook-convert.exe"
+heavy_book = os.path.join(work, "heavy_stop.epub")
+build_big_epub(heavy_book, 200)
 CALIB_SAVE_BASE = os.path.join(work, "calib_test")
 
 phase1 = Phase("p1")
 empty_probe = os.path.join(RUN, "empty_probe")
 os.makedirs(empty_probe, exist_ok=True)
 # Phase 2 runs with MRZ_PROBE_ROOT pointing at an empty sandbox so tool
-# detection finds neither ffmpeg nor Calibre (diagnostic hook, real machine
+# detection finds neither Calibre nor PDFium (diagnostic hook, real machine
 # untouched) -> exercises the CLI path load + missing-Calibre gate flow.
 phase2 = Phase("p2", args=[mobi_book], extra_env={"MRZ_PROBE_ROOT": empty_probe})
 rc1 = None
@@ -673,9 +708,10 @@ try:
     check("p1_clear_ok_toast", any(t["message"] == "列表已清空" and t["level"] == "info" for t in st["toasts"]), [t["message"] for t in st["toasts"]])
     check("p1_clear_disk_intact", all(os.path.isfile(p) for p in comic_copies + [folder_book]))
 
-    # re-add 4 copies for inplace / stop
-    ctrl_o_add(phase1, comic_copies)
-    st = phase1.wait(lambda s: len(s["files"]) == 4 and not s["scanning"] and len(s["infos"]) == 4, 20, "re-added 4 copies")
+    # re-add 4 copies + a 200-page synthetic gallery for inplace / stop
+    # (v2.2 encoder is fast, so the stop window needs a heavier book)
+    ctrl_o_add(phase1, comic_copies + [heavy_book])
+    st = phase1.wait(lambda s: len(s["files"]) == 5 and not s["scanning"] and len(s["infos"]) == 5, 20, "re-added 4 copies + heavy")
     time.sleep(0.3)
 
     # ---- T5 output modes + inplace confirm + run progress + stop ----
@@ -715,7 +751,7 @@ try:
           or any("已停止。" in l["msg"] for l in st["logs"]),
           ([t["message"] for t in st["toasts"]], [l["msg"] for l in st["logs"][-6:]]))
     check("p1_stop_btn_hidden", wlib.hit(st, "btn.stop") is None)
-    check("p1_inplace_source_files_still_exist", all(os.path.isfile(p) for p in comic_copies))
+    check("p1_inplace_source_files_still_exist", all(os.path.isfile(p) for p in comic_copies + [heavy_book]))
 
     # back to same mode
     phase1.click_hit("out.mode.same", settle=0.3)
@@ -736,7 +772,9 @@ try:
     wait_dialog_gone(dlg, timeout=5.0)
     phase1.wait(lambda s: len(s["files"]) == 1 and not s["scanning"] and len(s["infos"]) == 1, 12, "done_book scanned")
     phase1.click_hit("btn.apply", settle=0.3)
-    st = phase1.wait(lambda s: s["busy"] and s["phase"] == "run", 5, "same apply running")
+    # v2.2 fast encoder: tiny book may finish before the first poll.
+    st = phase1.wait(lambda s: (s["busy"] and s["phase"] == "run")
+                     or (not s["busy"] and s["last_done"] is not None and s["last_done"]["done"] >= 1), 5, "same apply started or done")
     st = phase1.wait(lambda s: not s["busy"] and s["last_done"] and s["last_done"]["done"] >= 1 and wlib.hit(s, "btn.open_out"), 90, "same apply done")
     time.sleep(0.4)
     phase1.shot("16-done-footer-toast.png")
@@ -755,35 +793,35 @@ try:
     time.sleep(0.35)
     phase1.shot("17-env-modal.png")
     check("p1_env_ctrl_comma_shortcut", st["modal"]["title"] == "外部工具", st["modal"]["title"])
-    check("p1_env_row_buttons", wlib.hit(st, "env.pick.ffmpeg") is not None and wlib.hit(st, "env.pick.calibre") is not None and wlib.hit(st, "env.pick.pdf") is None)
-    # pick ffmpeg (real exe dialog)
-    phase1.click_hit("env.pick.ffmpeg", settle=0.3)
+    check("p1_env_row_buttons", wlib.hit(st, "env.pick.calibre") is not None and wlib.hit(st, "env.pick.pdf") is None and wlib.hit(st, "env.pick.ffmpeg") is None)
+    # pick Calibre (real exe dialog; ffmpeg removed in v2.2)
+    phase1.click_hit("env.pick.calibre", settle=0.3)
     dlg = wait_dialog(phase1)
     time.sleep(0.55)
-    fill_dialog_text(dlg, FFMPEG_REAL, enter=True)
+    fill_dialog_text(dlg, CALIBRE_REAL, enter=True)
     wait_dialog_gone(dlg, timeout=5.0)
-    st = phase1.wait(lambda s: os.path.normcase(os.path.normpath(s["config"].get("ffmpeg", "") or ".")) == os.path.normcase(os.path.normpath(FFMPEG_REAL))
-                     and (s.get("modal") or {}).get("kind") == "env" and wlib.hit(s, "env.auto.ffmpeg") is not None, 6, "ffmpeg override written")
+    st = phase1.wait(lambda s: os.path.normcase(os.path.normpath(s["config"].get("calibre", "") or ".")) == os.path.normcase(os.path.normpath(CALIBRE_REAL))
+                     and (s.get("modal") or {}).get("kind") == "env" and wlib.hit(s, "env.auto.calibre") is not None, 6, "calibre override written")
     time.sleep(0.35)
-    phase1.shot("18-env-ffmpeg-set.png")
-    check("p1_tool_pick_writes_cfg", st["config"]["ffmpeg"] == FFMPEG_REAL, st["config"]["ffmpeg"])
-    check("p1_tool_pick_reopens_modal_with_auto", wlib.hit(st, "env.auto.ffmpeg") is not None and wlib.hit(st, "env.auto.calibre") is None)
-    check("p1_tool_pick_toast", any(t["message"] == "已更新 ffmpeg 路径" and t["level"] == "info" for t in st["toasts"]), [t["message"] for t in st["toasts"]])
+    phase1.shot("18-env-calibre-set.png")
+    check("p1_tool_pick_writes_cfg", st["config"]["calibre"] == CALIBRE_REAL, st["config"]["calibre"])
+    check("p1_tool_pick_reopens_modal_with_auto", wlib.hit(st, "env.auto.calibre") is not None)
+    check("p1_tool_pick_toast", any(t["message"] == "已更新 Calibre 路径" and t["level"] == "info" for t in st["toasts"]), [t["message"] for t in st["toasts"]])
     with open(CFG, "r", encoding="utf-8") as f:
         disk_cfg = json.load(f)
-    check("p1_tool_pick_persisted_config_json", disk_cfg.get("ffmpeg") == FFMPEG_REAL, disk_cfg.get("ffmpeg"))
-    check("p1_tool_row_shows_path", st["modal"]["env_rows"][0]["path"] == FFMPEG_REAL, st["modal"]["env_rows"][0])
+    check("p1_tool_pick_persisted_config_json", disk_cfg.get("calibre") == CALIBRE_REAL, disk_cfg.get("calibre"))
+    check("p1_tool_row_shows_path", st["modal"]["env_rows"][0]["path"] == CALIBRE_REAL, st["modal"]["env_rows"][0])
     # clear override with 自动
-    phase1.click_hit("env.auto.ffmpeg", settle=0.35)
-    st = phase1.wait(lambda s: (s["config"].get("ffmpeg") or "") == "" and (s.get("modal") or {}).get("kind") == "env"
-                     and wlib.hit(s, "env.auto.ffmpeg") is None, 5, "ffmpeg override cleared")
+    phase1.click_hit("env.auto.calibre", settle=0.35)
+    st = phase1.wait(lambda s: (s["config"].get("calibre") or "") == "" and (s.get("modal") or {}).get("kind") == "env"
+                     and wlib.hit(s, "env.auto.calibre") is None, 5, "calibre override cleared")
     time.sleep(0.3)
-    phase1.shot("19-env-ffmpeg-auto.png")
-    check("p1_tool_auto_clears", wlib.hit(st, "env.auto.ffmpeg") is None and (s_cfg_ff := st["config"]["ffmpeg"]) == "", s_cfg_ff)
-    check("p1_tool_auto_toast", any(t["message"] == "已恢复 ffmpeg 自动检测" for t in st["toasts"]), [t["message"] for t in st["toasts"]])
+    phase1.shot("19-env-calibre-auto.png")
+    check("p1_tool_auto_clears", wlib.hit(st, "env.auto.calibre") is None and (s_cfg_cal := st["config"]["calibre"]) == "", s_cfg_cal)
+    check("p1_tool_auto_toast", any(t["message"] == "已恢复 Calibre 自动检测" for t in st["toasts"]), [t["message"] for t in st["toasts"]])
     with open(CFG, "r", encoding="utf-8") as f:
         disk_cfg = json.load(f)
-    check("p1_tool_auto_persisted", (disk_cfg.get("ffmpeg") or "") == "", disk_cfg.get("ffmpeg"))
+    check("p1_tool_auto_persisted", (disk_cfg.get("calibre") or "") == "", disk_cfg.get("calibre"))
     # redetect action reopens modal + toast
     phase1.click_hit("modal.action.1", settle=0.35)
     st = phase1.wait(lambda s: (s.get("modal") or {}).get("kind") == "env" and any(t["message"] == "已重新检测外部工具" for t in s["toasts"]), 5, "redetect reopened modal")
@@ -814,7 +852,8 @@ try:
     # Ctrl+Enter real apply
     ensure_focus(phase1)
     wlib.key_ctrl(0x0D)
-    st = phase1.wait(lambda s: s["busy"] and s["phase"] == "run", 5, "ctrl+enter running")
+    st = phase1.wait(lambda s: (s["busy"] and s["phase"] == "run")
+                     or (not s["busy"] and s["last_done"] is not None and s["last_apply"] is True and s["last_done"]["done"] >= 1), 5, "ctrl+enter started or done")
     st = phase1.wait(lambda s: not s["busy"] and s["last_done"] is not None and s["last_apply"] is True and s["last_done"]["done"] >= 1, 90, "ctrl+enter done")
     time.sleep(0.3)
     # d1 already has its output file: overwrite on -> both processed, off -> d1 skipped.
@@ -879,7 +918,7 @@ try:
     time.sleep(0.3)
     phase2.shot("22-env-missing-calibre.png")
     rows = st["modal"]["env_rows"]
-    check("p2_env_calibre_missing_row", rows[1]["ok"] is False and rows[1]["path"] == "未找到 · MOBI / AZW3 无法处理", rows[1])
+    check("p2_env_calibre_missing_row", rows[0]["ok"] is False and rows[0]["path"] == "未找到 · MOBI / AZW3 无法处理", rows[0])
     check("p2_env_download_action_present", [a["label"] for a in st["modal"]["actions"]] == ["关闭", "重新检测", "打开 Calibre 下载页"], st["modal"]["actions"])
     phase2.click_hit("modal.action.0", settle=0.3)
     phase2.wait(lambda s: s["modal"] is None, 4, "env modal closed")

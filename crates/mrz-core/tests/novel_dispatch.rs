@@ -47,7 +47,6 @@ fn target() -> NovelTarget {
 fn options() -> Options {
     let mut o = Options::new("spline", 2);
     o.workers = 2;
-    o.ffmpeg = None;
     o.calibre = None;
     o
 }

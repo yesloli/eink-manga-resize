@@ -1,62 +1,48 @@
-//! Image resize / encode backend (node 7), mirroring `MangaResize/resize_core.py`.
+//! Image resize / encode backend (node 7), native-only since v2.2.
 //!
-//! Two backends, same dispatch as Python `resize_image`:
-//! 1. external `ffmpeg` (`resize_with_ffmpeg`): exact same arguments as Python
-//!    (`transpose=1/2`, `scale=tw:th:flags=<filter>`, codec options for
-//!    PNG/WEBP/GIF/JPEG), so for the same ffmpeg build the output bytes match.
-//! 2. native fallback (`resize_with_image`, mirrors `resize_with_pillow`):
-//!    decode via the `image` crate, rotate (before resize), Lanczos3 resize,
-//!    then PNG (lossless) / WEBP (lossy q=92) / JPEG (`pillow_quality`).
+//! The external `ffmpeg` backend was removed (2026-12-22): the built-in
+//! encoder now matches Pillow fidelity/size and is faster, so every image is
+//! processed in-process without spawning external tools.
 //!
-//! `quality` semantics follow Python `Options.quality` (ffmpeg `-q:v` 1..8);
-//! the native JPEG path maps it through `PILLOW_QUALITY`.
+//! Pipeline: decode via the `image` crate, rotate (before resize), Lanczos3
+//! resize via `fast_image_resize` (SIMD), then PNG (lossless) / WEBP (lossy
+//! q=92) / JPEG (`jpeg-encoder`, baseline 4:2:0, libjpeg-style Average chroma
+//! subsampling, standard IJG quality tables = `PILLOW_QUALITY`).
 //!
-//! Native JPEG quality uses a recalibrated table (`NATIVE_JPEG_QUALITY`) rather
-//! than raw Pillow quality numbers: the `image` crate encoder (baseline 4:2:2)
-//! differs from Pillow's (optimize + progressive + 4:2:0). The table is tuned
-//! on real light-novel/manga illustrations so each tier matches both the Pillow
-//! file size (±4%) and fidelity (PSNR within ~1 dB) at the same nominal tier
-//! (2026-12-22 re-calibration; previous noise-only table gave ~0.6x size and
-//! ~6 dB lower fidelity on real color illustrations).
+//! Native JPEG quality uses the same numbers as Pillow (`PILLOW_QUALITY`):
+//! `jpeg-encoder` emits standard IJG quantization tables and 4:2:0 chroma, so
+//! every tier matches Pillow q on real illustrations (~within noise of size
+//! and PSNR/SSIM); `NATIVE_JPEG_QUALITY` is kept as an alias for callers/tests.
 //! - WEBP encoder is pure-Rust image-webp lossy (no libwebp C dependency);
 //!   sizes differ from libwebp (~1.8x on noise) but remain valid WebP.
-//! - GIF/BMP sources follow Pillow's fallback branch: native output is JPEG
-//!   (ffmpeg path keeps GIF/whatever `fmt` was passed).
+//! - GIF/BMP sources follow Pillow's fallback branch: native output is JPEG.
 
 use std::fmt;
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
-use image::codecs::jpeg::JpegEncoder;
 use image::codecs::png::{
     CompressionType as PngCompression, FilterType as PngFilterType, PngEncoder,
 };
 use image::imageops::FilterType as ResizeFilter;
 use image::{DynamicImage, ExtendedColorType, ImageEncoder, ImageReader, RgbaImage};
+use jpeg_encoder::{
+    ChromaSubsamplingMethod, ColorType as JpegColorType, Encoder as JpegEncoder, SamplingFactor,
+};
 
 use crate::comic::Options;
 use crate::image_probe::image_format_file;
 
 /// Python `resize_core.PILLOW_QUALITY`: Options.quality (ffmpeg -q:v 1..8) -> Pillow JPEG quality.
 pub const PILLOW_QUALITY: [u8; 8] = [96, 92, 88, 84, 80, 75, 70, 65];
-/// Recalibrated JPEG encoder quality for the native `image` backend.
+/// JPEG encoder quality for the native backend: identical to Pillow's table.
 ///
-/// The `image` crate encoder (baseline 4:2:2, no optimize/progressive) differs
-/// from Pillow (optimize + progressive + 4:2:0). These values were measured on
-/// 8 real illustration crops (1066–1440 × 985–1920) so that each tier matches
-/// Pillow's file size and fidelity at the same nominal tier; see
-/// `mrz-quality-compare/tune/tune_eval.py` (2026-12-22).
-///   tier  Pillow q   Rust q   mean size ratio   mean dPSNR
-///   1     96         94       1.035             +0.57 dB
-///   2     92         88       1.030             -0.07 dB
-///   3     88         82       0.993             -0.45 dB
-///   4     84         78       1.033             -0.26 dB
-///   5     80         70       0.993             -0.73 dB
-///   6     75         64       1.013             -0.71 dB
-///   7     70         55       0.988             -1.01 dB
-///   8     65         50       1.023             -0.78 dB
-pub const NATIVE_JPEG_QUALITY: [u8; 8] = [94, 88, 82, 78, 70, 64, 55, 50];
+/// `jpeg-encoder` uses the standard IJG quantization tables and 4:2:0 chroma
+/// subsampling with libjpeg-style Average downsampling, so q92 matches Pillow
+/// q92 on real illustrations (tune refs: PSNR 43.24 / SSIM 0.99130, sizes
+/// within ~3% of Pillow's optimize+progressive output; see
+/// `mrz-quality-compare` 2026-12-22 v2.2 run).
+pub const NATIVE_JPEG_QUALITY: [u8; 8] = PILLOW_QUALITY;
 /// Fixed WebP quality used by both Python backends (libwebp / Pillow quality=92).
 pub const WEBP_QUALITY: u8 = 92;
 
@@ -68,13 +54,6 @@ pub fn pillow_quality(q: i64) -> u8 {
 /// Rust native-backend JPEG quality for an `Options.quality` tier (1..8).
 pub fn native_jpeg_quality(q: i64) -> u8 {
     NATIVE_JPEG_QUALITY[q.clamp(1, 8) as usize - 1]
-}
-
-/// Which backend actually produced the output.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum BackendUsed {
-    Ffmpeg,
-    Native,
 }
 
 /// Readable errors; never panics on bad input.
@@ -92,9 +71,6 @@ pub enum ImageError {
         path: PathBuf,
         message: String,
     },
-    Ffmpeg {
-        message: String,
-    },
 }
 
 impl fmt::Display for ImageError {
@@ -107,7 +83,6 @@ impl fmt::Display for ImageError {
             Self::Encode { path, message } => {
                 write!(f, "图片编码失败（{}）：{message}", path.display())
             }
-            Self::Ffmpeg { message } => write!(f, "ffmpeg 处理失败：{message}"),
         }
     }
 }
@@ -240,11 +215,23 @@ fn encode_to_file(
         }
     } else {
         // JPEG (also the Pillow fallback branch for GIF/BMP sources).
-        let rgb = img.to_rgb8();
-        let mut encoder = JpegEncoder::new_with_quality(&mut buf, quality.clamp(1, 100));
-        encoder
-            .encode(rgb.as_raw(), tw, th, ExtendedColorType::Rgb8)
-            .map_err(|e| encode_error(dst, e))?;
+        // `jpeg-encoder`: baseline, 4:2:0 with Average chroma (libjpeg h2v2),
+        // standard IJG quality tables. Encoding straight from RGBA avoids an
+        // extra RGB copy; the encoder ignores alpha (same as Pillow's RGB path).
+        let mut encoder = JpegEncoder::new(&mut buf, quality.clamp(1, 100));
+        encoder.set_sampling_factor(SamplingFactor::F_2_2);
+        encoder.set_chroma_subsampling_method(ChromaSubsamplingMethod::Average);
+        match img.as_rgba8() {
+            Some(rgba) => encoder
+                .encode(rgba.as_raw(), tw as u16, th as u16, JpegColorType::Rgba)
+                .map_err(|e| encode_error(dst, e))?,
+            None => {
+                let rgb = img.to_rgb8();
+                encoder
+                    .encode(rgb.as_raw(), tw as u16, th as u16, JpegColorType::Rgb)
+                    .map_err(|e| encode_error(dst, e))?;
+            }
+        }
     }
     fs::write(dst, &buf).map_err(|e| ImageError::Io {
         path: dst.to_path_buf(),
@@ -271,134 +258,24 @@ pub fn resize_with_image(
     encode_to_file(&resized, tw, th, dst, fmt, quality, has_alpha)
 }
 
-/// Mirror of `resize_with_ffmpeg` with identical argument order and codec options.
-#[allow(clippy::too_many_arguments)]
-pub fn resize_with_ffmpeg(
-    ffmpeg: &str,
+/// Native image processing entry point: detect format from the source bytes,
+/// map `Options.quality` (1..8) to the Pillow-matching JPEG table, then
+/// decode -> rotate -> resize -> encode. Since v2.2 there is no external
+/// ffmpeg backend: all images are handled by the built-in encoder.
+pub fn resize_image(
     src: &Path,
     dst: &Path,
     tw: u32,
     th: u32,
     opts: &Options,
-    fmt: &str,
     rot: u8,
 ) -> Result<(), ImageError> {
-    let mut filters: Vec<String> = Vec::new();
-    if rot == 1 {
-        filters.push("transpose=1".to_owned()); // 顺时针 90°
-    } else if rot == 2 {
-        filters.push("transpose=2".to_owned()); // 逆时针 90°
-    }
-    filters.push(format!("scale={}:{}:flags={}", tw, th, opts.filter));
-    let vf = filters.join(",");
-
-    let mut cmd = Command::new(ffmpeg);
-    cmd.args(["-y", "-loglevel", "error", "-i"])
-        .arg(src)
-        .arg("-vf")
-        .arg(&vf)
-        .args(["-frames:v", "1", "-map_metadata", "-1"]);
-    // In-place EPUB jobs write to a sibling `<name>.mrz_tmp`; ffmpeg cannot infer
-    // the container from that suffix, so an explicit muxer (`-f`) is required or
-    // ffmpeg fails with "Unable to choose an output format" and the caller falls
-    // back to the native encoder. Byte-identical to extension-based output.
-    match fmt {
-        "PNG" => {
-            cmd.args([
-                "-c:v",
-                "png",
-                "-compression_level",
-                "6",
-                "-f",
-                "image2",
-                "-update",
-                "1",
-            ]);
-        }
-        "WEBP" => {
-            cmd.args(["-c:v", "libwebp", "-quality", "92", "-f", "webp"]);
-        }
-        "GIF" => {
-            cmd.args(["-c:v", "gif", "-f", "gif"]);
-        }
-        _ => {
-            // ffmpeg mjpeg defaults to qmin=2 which clamps `-q:v 1` back to qscale 2.
-            // For the default tier (quality=2) target fidelity >= Pillow q92: map the
-            // top two tiers to q:v 1 with `-qmin 1` (measured PSNR/SSIM above Pillow
-            // q92, size ~1.27x); tiers >= 3 are unaffected by `-qmin 1`.
-            let q = opts.quality.clamp(1, 8);
-            let av_q = if q <= 2 { 1 } else { q };
-            cmd.args([
-                "-c:v",
-                "mjpeg",
-                "-q:v",
-                &av_q.to_string(),
-                "-qmin",
-                "1",
-                "-pix_fmt",
-                "yuvj420p",
-                "-huffman",
-                "optimal",
-                "-f",
-                "image2",
-                "-update",
-                "1",
-            ]);
-        }
-    }
-    cmd.arg(dst);
-
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        // CREATE_NO_WINDOW: no console flash when launched from a GUI app.
-        cmd.creation_flags(0x0800_0000);
-    }
-
-    let output = cmd.output().map_err(|e| ImageError::Ffmpeg {
-        message: format!("无法启动 ffmpeg（{ffmpeg}）：{e}"),
-    })?;
-    if !output.status.success() {
-        let stderr = String::from_utf8_lossy(&output.stderr);
-        let trimmed = stderr.trim();
-        let message: String = if trimmed.is_empty() {
-            format!("ffmpeg 退出码 {:?}", output.status.code())
-        } else {
-            trimmed.chars().take(300).collect()
-        };
-        return Err(ImageError::Ffmpeg { message });
-    }
-    Ok(())
-}
-
-/// Python `resize_image`: try ffmpeg when configured; on failure remove partial
-/// output and fall back to the native backend. `fmt` is the source image format
-/// (`image_format_file`) or `"JPEG"` when unknown.
-pub fn resize_image(
-    ffmpeg: Option<&str>,
-    src: &Path,
-    dst: &Path,
-    tw: u32,
-    th: u32,
-    opts: &Options,
-    rot: u8,
-) -> Result<BackendUsed, ImageError> {
     let detected = image_format_file(src);
     let fmt = if detected.is_empty() {
         "JPEG"
     } else {
         detected
     };
-    if let Some(ffmpeg) = ffmpeg {
-        if !ffmpeg.is_empty() {
-            match resize_with_ffmpeg(ffmpeg, src, dst, tw, th, opts, fmt, rot) {
-                Ok(()) => return Ok(BackendUsed::Ffmpeg),
-                Err(_) => {
-                    let _ = fs::remove_file(dst);
-                }
-            }
-        }
-    }
     resize_with_image(
         src,
         dst,
@@ -407,8 +284,7 @@ pub fn resize_image(
         fmt,
         native_jpeg_quality(i64::from(opts.quality)),
         rot,
-    )?;
-    Ok(BackendUsed::Native)
+    )
 }
 
 #[cfg(test)]
@@ -488,12 +364,13 @@ mod tests {
 
     #[test]
     fn native_jpeg_quality_tiers_and_clamping() {
-        assert_eq!(NATIVE_JPEG_QUALITY, [94, 88, 82, 78, 70, 64, 55, 50]);
-        assert_eq!(native_jpeg_quality(1), 94);
-        assert_eq!(native_jpeg_quality(2), 88);
-        assert_eq!(native_jpeg_quality(8), 50);
-        assert_eq!(native_jpeg_quality(0), 94);
-        assert_eq!(native_jpeg_quality(9), 50);
+        assert_eq!(NATIVE_JPEG_QUALITY, PILLOW_QUALITY);
+        assert_eq!(NATIVE_JPEG_QUALITY, [96, 92, 88, 84, 80, 75, 70, 65]);
+        assert_eq!(native_jpeg_quality(1), 96);
+        assert_eq!(native_jpeg_quality(2), 92);
+        assert_eq!(native_jpeg_quality(8), 65);
+        assert_eq!(native_jpeg_quality(0), 96);
+        assert_eq!(native_jpeg_quality(9), 65);
         // strictly decreasing as quality tier gets lower
         for i in 1..NATIVE_JPEG_QUALITY.len() {
             assert!(NATIVE_JPEG_QUALITY[i] < NATIVE_JPEG_QUALITY[i - 1]);

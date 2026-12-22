@@ -132,7 +132,6 @@ fn digest_output(path: &Path) -> Result<OutDigests, String> {
 fn options() -> Options {
     let mut opts = Options::new("spline", 2);
     opts.workers = 1;
-    opts.ffmpeg = None;
     opts.calibre = None;
     opts
 }

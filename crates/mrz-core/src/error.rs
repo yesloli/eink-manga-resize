@@ -37,7 +37,7 @@ pub enum ErrorKind {
     Image,
     /// Invalid configuration or output directory settings.
     Config,
-    /// Missing or failing external tool (ffmpeg, Calibre, PDFium library).
+    /// Missing or failing external tool (Calibre, PDFium library).
     Tool,
     /// Unsupported file type / feature.
     Unsupported,
@@ -275,9 +275,6 @@ impl From<ImageError> for MrzError {
             } => Self::new(ErrorKind::Image, message)
                 .with_path(path.clone())
                 .with_detail(detail.clone()),
-            ImageError::Ffmpeg { message: detail } => {
-                Self::new(ErrorKind::Tool, message).with_detail(detail.clone())
-            }
         }
     }
 }
@@ -413,12 +410,6 @@ mod tests {
         }
         .into();
         assert_kind(&e, ErrorKind::Io, "io");
-        let e: MrzError = ImageError::Ffmpeg {
-            message: "退出码 1".to_owned(),
-        }
-        .into();
-        assert_kind(&e, ErrorKind::Tool, "tool");
-        assert_eq!(e.to_string(), "ffmpeg 处理失败：退出码 1");
 
         // ConfigError
         let e: MrzError = ConfigError::Io {

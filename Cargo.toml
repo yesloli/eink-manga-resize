@@ -10,7 +10,7 @@ members = [
 exclude = ["spikes"]
 
 [workspace.package]
-version = "2.1.1"
+version = "2.2.0"
 edition = "2021"
 license = "MIT"
 rust-version = "1.95"
@@ -28,6 +28,9 @@ roxmltree = "=0.21.3"
 # Node 7 image backend: formats only, no rayon (single-threaded; 2-thread budget)
 image = { version = "=0.25.10", default-features = false, features = ["bmp", "gif", "jpeg", "png", "webp"] }
 image-webp = "=0.2.5"
+# v2.2: pure-Rust JPEG encoder (baseline 4:2:0 + Average chroma + IJG tables,
+# optional AVX2) replaces image crate JpegEncoder and the external ffmpeg path.
+jpeg-encoder = { version = "=0.7.1", features = ["simd"] }
 # Node 36/perf: SIMD-accelerated Lanczos3 resampler for the native image backend
 fast_image_resize = "=6.2.0"
 # Node 9 comic scan: parallel scanning uses an explicit 2-thread pool (never global default)

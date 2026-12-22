@@ -8,18 +8,18 @@
 | 项目 | v1.x（Python） | v2.0（Rust） |
 |---|---|---|
 | 程序 | 经典版 Tkinter / Studio（WebView2 + .NET） | `mrz-gui.exe`（原生单文件） |
-| 配置 | `%APPDATA%\MangaResize\config.json` | **同一文件**（24 个键完全兼容） |
+| 配置 | `%APPDATA%\MangaResize\config.json` | **同一文件**（23 个共用键 + Rust 专属 `workers`；旧 `ffmpeg` 键自动忽略） |
 | 自定义机型 | 经典版写入 `custom_devices` | 读取并保留该键（暂未提供编辑界面） |
-| 工具路径 | `ffmpeg` / `calibre` 键 | 同样读取并可在环境面板修改 |
+| 工具路径 | `ffmpeg` / `calibre` 键 | 仅读取 `calibre`（环境面板可修改）；v2.2 起不再使用 `ffmpeg` |
 | 输出规则 | 三模式、`_H高` / `_H屏` 后缀 | 完全一致 |
-| 外部依赖 | Python 打包内置；Studio 需 WebView2 + .NET | 仅系统 DLL；MOBI/AZW3 需 Calibre；ffmpeg 可选 |
+| 外部依赖 | Python 打包内置；Studio 需 WebView2 + .NET | 仅系统 DLL；图像处理全部内置（v2.2 起无 ffmpeg）；MOBI/AZW3 需 Calibre |
 
 ## 2. 并行安装（推荐先这样做）
 
 1. 下载 `eink-manga-resize-v2.0-windows-x64.exe`（或便携 zip），放到任意文件夹，例如
    `%LOCALAPPDATA%\Programs\MangaResizeV2\mrz-gui.exe`。
 2. 双击运行。首次启动会读取现有 `%APPDATA%\MangaResize\config.json`（包含机型、工具路径、自定机型）；
-   环境面板可确认 ffmpeg / Calibre / PDFium 状态，并按需手动指定工具路径。
+   环境面板可确认 Calibre / PDFium 状态，并按需手动指定 Calibre 路径。
 3. 把 v2.0 快捷方式放到桌面或固定到任务栏；**旧版 Studio / 经典版保持原样**。
 4. 两版都可处理同一批书，但建议不要同时处理同一本文件（覆盖输出会互相竞争）。配置写入是「最后写入者生效」，
    改完参数后切回另一版时，注意重新打开或确认当前参数。
@@ -48,8 +48,8 @@
 
 ## 5. 已知限制 / 回退触发条件
 
-- 内置缩放速度：v2.1 起 4 本真实轻小说内置处理 5.5 s（Python 5.18 s，约 1.06×），已接近 Python；ffmpeg 可用时由 ffmpeg 处理，两版图片输出逐字节一致。
-- 内置编码字节与 Pillow 不同：v2.1 JPEG 体积约 1.01×、PSNR −1.2 dB、SSIM −0.003（v2.0 为 0.63× / −6.1 dB）；尺寸、EPUB 结构、文本一致。
+- 内置处理速度：v2.2 起 4 本真实轻小说 2 线程 3.51 s、8 线程 2.18 s（Python 5.18 s）；处理线程可在「输出」卡片选 1/2/4/8/16。
+- 内置编码字节与 Pillow 不同：v2.2 JPEG 体积约 1.078×、PSNR −0.25 dB、SSIM −0.00027；尺寸、EPUB 结构、文本与非图片条目一致。
 - 不内嵌中文字体，依赖系统安装的微软雅黑 / 等线 / 黑体。
 - 未签名，可能有 SmartScreen 提示；无安装器、无自动更新。
 - 未提供自定义机型编辑界面（配置中的既有自定义机型仍被读取）。
@@ -59,7 +59,7 @@
 
 - [ ] 已把 v2.0 的 exe 与旧版分开放置，旧版可随时启动（回退路径验证过）
 - [ ] 已备份 `%APPDATA%\MangaResize\config.json`（例如复制为 `config.json.bak-v14`）
-- [ ] v2.0 启动后环境面板显示 ffmpeg / Calibre（按需）/ PDFium 正常；工具路径与 v1.4 一致
+- [ ] v2.2 启动后环境面板显示 Calibre（按需）/ PDFium 正常
 - [ ] 用 1–2 本真实漫画与轻小说跑「预演扫描」→「开始处理」，确认输出在同目录副本 / 指定目录下正常
 - [ ] 轻小说：标定测试页 / 截图识别或手动版心 已确认；原地覆盖有二次确认
 - [ ] 已确认已知限制（速度、未签名、字体）可接受

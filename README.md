@@ -6,13 +6,13 @@
     <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
     <img alt="rust" src="https://img.shields.io/badge/rust-1.95%2B-orange">
     <img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-lightgrey">
-    <img alt="version" src="https://img.shields.io/badge/version-v2.1.1-blue">
+    <img alt="version" src="https://img.shields.io/badge/version-v2.2.0-blue">
   </p>
 </div>
 
 ![原生界面 · 浅色主题](assets/screenshots/rust-light.png)
 
-> **V2.0 已由 Rust 原生重写**：单文件 EXE（约 27 MB，内嵌 PDFium），原生 egui/eframe 界面，**不再需要 Python、.NET Framework 或 WebView2 Runtime**。
+> **V2.0 已由 Rust 原生重写**：单文件 EXE（约 28 MB，内嵌 PDFium），原生 egui/eframe 界面，**不再需要 Python、.NET Framework 或 WebView2 Runtime**。
 > 与 v1.x 共用配置（`%APPDATA%\MangaResize\config.json`），可与旧版并存；v1.x Python 版源码与下载保留在 `v1.4` tag / Release 与 `v1-legacy` 分支。
 > 并行安装、切换与回退见 [docs/MIGRATION.md](docs/MIGRATION.md)。
 
@@ -48,7 +48,7 @@
 - **轻小说专用标定**：生成 2.5 KB 标定测试页 EPUB，拷进阅读器截图后自动量出屏幕分辨率与版心宽度
 - **文字书保护**：漫画模式下自动识别纯文字书并跳过
 - **输出三模式**：同目录副本（加 `_H高` / `_H屏` 后缀）/ 指定文件夹 / 原地覆盖（二次确认）；覆盖已有输出、包含子目录均有独立开关
-- **参数记忆**：设置保存在 `%APPDATA%\MangaResize\config.json`，与 v1.x 完全共用
+- **参数记忆**：设置保存在 `%APPDATA%\MangaResize\config.json`；与 v1.x 共用 23 个键，Rust 版另加 `workers`（处理线程 1/2/4/8/16，默认 8），旧 `ffmpeg` 键会被忽略
 - **拖拽导入**：拖进窗口、拖到 EXE 图标，或命令行 `mrz-gui.exe 文件…`
 - **快捷键**：`Ctrl+O` 添加文件、`Ctrl+Shift+O` 添加文件夹、`F5` 预演扫描、`Ctrl+Enter` 开始处理、`Ctrl+,` 外部工具
 - **托盘与任务栏**：最小化后在托盘中左键唤回、右键 `显示主窗口 / 退出`；处理中任务栏按钮显示进度条（停止时变黄）；后台完成时弹气泡提示
@@ -56,18 +56,18 @@
 ## 快速开始
 
 1. 到 [Releases](../../releases) 下载最新版本：
-   - `eink-manga-resize-v2.1.1-windows-x64.exe`（单文件，约 27 MB，双击即用）
-   - `eink-manga-resize-v2.1.1-windows-x64-portable.zip`（含 `mrz-gui.exe`、`mrz-cli.exe` 与第三方许可证 / 声明）
+   - `eink-manga-resize-v2.2.0-windows-x64.exe`（单文件，约 28 MB，双击即用）
+   - `eink-manga-resize-v2.2.0-windows-x64-portable.zip`（含 `mrz-gui.exe`、`mrz-cli.exe` 与第三方许可证 / 声明）
 2. 拖动电子书或文件夹到窗口，或点「添加文件 / 添加文件夹」。
 3. 选择目标设备（或手动填屏幕宽高）、轻小说版心、输出方式，点「预演扫描」确认，再点「开始处理」。
 
 **环境要求**：Windows 10 / 11 x64。处理 EPUB / ZIP / CBZ / PDF 不需要任何外部工具；处理 MOBI / AZW3 / AZW 需要安装 [Calibre](https://calibre-ebook.com/download_windows)（需要 `ebook-convert.exe`）。
-图片缩放优先使用已安装的 `ffmpeg`（加入 PATH 或放在 `%LOCALAPPDATA%\Programs\ffmpeg\`）；没有 ffmpeg 时自动使用内置缩放（结构/尺寸/文本一致；v2.1 起内置画质与 v1.4 内置几乎相同，速度也接近）。
+图像缩放与 JPEG/PNG/WebP 编码全部内置（v2.2 起不再使用 ffmpeg），无需安装任何缩放工具；界面「输出」卡片可把处理线程设为 1 / 2 / 4 / 8 / 16。
 首次运行如遇 SmartScreen 提示，选「更多信息 → 仍要运行」——便携 EXE 未做代码签名，属正常现象。
 
 ## 与 v1.x（Python 版）的关系
 
-| | v2.1.1（Rust 原生，当前） | v1.4（Python 旧版，保留） |
+| | v2.2.0（Rust 原生，当前） | v1.4（Python 旧版，保留） |
 |---|---|---|
 | 下载 | 本 Release | `v1.4` Release（经典版 + Studio 版） |
 | 运行时 | **单 EXE，无额外运行时** | 经典版无依赖；Studio 需 WebView2 + .NET Framework 4.7.2+ |
@@ -78,8 +78,8 @@
 
 ## 已知差异与限制（相对 v1.4 Python 版）
 
-- **速度**：v2.1 起内置缩放改用 SIMD Lanczos3 并存储式打包已压缩图片；4 本真实轻小说内置处理由 7.0 s 降至 5.5 s（Python 5.18 s，差距由 1.35× 缩至 1.06×）；安装 ffmpeg 时由 ffmpeg 处理，两版输出一致。默认测试 264 项通过（另 8 项真实语料处理测试需本地语料）；既有语料扫描基线通过。
-- **输出图片字节**：PNG / JPEG / WebP 编码器与 Pillow 不同（v2.1 内置 JPEG 档位重标定：真实轻小说 JPEG 字节约 1.01×、PSNR −1.2 dB、SSIM −0.003；此前 v2.0 为 0.63× / −6.1 dB）；尺寸、EPUB 结构、文本一致。ffmpeg 启用时 v2 与 Python 输出图片逐字节一致，画质不低于内置（体积约 1.21×）。
+- **速度**：v2.2 起内置 JPEG 编码器换为 `jpeg-encoder`（编码 80.6 → 26.3 ms/张），处理线程可选 1/2/4/8/16（默认 8）。4 本真实轻小说：1 线程 4.90 s、2 线程 3.51 s、4 线程 2.68 s、8 线程 2.18 s（v2.1.1 内置 2 线程 4.17 s、旧默认 ffmpeg 6.95 s）；Python v1.4 内置约 5.2 s。默认测试 264 项通过 / 9 项 ignored（含新增 10 类分层抽样 `corpus_sample`，约 15 s）；既有语料扫描基线通过。
+- **输出图片字节**：PNG / JPEG / WebP 编码器与 Pillow 不同（v2.2 内置 JPEG：真实轻小说 JPEG 字节约 1.078×、PSNR −0.25 dB、SSIM −0.00027；v2.1 为 1.01× / −1.2 dB / −0.003）；尺寸、EPUB 结构、文本与非图片条目逐字节一致。
 - **字体**：不内嵌中文字体，依赖系统微软雅黑 / 等线 / 黑体；非中文 Windows 可能缺字。
 - **机型管理**：保留并读取配置里的自定义机型（`custom_devices`）与别名迁移，但暂未提供「编辑自定义机型」的独立界面（v1.4 Studio 亦无）。
 - **未签名 / 无安装器**：便携绿色包，无自动更新。
@@ -90,7 +90,7 @@
 需要：Rust 1.95+（`rust-toolchain.toml` 指定 stable，含 rustfmt / clippy）、MSVC Build Tools 2022 + Windows SDK（提供 `rc.exe` 生成 EXE 图标/版本资源）。
 
 ```bash
-# 测试（默认 264 项通过；另 8 项真实语料测试需本地语料，见下）
+# 测试（默认 264 项通过；另 9 项真实语料测试需本地语料，见下）
 cargo test --workspace -j 2 -- --test-threads=2
 
 # 调试运行

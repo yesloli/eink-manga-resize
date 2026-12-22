@@ -113,7 +113,6 @@ pub fn run() -> SelftestOutcome {
     let _ = std::fs::remove_file(&cfg_path);
 
     let fake_tools = ToolEnv {
-        ffmpeg: "C:\\selftest\\ffmpeg.exe".to_owned(),
         calibre: "C:\\selftest\\ebook-convert.exe".to_owned(),
         pdf: true,
         pdfium: None,
@@ -186,11 +185,9 @@ pub fn run() -> SelftestOutcome {
         "headless selftest used an isolated missing config (defaults, never written)",
     );
     checks.check(
-        app.tool_env.ffmpeg == "C:\\selftest\\ffmpeg.exe"
-            && app.tool_env.calibre == "C:\\selftest\\ebook-convert.exe"
-            && app.tool_env.pdf,
+        app.tool_env.calibre == "C:\\selftest\\ebook-convert.exe" && app.tool_env.pdf,
         "env.summary",
-        "tool status came from the injected environment (ffmpeg/calibre/pdf present)",
+        "tool status came from the injected environment (calibre/pdf present)",
     );
 
     let total_ms = started.elapsed().as_secs_f64() * 1000.0;

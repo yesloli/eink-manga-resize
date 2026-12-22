@@ -5,7 +5,7 @@
 //!   `scan_done` / `done`) polled by the caller (`poll()`, Studio-style limit
 //!   of 500 events per call, plus `drain_events()` for headless drivers/tests);
 //! - one background worker thread per active phase; scanning splits files
-//!   into batches of at most `workers` (clamped to 2) threads and then emits
+//!   into batches of at most `workers` (tiers 1/2/4/8/16) threads and then emits
 //!   `scan`/`progress` events in deterministic file order; processing runs on
 //!   the worker thread (like the Python backend) and delegates image work to
 //!   the existing 2-thread-clamped processors;
@@ -109,10 +109,10 @@ pub struct EngineConfig {
     pub scan_subdirs: bool,
     pub out_mode: String,
     pub out_dir: String,
-    /// Configured tool paths (empty = auto-detect, like `cfg.ffmpeg`).
-    pub ffmpeg: Option<String>,
+    /// Configured Calibre path (empty = auto-detect, like `cfg.calibre`).
+    /// ffmpeg was removed in v2.2: images always use the built-in encoder.
     pub calibre: Option<String>,
-    /// Worker thread budget; clamped to 1..=2 everywhere.
+    /// Worker thread budget: one of 1/2/4/8/16 (clamped to 1..=16 here).
     pub workers: usize,
 }
 
@@ -132,7 +132,6 @@ impl EngineConfig {
             scan_subdirs: true,
             out_mode: "same".to_owned(),
             out_dir: String::new(),
-            ffmpeg: None,
             calibre: None,
             workers: 2,
         }
@@ -153,7 +152,6 @@ impl EngineConfig {
             scan_subdirs: true,
             out_mode: "same".to_owned(),
             out_dir: String::new(),
-            ffmpeg: None,
             calibre: None,
             workers: 2,
         }
@@ -178,14 +176,13 @@ impl EngineConfig {
             scan_subdirs: cfg.scan_subdirs,
             out_mode: cfg.out_mode.clone(),
             out_dir: cfg.out_dir.clone(),
-            ffmpeg: Some(cfg.ffmpeg.clone()),
             calibre: Some(cfg.calibre.clone()),
-            workers: 2,
+            workers: crate::config::worker_count(cfg.workers),
         }
     }
 
     fn worker_threads(&self) -> usize {
-        self.workers.clamp(1, 2)
+        self.workers.clamp(1, 16)
     }
 }
 
@@ -278,7 +275,6 @@ struct Shared {
 /// actual work happens on one background worker thread.
 pub struct TaskEngine {
     cfg: EngineConfig,
-    ffmpeg: Option<String>,
     calibre: Option<String>,
     shared: Arc<Mutex<Shared>>,
     events: Arc<Mutex<VecDeque<Event>>>,
@@ -287,27 +283,23 @@ pub struct TaskEngine {
 }
 
 impl TaskEngine {
-    /// Create an engine; tool paths from `cfg.ffmpeg` / `cfg.calibre` are
-    /// resolved now exactly like Studio `StudioApi.__init__`
-    /// (`core.find_ffmpeg(cfg.ffmpeg or None)` / `core.find_calibre(...)`).
+    /// Create an engine; the Calibre path from `cfg.calibre` is resolved now
+    /// exactly like Studio `StudioApi.__init__` (`core.find_calibre(...)`).
     pub fn new(cfg: EngineConfig) -> Self {
-        let explicit_ff = cfg.ffmpeg.as_deref().filter(|s| !s.is_empty());
         let explicit_cal = cfg.calibre.as_deref().filter(|s| !s.is_empty());
-        let ffmpeg = env_tools::find_ffmpeg(explicit_ff);
         let calibre = env_tools::find_calibre(explicit_cal);
-        Self::with_resolved(cfg, ffmpeg, calibre)
+        Self::with_resolved(cfg, calibre)
     }
 
-    /// Override the resolved tool paths (tests simulate a machine without
-    /// ffmpeg/Calibre with `(None, None)`).
-    pub fn with_tools(mut self, ffmpeg: Option<String>, calibre: Option<String>) -> Self {
-        self.set_resolved_tools(ffmpeg, calibre);
+    /// Override the resolved Calibre path (tests simulate a machine without
+    /// Calibre with `None`).
+    pub fn with_calibre(mut self, calibre: Option<String>) -> Self {
+        self.set_resolved_calibre(calibre);
         self
     }
 
-    /// Replace the resolved tool paths in place (GUI "重新检测", node 32).
-    pub fn set_resolved_tools(&mut self, ffmpeg: Option<String>, calibre: Option<String>) {
-        self.ffmpeg = ffmpeg.filter(|s| !s.is_empty());
+    /// Replace the resolved Calibre path in place (GUI "重新检测", node 32).
+    pub fn set_resolved_calibre(&mut self, calibre: Option<String>) {
         self.calibre = calibre.filter(|s| !s.is_empty());
         if self.calibre.is_none() {
             // A new tool state gets a fresh "Calibre missing" warning.
@@ -317,10 +309,9 @@ impl TaskEngine {
         }
     }
 
-    fn with_resolved(cfg: EngineConfig, ffmpeg: Option<String>, calibre: Option<String>) -> Self {
+    fn with_resolved(cfg: EngineConfig, calibre: Option<String>) -> Self {
         Self {
             cfg,
-            ffmpeg: ffmpeg.filter(|s| !s.is_empty()),
             calibre: calibre.filter(|s| !s.is_empty()),
             shared: Arc::new(Mutex::new(Shared {
                 files: Vec::new(),
@@ -343,10 +334,6 @@ impl TaskEngine {
 
     pub fn config_mut(&mut self) -> &mut EngineConfig {
         &mut self.cfg
-    }
-
-    pub fn resolved_ffmpeg(&self) -> Option<&str> {
-        self.ffmpeg.as_deref()
     }
 
     pub fn resolved_calibre(&self) -> Option<&str> {
@@ -840,7 +827,6 @@ impl TaskEngine {
         let opts = if module == "novel" {
             let mut o = Options::new("spline", 2);
             o.overwrite = self.cfg.overwrite;
-            o.ffmpeg = self.ffmpeg.clone();
             o.calibre = self.calibre.clone();
             o.workers = self.cfg.worker_threads();
             o
@@ -848,7 +834,6 @@ impl TaskEngine {
             let mut o = Options::new(&self.cfg.filter, self.cfg.quality)
                 .with_rotate(self.cfg.rotate_spread, self.cfg.rotate_dir);
             o.overwrite = self.cfg.overwrite;
-            o.ffmpeg = self.ffmpeg.clone();
             o.calibre = self.calibre.clone();
             o.workers = self.cfg.worker_threads();
             o
@@ -984,7 +969,7 @@ fn scan_one(cfg: &EngineConfig, path: &str) -> Value {
 }
 
 /// One scan pass (mirrors `StudioApi._scan_worker` up to `scan_done`): files
-/// are scanned in deterministic chunks of `workers` (<= 2) helper threads and
+/// are scanned in deterministic chunks of `workers` (1..=16) helper threads and
 /// emitted in file order.
 fn scan_loop(parts: &WorkerParts) {
     let module = parts.cfg.module.clone();

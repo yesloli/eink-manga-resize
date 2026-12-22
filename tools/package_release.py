@@ -223,7 +223,7 @@ def write_readme(path: Path, version: str) -> None:
     mrz-cli.exe drive  [选项] [--apply] <路径>... 无头引擎驱动（事件流）
     mrz-cli.exe --help                            全部选项与退出码
   常用选项：--module comic|novel  --screen WxH  --out-mode same|custom|inplace
-            --out-dir DIR  --overwrite  --no-ffmpeg  --no-calibre
+            --out-dir DIR  --overwrite  --no-calibre  --workers 1|2|4|8|16
   退出码：0 成功；1 运行/部分失败；2 参数错误。
 
 三、数据位置（首次运行自动创建，随用户账户）
@@ -233,12 +233,12 @@ def write_readme(path: Path, version: str) -> None:
     也可把 pdfium.dll 放在 mrz-gui.exe 同目录（优先使用），或设置 MRZ_PDFIUM_PATH。
   单实例交接收件箱：%LOCALAPPDATA%\\MangaResize\\gui-inbox（通常为空）
 
-四、可选外部工具（不装也能用内置方案）
-  ffmpeg（缩放）：找到时缩放更快；未找到时自动改用内置缩放，处理照常完成。
+四、可选外部工具（不装也能用）
+  图像缩放与 JPEG 编码全部内置（v2.2 起不再使用 ffmpeg）。
   Calibre（ebook-convert.exe）：处理 MOBI / AZW3 / KF8；未安装时加入这类
     文件会提示缺失，可跳过它们继续处理其他书。
-  界面右上角「外部工具」可查看三行状态、选择可执行文件或恢复自动检测，
-  路径写回配置并随设置保存。
+  界面右上角「外部工具」可查看状态、选择可执行文件或恢复自动检测，
+  路径写回配置并随设置保存。右侧「处理线程」可选 1 / 2 / 4 / 8 / 16。
 
 五、快捷键
   Ctrl+O 添加文件   Ctrl+Shift+O 添加文件夹   F5 预演扫描   Ctrl+Enter 开始处理

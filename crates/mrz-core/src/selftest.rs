@@ -77,18 +77,12 @@ impl Report {
             std::mem::size_of::<usize>() * 8
         );
         if let Some(env) = &self.env {
-            let ffmpeg = if env.ffmpeg.is_empty() {
-                "(未找到)"
-            } else {
-                env.ffmpeg.as_str()
-            };
             let calibre = if env.calibre.is_empty() {
                 "(未找到)"
             } else {
                 env.calibre.as_str()
             };
             let _ = writeln!(out, "environment:");
-            let _ = writeln!(out, "  ffmpeg: {}", ffmpeg);
             let _ = writeln!(out, "  calibre: {}", calibre);
             let _ = writeln!(out, "  pdf: {}", env.pdf);
         }
@@ -116,7 +110,7 @@ impl Default for Report {
 /// Run the built-in self-test checks and return the report.
 ///
 /// Environment probing never fails the self-test when tools are missing:
-/// missing ffmpeg / Calibre / PDFium is a supported fallback state (node 8).
+/// missing Calibre / PDFium is a supported fallback state (node 8).
 pub fn run() -> Report {
     let mut report = Report::new();
 
@@ -128,7 +122,7 @@ pub fn run() -> Report {
         format!("{}/{}", std::env::consts::OS, std::env::consts::ARCH),
     );
 
-    let env = ToolEnv::detect(None, None);
+    let env = ToolEnv::detect(None);
     let summary = env.summary();
     report.env = Some(env);
     report.record("env.detect", true, summary);
@@ -156,7 +150,6 @@ mod tests {
         let text = report.render_text();
         assert!(text.contains("result:"));
         assert!(text.contains("environment:"));
-        assert!(text.contains("  ffmpeg: "));
         assert!(text.contains("  calibre: "));
         assert!(text.contains("  pdf: "));
     }

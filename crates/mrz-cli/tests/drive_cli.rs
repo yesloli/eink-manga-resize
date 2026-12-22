@@ -61,7 +61,6 @@ fn drive_json_apply_produces_events_and_outputs() {
             "custom",
             "--out-dir",
             out.to_str().unwrap(),
-            "--no-ffmpeg",
             "--no-calibre",
         ])
         .arg(&src)
@@ -112,7 +111,7 @@ fn drive_human_preflight_writes_nothing() {
     copy_fixture("fixtures/epubs/ep10_comic_point.epub", &src, "b.epub");
     let before: Vec<_> = fs::read_dir(&src).unwrap().collect();
     let output = Command::new(bin())
-        .args(["drive", "--module", "comic", "--no-ffmpeg", "--no-calibre"])
+        .args(["drive", "--module", "comic", "--no-calibre"])
         .arg(&src)
         .output()
         .expect("run mrz-cli");
@@ -137,14 +136,7 @@ fn drive_novel_apply_and_column_validation() {
     fs::create_dir_all(&src).unwrap();
     copy_fixture("fixtures/epubs/ep01_basic_novel.epub", &src, "n.epub");
     let output = Command::new(bin())
-        .args([
-            "drive",
-            "--module",
-            "novel",
-            "--apply",
-            "--no-ffmpeg",
-            "--no-calibre",
-        ])
+        .args(["drive", "--module", "novel", "--apply", "--no-calibre"])
         .arg(&src)
         .output()
         .expect("run mrz-cli");
@@ -169,7 +161,6 @@ fn drive_novel_apply_and_column_validation() {
             "1000x1400",
             "--column",
             "1300",
-            "--no-ffmpeg",
             "--no-calibre",
         ])
         .arg(&src)

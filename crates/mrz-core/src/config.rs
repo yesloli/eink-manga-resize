@@ -2,9 +2,13 @@
 //!
 //! Both Python UIs (classic `manga_resize.py` and Studio `studio/backend.py`)
 //! read/write the same `%APPDATA%\MangaResize\config.json`; on 2026-12-17 both
-//! `DEFAULT_CFG` dicts have the exact same 24 keys, order, and default values.
-//! This struct mirrors that order so `serde_json::to_string_pretty` matches the
-//! Python `json.dump(..., ensure_ascii=False, indent=2)` output for defaults.
+//! `DEFAULT_CFG` dicts had the exact same 24 keys, order, and default values.
+//!
+//! v2.2 deliberate divergence from the Python schema (documented in
+//! DECISIONS.md): `ffmpeg` was removed (images always use the built-in
+//! encoder) and `workers` was added (thread tiers 1/2/4/8/16, default 8).
+//! Legacy `ffmpeg` keys in existing config files are dropped on load; the
+//! other 23 Python keys keep their order and defaults.
 //!
 //! Path handling / reading / atomic saving of the real config belong to node 23;
 //! this node only defines the model and its defaults.
@@ -29,7 +33,6 @@ pub const CONFIG_KEYS: &[&str] = &[
     "overwrite",
     "rotate_spread",
     "rotate_dir",
-    "ffmpeg",
     "calibre",
     "last_dir",
     "geom",
@@ -40,9 +43,29 @@ pub const CONFIG_KEYS: &[&str] = &[
     "nv_col",
     "nv_rot_on",
     "nv_rot",
+    "workers",
 ];
 
-/// Typed model of the 24 known configuration keys.
+/// Selectable worker-thread tiers (GUI segmented control / CLI `--workers`).
+pub const WORKER_TIERS: [i64; 5] = [1, 2, 4, 8, 16];
+/// Default worker count (same as the Python / pre-v2.2 `min(8, cpu)` cap).
+pub const DEFAULT_WORKERS: i64 = 8;
+
+/// Snap a worker value to one of [`WORKER_TIERS`]; anything else -> default.
+pub fn normalize_workers(v: i64) -> i64 {
+    if WORKER_TIERS.contains(&v) {
+        v
+    } else {
+        DEFAULT_WORKERS
+    }
+}
+
+/// Worker count as the engine's `usize`.
+pub fn worker_count(v: i64) -> usize {
+    normalize_workers(v) as usize
+}
+
+/// Typed model of the 24 known configuration keys (23 shared + `workers`).
 ///
 /// `custom_devices` is kept as raw JSON values for now (`{brand: [[model,w,h,inch,ppi,certain,note], ...]}`);
 /// the classic UI stores 6-field rows and Studio stores 7-field rows, so node 23
@@ -64,7 +87,6 @@ pub struct Config {
     pub overwrite: bool,
     pub rotate_spread: bool,
     pub rotate_dir: i64,
-    pub ffmpeg: String,
     pub calibre: String,
     pub last_dir: String,
     pub geom: String,
@@ -75,6 +97,7 @@ pub struct Config {
     pub nv_col: i64,
     pub nv_rot_on: bool,
     pub nv_rot: i64,
+    pub workers: i64,
 }
 
 impl Default for Config {
@@ -93,7 +116,6 @@ impl Default for Config {
             overwrite: false,
             rotate_spread: false,
             rotate_dir: 1,
-            ffmpeg: String::new(),
             calibre: String::new(),
             last_dir: String::new(),
             geom: String::new(),
@@ -104,6 +126,7 @@ impl Default for Config {
             nv_col: 1300,
             nv_rot_on: true,
             nv_rot: 2,
+            workers: DEFAULT_WORKERS,
         }
     }
 }
@@ -130,14 +153,30 @@ mod tests {
     const REPORT: &str =
         include_str!("../../../tools/oracle/baselines/config_defaults_report.json");
 
+    /// Python baseline value adjusted for the v2.2 schema: drop `ffmpeg`,
+    /// append `workers` (default 8).
+    fn rust_expected_from_python(text: &str) -> Value {
+        let mut v: Value = serde_json::from_str(text).expect("baseline parses");
+        let obj = v.as_object_mut().expect("object");
+        obj.remove("ffmpeg");
+        obj.insert("workers".to_owned(), serde_json::json!(DEFAULT_WORKERS));
+        v
+    }
+
     #[test]
-    fn default_matches_python_baselines_byte_for_byte() {
-        let ours = Config::default().to_baseline_json();
+    fn default_matches_python_baselines_except_workers_and_ffmpeg() {
+        let ours: Value =
+            serde_json::from_str(&Config::default().to_baseline_json()).expect("our JSON");
         assert_eq!(
-            ours, BASELINE_CLASSIC,
-            "classic DEFAULT_CFG baseline drifted"
+            ours,
+            rust_expected_from_python(BASELINE_CLASSIC),
+            "classic DEFAULT_CFG baseline drifted (other than v2.2 workers/ffmpeg)"
         );
-        assert_eq!(ours, BASELINE_STUDIO, "Studio DEFAULT_CFG baseline drifted");
+        assert_eq!(
+            ours,
+            rust_expected_from_python(BASELINE_STUDIO),
+            "Studio DEFAULT_CFG baseline drifted (other than v2.2 workers/ffmpeg)"
+        );
     }
 
     #[test]
@@ -161,12 +200,38 @@ mod tests {
             .iter()
             .map(|v| v.as_str().expect("string key"))
             .collect();
-        assert_eq!(CONFIG_KEYS, classic_keys.as_slice());
-        assert_eq!(CONFIG_KEYS, studio_keys.as_slice());
+        // v2.2: the 24 shared keys minus `ffmpeg` plus `workers` (appended).
+        let mut expected: Vec<&str> = classic_keys
+            .iter()
+            .copied()
+            .filter(|k| *k != "ffmpeg")
+            .collect();
+        expected.push("workers");
+        assert_eq!(CONFIG_KEYS, expected.as_slice());
+        let mut expected_studio: Vec<&str> = studio_keys
+            .iter()
+            .copied()
+            .filter(|k| *k != "ffmpeg")
+            .collect();
+        expected_studio.push("workers");
+        assert_eq!(CONFIG_KEYS, expected_studio.as_slice());
         assert_eq!(CONFIG_KEYS.len(), 24);
         assert_eq!(report["classic_only"], serde_json::json!([]));
         assert_eq!(report["studio_only"], serde_json::json!([]));
         assert_eq!(report["same_order"], serde_json::json!(true));
         assert_eq!(report["equal"], serde_json::json!(true));
+    }
+
+    #[test]
+    fn worker_tiers_and_normalization() {
+        assert_eq!(WORKER_TIERS, [1, 2, 4, 8, 16]);
+        assert_eq!(DEFAULT_WORKERS, 8);
+        for t in WORKER_TIERS {
+            assert_eq!(normalize_workers(t), t);
+            assert_eq!(worker_count(t), t as usize);
+        }
+        for bad in [0, 3, 5, 6, 7, 12, 32, -4, 999] {
+            assert_eq!(normalize_workers(bad), DEFAULT_WORKERS, "bad={bad}");
+        }
     }
 }

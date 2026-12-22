@@ -72,10 +72,19 @@ fn assert_state_matches_baseline(state: &ConfigState, case: &Value, label: &str)
         unknown_pairs(&case["unknown"]),
         "{label}: unknown keys mismatch"
     );
-    // Saved JSON (known keys then unknown keys) matches Python's dict view.
+    // Saved JSON (known keys then unknown keys) matches Python's dict view,
+    // adjusted for the v2.2 schema (legacy `ffmpeg` dropped, `workers` added).
     let saved_value: Value =
         serde_json::from_str(&state.to_json_string()).expect("saved JSON parses");
-    assert_eq!(saved_value, case["saved"], "{label}: saved JSON mismatch");
+    let mut want_saved = case["saved"].clone();
+    if let Some(obj) = want_saved.as_object_mut() {
+        obj.remove("ffmpeg");
+        obj.insert(
+            "workers".to_owned(),
+            serde_json::json!(mrz_core::config::DEFAULT_WORKERS),
+        );
+    }
+    assert_eq!(saved_value, want_saved, "{label}: saved JSON mismatch");
     let saved_text = state.to_json_string();
     assert!(
         !saved_text.ends_with('\n'),

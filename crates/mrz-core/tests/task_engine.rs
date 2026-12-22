@@ -98,7 +98,7 @@ fn setup_comic_dir(tag: &str) -> (TempDir, Vec<PathBuf>) {
 
 fn comic_engine() -> TaskEngine {
     // Deterministic: no external tools are needed for these fixtures.
-    TaskEngine::new(EngineConfig::comic(Target::new(1440, 1920))).with_tools(None, None)
+    TaskEngine::new(EngineConfig::comic(Target::new(1440, 1920))).with_calibre(None)
 }
 
 #[test]
@@ -258,7 +258,7 @@ fn apply_creates_outputs_and_overwrite_rules() {
         cfg.out_mode = "custom".to_owned();
         cfg.out_dir = out_dir.to_string_lossy().into_owned();
         cfg.overwrite = overwrite;
-        TaskEngine::new(cfg).with_tools(None, None)
+        TaskEngine::new(cfg).with_calibre(None)
     }
     fn run_events(engine: &mut TaskEngine, src: &Path, apply: bool) -> Vec<Event> {
         assert!(engine.add_paths(&[src.to_path_buf()]).ok);
@@ -373,7 +373,7 @@ fn novel_scan_preflight_apply_and_idempotent_skip() {
     copy_fixture("fixtures/epubs/ep01_basic_novel.epub", dir.path(), "a.epub");
     copy_fixture("fixtures/epubs/ep12_no_images.epub", dir.path(), "b.epub");
     let target = NovelTarget::new(1440, 1920, 1300, true, 1);
-    let mut engine = TaskEngine::new(EngineConfig::novel(target)).with_tools(None, None);
+    let mut engine = TaskEngine::new(EngineConfig::novel(target)).with_calibre(None);
     let add = engine.add_paths(&[dir.path().to_path_buf()]);
     assert!(add.ok);
     assert_eq!(add.added, 2);
@@ -454,7 +454,7 @@ fn novel_scan_preflight_apply_and_idempotent_skip() {
     let dir2 = TempDir::new("novel_idem");
     fs::copy(&out, dir2.path().join("a.epub")).unwrap();
     copy_fixture("fixtures/epubs/ep12_no_images.epub", dir2.path(), "b.epub");
-    let mut engine2 = TaskEngine::new(EngineConfig::novel(target)).with_tools(None, None);
+    let mut engine2 = TaskEngine::new(EngineConfig::novel(target)).with_calibre(None);
     engine2.add_paths(&[dir2.path().to_path_buf()]);
     engine2.wait_until_idle();
     let _ = engine2.drain_events();
@@ -477,7 +477,7 @@ fn kf8_calibre_gate_and_config_errors() {
     let dir = TempDir::new("kf8gate");
     copy_fixture("fixtures/kf8/sample.mobi", dir.path(), "k.mobi");
     let target = NovelTarget::new(1440, 1920, 1300, true, 2);
-    let mut engine = TaskEngine::new(EngineConfig::novel(target)).with_tools(None, None);
+    let mut engine = TaskEngine::new(EngineConfig::novel(target)).with_calibre(None);
     let add = engine.add_paths(&[dir.path().to_path_buf()]);
     assert!(add.ok);
     assert_eq!(add.added, 1);
@@ -546,7 +546,7 @@ fn kf8_calibre_gate_and_config_errors() {
     let mut cfg = EngineConfig::comic(Target::new(1440, 1920));
     cfg.out_mode = "custom".to_owned();
     cfg.out_dir = "  ".to_owned();
-    let mut eng = TaskEngine::new(cfg).with_tools(None, None);
+    let mut eng = TaskEngine::new(cfg).with_calibre(None);
     eng.add_paths(&[dir.path().to_path_buf()]);
     eng.wait_until_idle();
     let _ = eng.drain_events();
@@ -557,7 +557,7 @@ fn kf8_calibre_gate_and_config_errors() {
     // Validation: novel column wider than screen (pre-clamp flag from config).
     let mut ncfg = EngineConfig::novel(NovelTarget::new(1000, 1400, 1000, true, 1));
     ncfg.novel_column_too_wide = true;
-    let mut neng = TaskEngine::new(ncfg).with_tools(None, None);
+    let mut neng = TaskEngine::new(ncfg).with_calibre(None);
     neng.add_paths(&[dir.path().to_path_buf()]);
     neng.wait_until_idle();
     let _ = neng.drain_events();
@@ -580,7 +580,7 @@ fn stop_is_responsive_and_reports_stopped() {
     let mut cfg = EngineConfig::comic(Target::new(1440, 1920));
     cfg.out_mode = "custom".to_owned();
     cfg.out_dir = out_dir.to_string_lossy().into_owned();
-    let mut engine = TaskEngine::new(cfg).with_tools(None, None);
+    let mut engine = TaskEngine::new(cfg).with_calibre(None);
     assert!(engine.add_paths(&[dir.path().to_path_buf()]).ok);
     engine.wait_until_idle();
     let _ = engine.drain_events();

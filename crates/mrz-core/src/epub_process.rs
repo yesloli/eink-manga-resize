@@ -11,7 +11,7 @@
 //!    `plan_image`; unreadable images increment `skipped`; images whose
 //!    planned size equals current size with no rotation are skipped; others
 //!    are resized in place (temp sibling `.mrz_tmp` + rename, `resize_image`
-//!    ffmpeg/native dispatch);
+//!    native-only image backend);
 //! 4. rewrite every XHTML/HTML and CSS file via `rewrite_html_file` /
 //!    `rewrite_css_file` (size map keys are work-relative lowercase `/` paths);
 //! 5. pack as EPUB keeping every file (mimetype stored first, the rest
@@ -212,16 +212,8 @@ fn run_image_job(job: &Job, opts: &Options) -> Result<(), String> {
     let mut tmp_os = job.src.as_os_str().to_os_string();
     tmp_os.push(".mrz_tmp");
     let tmp = PathBuf::from(tmp_os);
-    match resize_image(
-        opts.ffmpeg.as_deref(),
-        &job.src,
-        &tmp,
-        job.tw,
-        job.th,
-        opts,
-        job.rot,
-    ) {
-        Ok(_) => match fs::rename(&tmp, &job.src) {
+    match resize_image(&job.src, &tmp, job.tw, job.th, opts, job.rot) {
+        Ok(()) => match fs::rename(&tmp, &job.src) {
             Ok(()) => Ok(()),
             Err(e) => {
                 let _ = fs::remove_file(&tmp);
@@ -237,7 +229,8 @@ fn run_image_job(job: &Job, opts: &Options) -> Result<(), String> {
 
 /// Python `process_images` for in-place jobs: resize each image to a `.mrz_tmp`
 /// sibling then rename over the original; failures log `! 跳过 <name>：<error>`
-/// and do not abort the rest. Worker threads clamped to 2 (resource limit).
+/// and do not abort the rest. Worker threads clamped to 1..=16 (user-selectable
+/// tiers 1/2/4/8/16; tests pass 1 or 2 explicitly).
 pub(crate) fn process_images<F: FnMut(&str)>(
     jobs: &[Job],
     opts: &Options,
@@ -246,7 +239,7 @@ pub(crate) fn process_images<F: FnMut(&str)>(
     if jobs.is_empty() {
         return (0, 0);
     }
-    let threads = opts.workers.clamp(1, 2);
+    let threads = opts.workers.clamp(1, 16);
     let total = jobs.len();
     // Node 32: image-level progress (`sub` events) for the GUI footer. The
     // sink handle is shared so rayon workers report each completion as it

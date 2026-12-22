@@ -668,7 +668,7 @@ fn draw_topbar(app: &mut GuiApp, ui: &Ui, painter: &egui::Painter, t: &Tokens, t
             env_rect,
             &mut app.hits,
             "外部工具",
-            Some("外部工具：ffmpeg / Calibre / PDFium（点击查看状态与重新检测）"),
+            Some("外部工具：Calibre / PDFium（点击查看状态与重新检测）"),
             true,
         );
         let env_bg = if env_resp.hovered() {
@@ -680,11 +680,10 @@ fn draw_topbar(app: &mut GuiApp, ui: &Ui, painter: &egui::Painter, t: &Tokens, t
             app.open_env_modal();
         }
         widgets::glass_tile(painter, env_rect, t, env_bg, Tokens::pill());
-        let ok_ff = !app.tool_env.ffmpeg.is_empty();
         let ok_cal = !app.tool_env.calibre.is_empty();
         let ok_pdf = app.tool_env.pdf;
         if compact_env {
-            for (i, ok) in [ok_ff, ok_cal, ok_pdf].into_iter().enumerate() {
+            for (i, ok) in [ok_cal, ok_pdf].into_iter().enumerate() {
                 painter.circle_filled(
                     Pos2::new(env_rect.center().x - 10.0 + i as f32 * 10.0, cy),
                     3.0,
@@ -692,19 +691,14 @@ fn draw_topbar(app: &mut GuiApp, ui: &Ui, painter: &egui::Painter, t: &Tokens, t
                 );
             }
         } else {
-            for (i, ok) in [ok_ff, ok_cal, ok_pdf].into_iter().enumerate() {
+            for (i, ok) in [ok_cal, ok_pdf].into_iter().enumerate() {
                 painter.circle_filled(
                     Pos2::new(env_rect.min.x + 14.0 + i as f32 * 8.0, cy),
                     3.0,
                     if ok { t.success } else { t.warning },
                 );
             }
-            let env_text = widgets::fit_text(
-                &ctx,
-                "ffmpeg · Calibre · PDF",
-                11.5,
-                env_rect.width() - 50.0,
-            );
+            let env_text = widgets::fit_text(&ctx, "Calibre · PDF", 11.5, env_rect.width() - 50.0);
             painter.text(
                 Pos2::new(env_rect.min.x + 42.0, cy),
                 Align2::LEFT_CENTER,
@@ -2400,6 +2394,78 @@ fn draw_render_card(app: &mut GuiApp, ui: &Ui, t: &Tokens, rect: Rect) {
     }
 }
 
+/// v2.2: compact worker-thread tier selector (1/2/4/8/16) in the output card
+/// header — adds no vertical space, visible in both comic and novel modules.
+fn draw_workers_header(
+    app: &mut GuiApp,
+    ui: &Ui,
+    painter: &egui::Painter,
+    ctx: &egui::Context,
+    t: &Tokens,
+    card: Rect,
+) {
+    let cy = card.min.y + 22.0;
+    let inner_r = card.max.x - 14.0;
+    let seg_w = 168.0;
+    let seg = Rect::from_min_size(
+        Pos2::new(inner_r - seg_w, cy - 14.0),
+        Vec2::new(seg_w, 28.0),
+    );
+    let tiers = mrz_core::config::WORKER_TIERS;
+    let labels: Vec<(String, String)> = tiers
+        .iter()
+        .map(|n| (n.to_string(), n.to_string()))
+        .collect();
+    let opts: Vec<(&str, &str)> = labels
+        .iter()
+        .map(|(k, v)| (k.as_str(), v.as_str()))
+        .collect();
+    let cur = app.config_state.config.workers;
+    let active = tiers
+        .iter()
+        .position(|n| *n == cur)
+        .unwrap_or_else(|| tiers.iter().position(|n| *n == 8).unwrap_or(0));
+    if let Some(idx) = widgets::segmented(
+        ui,
+        painter,
+        t,
+        &mut app.hits,
+        "workers",
+        seg,
+        &opts,
+        active,
+        true,
+        SegTone::Subtle,
+    ) {
+        if let Some(tier) = tiers.get(idx) {
+            app.set_workers(*tier);
+        }
+    }
+    let label = "线程";
+    let label_w = widgets::text_width(ctx, label, 11.0);
+    let label_x = seg.min.x - 8.0;
+    let label_rect = Rect::from_min_size(
+        Pos2::new(label_x - label_w - 4.0, cy - 12.0),
+        Vec2::new(label_w + 8.0, 24.0),
+    );
+    widgets::hit(
+        ui,
+        "workers.label",
+        label_rect,
+        &mut app.hits,
+        "处理线程",
+        Some("同时处理的图片数：1 / 2 / 4 / 8 / 16。越大越快，也更占用 CPU 与内存。"),
+        true,
+    );
+    painter.text(
+        Pos2::new(label_x, cy),
+        Align2::RIGHT_CENTER,
+        label,
+        widgets::font(11.0),
+        t.text_secondary,
+    );
+}
+
 fn output_card_height(app: &GuiApp) -> f32 {
     let cfg = &app.config_state.config;
     let mut h = OUTPUT_H;
@@ -2417,6 +2483,7 @@ fn draw_output_card(app: &mut GuiApp, ui: &mut Ui, t: &Tokens, rect: Rect) {
     let painter = ui.painter().clone();
     widgets::glass_card(&painter, rect, t, false);
     section_header(&painter, t, rect, Icon::Folder, Tone::Accent, "输出");
+    draw_workers_header(app, ui, &painter, &ctx, t, rect);
 
     let inner_l = rect.min.x + 14.0;
     let inner_r = rect.max.x - 14.0;
@@ -3141,7 +3208,6 @@ fn draw_modal(app: &mut GuiApp, ctx: &egui::Context, screen: Rect, t: &Tokens) -
     let mut backdrop_clicked = false;
     let mut env_pick: Option<ToolKind> = None;
     let mut env_clear: Option<ToolKind> = None;
-    let cfg_ffmpeg_custom = !app.config_state.config.ffmpeg.trim().is_empty();
     let cfg_calibre_custom = !app.config_state.config.calibre.trim().is_empty();
     egui::Area::new(area_id)
         .order(egui::Order::Foreground)
@@ -3200,20 +3266,15 @@ fn draw_modal(app: &mut GuiApp, ctx: &egui::Context, screen: Rect, t: &Tokens) -
                         if row.ok { Tone::Success } else { Tone::Warning },
                         true,
                     );
-                    // Node 33: per-row tool path controls (ffmpeg / Calibre).
+                    // Node 33: per-row tool path controls (Calibre; ffmpeg removed).
                     let mut right_limit = pill_rect.min.x - 8.0;
                     let kind = match idx {
-                        0 => Some(ToolKind::Ffmpeg),
-                        1 => Some(ToolKind::Calibre),
+                        0 => Some(ToolKind::Calibre),
                         _ => None,
                     };
                     if let Some(kind) = kind {
                         let key = kind.key();
-                        let custom = if idx == 0 {
-                            cfg_ffmpeg_custom
-                        } else {
-                            cfg_calibre_custom
-                        };
+                        let custom = cfg_calibre_custom;
                         if custom {
                             let auto_w = 38.0;
                             let auto_rect = Rect::from_min_size(

@@ -3,7 +3,7 @@
 
 Everything runs against copies in `dist/mrz-portable-win64-<version>/`:
   * isolated APPDATA / LOCALAPPDATA / USERPROFILE / TEMP + minimal PATH
-    (no real config, no repo directory, no ffmpeg/Calibre on PATH);
+    (no real config, no repo directory, no Calibre on PATH);
   * no visible window: the GUI is launched with the QA hook `MRZ_GUI_HIDDEN=1`
     (+ `MRZ_GUI_HITMAP_DUMP`), never shown, and killed after the state is read;
   * no dialogs, no screenshots, no registry, no browser.
@@ -15,8 +15,8 @@ Checks
   3. `mrz-gui.exe --selftest` isolated: 6 passed / 0 failed, nothing written
   4. `mrz-cli.exe --selftest` isolated: pdf: true, extracts the embedded PDFium
      DLL byte-identically to the vendored copy
-  5. `mrz-cli.exe` scan/apply: synthetic EPUB (native scaling, --no-ffmpeg
-     --no-calibre) and synthetic PDF (embedded PDFium only)
+  5. `mrz-cli.exe` scan/apply: synthetic EPUB (built-in scaling, --no-calibre)
+     and synthetic PDF (embedded PDFium only)
   6. `mrz-gui.exe` copied alone to an empty folder, hidden: loads an EPUB + a
      PDF (embedded PDFium extracted on first PDF use), no visible window,
      nothing written next to the EXE
@@ -492,7 +492,7 @@ def main() -> int:
     r = run(
         [
             str(cli), "apply", "--module", "comic", "--screen", "1440x1920",
-            "--out-mode", "custom", "--out-dir", "out", "--no-ffmpeg", "--no-calibre", "--json", "book.epub",
+            "--out-mode", "custom", "--out-dir", "out", "--no-calibre", "--json", "book.epub",
         ],
         iso.env(), iso.work,
     )

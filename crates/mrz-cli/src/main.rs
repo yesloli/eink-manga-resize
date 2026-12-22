@@ -47,10 +47,9 @@ OPTIONS (all subcommands):
     --no-subdirs                Do not scan directories recursively
     --json                      preview/apply/drive: one JSON event per line
                                 (scan always prints JSON)
-    --ffmpeg PATH               Explicit ffmpeg path (default auto-detect)
     --calibre PATH              Explicit Calibre ebook-convert path
-    --no-ffmpeg                 Force ffmpeg missing (tests)
     --no-calibre                Force Calibre missing (tests)
+    --workers N                 Worker threads: 1, 2, 4, 8 or 16 (default 8)
 
 OPTIONS (preview / apply / drive):
     --out-mode same|custom|inplace  Output destination mode (default same)
@@ -129,9 +128,8 @@ struct Parsed {
     json: bool,
     apply_flag: bool,
     yes: bool,
-    ffmpeg: Option<String>,
     calibre: Option<String>,
-    no_ffmpeg: bool,
+    workers: Option<usize>,
     no_calibre: bool,
     paths: Vec<PathBuf>,
 }
@@ -158,9 +156,8 @@ impl Parsed {
             json: false,
             apply_flag: false,
             yes: false,
-            ffmpeg: None,
             calibre: None,
-            no_ffmpeg: false,
+            workers: None,
             no_calibre: false,
             paths: Vec::new(),
         }
@@ -349,9 +346,15 @@ fn parse_opts(cmd: Command, rest: &[String]) -> Result<Parsed, String> {
                 }
                 "--rotate-spread" => p.comic_rotate_spread = true,
                 "--no-subdirs" => p.scan_subdirs = false,
-                "--ffmpeg" => p.ffmpeg = Some(need_val(&mut i, "--ffmpeg")?),
                 "--calibre" => p.calibre = Some(need_val(&mut i, "--calibre")?),
-                "--no-ffmpeg" => p.no_ffmpeg = true,
+                "--workers" => {
+                    let v = need_val(&mut i, "--workers")?;
+                    let n: usize = v.parse().map_err(|_| format!("invalid --workers: {v}"))?;
+                    if !mrz_core::config::WORKER_TIERS.contains(&(n as i64)) {
+                        return Err(format!("--workers must be one of 1, 2, 4, 8, 16 (got {v})"));
+                    }
+                    p.workers = Some(n);
+                }
                 "--no-calibre" => p.no_calibre = true,
                 "--help" | "-h" => {
                     print!("{}", USAGE);
@@ -420,25 +423,17 @@ fn build_engine(p: &Parsed) -> TaskEngine {
     cfg.scan_subdirs = p.scan_subdirs;
     cfg.out_mode = p.out_mode.clone();
     cfg.out_dir = p.out_dir.clone();
-    cfg.ffmpeg = p.ffmpeg.clone();
     cfg.calibre = p.calibre.clone();
+    cfg.workers = p
+        .workers
+        .unwrap_or(mrz_core::config::DEFAULT_WORKERS as usize);
     if p.module == "novel" && p.column_set && p.column > p.screen_w {
         cfg.novel_column_too_wide = true;
     }
 
     let mut engine = TaskEngine::new(cfg);
-    if p.no_ffmpeg || p.no_calibre {
-        let ff = if p.no_ffmpeg {
-            None
-        } else {
-            engine.resolved_ffmpeg().map(str::to_owned)
-        };
-        let cal = if p.no_calibre {
-            None
-        } else {
-            engine.resolved_calibre().map(str::to_owned)
-        };
-        engine = engine.with_tools(ff, cal);
+    if p.no_calibre {
+        engine = engine.with_calibre(None);
     }
     engine
 }

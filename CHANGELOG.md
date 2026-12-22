@@ -1,5 +1,16 @@
 # 更新日志
 
+## 2.2.0 — 2026-12-23
+
+### 性能、简化与可选项
+
+- **内置 JPEG 编码器更换**：`image` crate `JpegEncoder` → `jpeg-encoder =0.7.1`（`simd` 特性，纯 Rust，AVX2 运行时降级），baseline + 4:2:0 + `ChromaSubsamplingMethod::Average`（libjpeg h2v2）+ 标准 IJG 量化表；JPEG 档位直接沿用 Pillow 表 `[96,92,88,84,80,75,70,65]`（旧重标定表废除）；optimize Huffman 关闭；直接从 RGBA 编码省去一次 `to_rgb8()` 拷贝。8 张真实插图实测编码 **80.6 → 26.3 ms/张**，PSNR/SSIM 与 Pillow q92 完全一致（43.24 / 0.99130）。4 本真实轻小说复测：JPEG 字节为 Python 的 **1.078×**，参考 PSNR 平均 **−0.25 dB**（v2.1.1 为 −1.20 dB）、SSIM **−0.00027**（v2.1.1 −0.0031）；图片尺寸 72/72、EPUB 结构与非图片条目逐字节一致。
+- **移除 ffmpeg 后端**：Rust 版图像处理全部内置，不再探测/调用 ffmpeg。删除 CLI `--ffmpeg` / `--no-ffmpeg`、环境面板 ffmpeg 行与路径覆盖、`Options.ffmpeg` / `EngineConfig.ffmpeg` / `TaskEngine.ffmpeg`、`env_tools::find_ffmpeg*`（外部工具只剩 Calibre / PDF 组件）；配置去掉 `ffmpeg` 键（旧配置中的该键读取时丢弃），新增 `workers` 键。
+- **处理线程可选 1/2/4/8/16**：配置 `workers`（默认 8，非法值回落 8）；GUI「输出」卡片头部内联「线程」五档分段控件（不增加面板高度，漫画/轻小说都可见）；CLI 新增 `--workers 1|2|4|8|16`。4 本真实轻小说（12 逻辑核）：旧默认 ffmpeg 6.95 s、旧内置 2 线程 4.17 s；v2.2 1 线程 4.90 s、2 线程 3.51 s、4 线程 2.68 s、**8 线程 2.18 s**、16 线程 2.30 s。
+- **分层抽样快速复测**：新增 10 类语料分层抽样基线 `tools/oracle/baselines/corpus_sample.json` 与 `#[ignore]` 测试 `crates/mrz-core/tests/corpus_sample.rs`（21 本 / 44 例，comic + novel 两模块 + 宽图旋转；缺失语料时 SKIP）；8 线程约 **15 s**、与 Python v1.4 基线 **44/44 零差异**。
+- **全量语料验收（9 项 `#[ignore]`，均 0 差异）**：漫画扫描 481/481、轻小说扫描 481/481、漫画处理 112/112（138.4 s，原 290.4 s）、轻小说处理 121/121（384.0 s，原 699.4 s；done 2242 / skipped 24）、幂等、真实书改写 6/6、边界 2 项、抽样 44/44。
+- **打包与冒烟**：`mrz-gui.exe` 29,026,816 B、`mrz-cli.exe` 14,042,624 B、portable zip 18,962,944 B；隔离验收 **26/26**；可见窗口冒烟 **95/95**、托盘 / 任务栏 **19/19**；默认测试 264 passed / 9 ignored。
+
 ## 2.1.1 — 2026-12-22
 
 ### 界面重设计与可读性修复

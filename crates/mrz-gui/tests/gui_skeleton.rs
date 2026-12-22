@@ -33,7 +33,6 @@ impl Drop for TempDir {
 
 fn empty_tools() -> ToolEnv {
     ToolEnv {
-        ffmpeg: String::new(),
         calibre: String::new(),
         pdf: false,
         pdfium: None,

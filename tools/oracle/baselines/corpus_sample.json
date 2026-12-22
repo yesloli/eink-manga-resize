@@ -1,0 +1,929 @@
+{
+ "schema": 1,
+ "generator": "tools/oracle/export_corpus_sample.py",
+ "description": "21 books: 2 per category (10 categories) + 1 extra comic-mode book; comic + novel modules for every book, plus comic_rotate_cw for wide comic books",
+ "python_repo": "MangaResize (Python v1.4)",
+ "python_runtime": "Python 3.14.7 / Pillow 12.3.0",
+ "corpus_root": "项目测试样本",
+ "comic_target": {
+  "w": 1440,
+  "h": 1920
+ },
+ "novel_target": {
+  "w": 1440,
+  "h": 1920,
+  "column": 1300,
+  "rot_on": true,
+  "rot_dir": 1
+ },
+ "options": {
+  "filter": "spline",
+  "quality": 2,
+  "workers": 2
+ },
+ "categories": [
+  "01_轻小说_常规",
+  "02_轻小说_SVG插图",
+  "03_轻小说_插图页密集",
+  "04_轻小说_混排密集",
+  "05_轻小说_纯文字与免处理",
+  "06_轻小说_固定版式",
+  "07_路径编码与引用边界",
+  "08_资源边界与未识别",
+  "09_体积极端",
+  "10_漫画模式"
+ ],
+ "book_count": 21,
+ "case_count": 44,
+ "books": [
+  {
+   "file": "01_轻小说_常规/魔女之旅 短篇集.epub",
+   "category": "01_轻小说_常规",
+   "reason": "smallest typical",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 26765 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "01_轻小说_常规/魔女之旅 短篇集.epub",
+   "category": "01_轻小说_常规",
+   "reason": "smallest typical",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 1（内嵌图 0）· 封面 0 · 文字页 24 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 33,
+     "text_count": 27,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "e9399d7138fc88db683ee7f6fde476bc4a4af05a6373c28bb04369ad8be39de1",
+     "text_sha256": "712fc0891880e87bfc707b33b7386809e5f4c72033aefa31ee24441393539f27",
+     "dims_sha256": "c2c6fed1fb9bc3b0f26ba385e34011f97ae41284b5fc1b5b44944116214ce3a7"
+    },
+    "output_bytes": 319266
+   }
+  },
+  {
+   "file": "01_轻小说_常规/新约 魔法禁书目录VS无头骑士异闻录 十周年纪念合作.epub",
+   "category": "01_轻小说_常规",
+   "reason": "smallest typical",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 23636 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "01_轻小说_常规/新约 魔法禁书目录VS无头骑士异闻录 十周年纪念合作.epub",
+   "category": "01_轻小说_常规",
+   "reason": "smallest typical",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 3,
+    "skipped": 1,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 4（内嵌图 3）· 封面 0 · 文字页 3 · 跳过小图 1"
+    ],
+    "output": {
+     "entries_count": 17,
+     "text_count": 9,
+     "image_count": 4,
+     "valid_image_count": 4,
+     "entries_sha256": "0e9c022fcdc086e279cb6573a4f9beae228d387ba21ff0a4f8148e76120fdfe0",
+     "text_sha256": "98d5c4982ea2e33e26c0dc735e08e5037fb5f25169dcd5065465f7acbb7a6941",
+     "dims_sha256": "1851a0255ccf3f083cc8f9074bc477984d5abd21488e51723d58a770a59ffe34"
+    },
+    "output_bytes": 1768645
+   }
+  },
+  {
+   "file": "02_轻小说_SVG插图/放学后，到异世界咖啡厅喝杯咖啡 完结纪念短篇.epub",
+   "category": "02_轻小说_SVG插图",
+   "reason": "smallest with svg_image_tags",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 28615 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "02_轻小说_SVG插图/放学后，到异世界咖啡厅喝杯咖啡 完结纪念短篇.epub",
+   "category": "02_轻小说_SVG插图",
+   "reason": "smallest with svg_image_tags",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 1 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 9,
+     "text_count": 4,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "962f0b2bbf2b51af6d6deda8ff436bde8f54ca702a9b1148333599456d3405bc",
+     "text_sha256": "9abf6974fbcecf952b8d89d8213bd6bc6ff29d43a9e8173a85174c291f572893",
+     "dims_sha256": "013da5d3e235bf1c9cacb6e8c15d44ef9e3ca81c4e961d2b0d0d8c78798512b9"
+    },
+    "output_bytes": 162992
+   }
+  },
+  {
+   "file": "02_轻小说_SVG插图/作者不详 推理作家的读本 01.epub",
+   "category": "02_轻小说_SVG插图",
+   "reason": "smallest with svg_image_tags",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 33394 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "02_轻小说_SVG插图/作者不详 推理作家的读本 01.epub",
+   "category": "02_轻小说_SVG插图",
+   "reason": "smallest with svg_image_tags",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 9,
+    "skipped": 0,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 1 · 混排页 4（内嵌图 8）· 封面 0 · 文字页 8 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 28,
+     "text_count": 15,
+     "image_count": 9,
+     "valid_image_count": 9,
+     "entries_sha256": "5dff597df9f5b9fcc3aeb62a5c010cfabb0677457e587480f2443db033d07700",
+     "text_sha256": "70e376e94f81c855500cc6ed471082f72a56083ceb09c75c558fa2d1e43e3d5a",
+     "dims_sha256": "67e36eb70f4f2d1ba7d8a392dbd0ab40082b3d3f84f547ce7f0a5e9885e0ea3e"
+    },
+    "output_bytes": 3405875
+   }
+  },
+  {
+   "file": "03_轻小说_插图页密集/不起眼女主角培育法 Memorial.epub",
+   "category": "03_轻小说_插图页密集",
+   "reason": "smallest dense",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 20681 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "03_轻小说_插图页密集/不起眼女主角培育法 Memorial.epub",
+   "category": "03_轻小说_插图页密集",
+   "reason": "smallest dense",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 23,
+    "skipped": 0,
+    "logs": [
+     "      插图页 23（旋转 20）· 图集页 0 · 混排页 4（内嵌图 0）· 封面 0 · 文字页 37 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 102,
+     "text_count": 65,
+     "image_count": 28,
+     "valid_image_count": 28,
+     "entries_sha256": "cb126733d6808a879bb40f6307fd7a151a8f57cd1b53b86d37430647825e26b6",
+     "text_sha256": "c24a85ec2bf4a399bf3edc4f52099214573145149233f221c5843adad8a4080e",
+     "dims_sha256": "e202ef47d4104510375b5e89759a5533eda71794f25b89ba9c32a5bc31ddf275"
+    },
+    "output_bytes": 13022500
+   }
+  },
+  {
+   "file": "03_轻小说_插图页密集/魔弹之王与冻涟的雪姬 07.epub",
+   "category": "03_轻小说_插图页密集",
+   "reason": "smallest dense",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 33468 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "03_轻小说_插图页密集/魔弹之王与冻涟的雪姬 07.epub",
+   "category": "03_轻小说_插图页密集",
+   "reason": "smallest dense",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 31,
+    "skipped": 0,
+    "logs": [
+     "      插图页 21（旋转 2）· 图集页 0 · 混排页 8（内嵌图 10）· 封面 0 · 文字页 7 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 75,
+     "text_count": 37,
+     "image_count": 32,
+     "valid_image_count": 32,
+     "entries_sha256": "7b3b35d6cd3ba4d8997151278446e0b60944349d2ffb98c3d6e386b346fe1fa4",
+     "text_sha256": "c55b746fa7b5ffc2361bd7f610b87a5491f0873f9c97e6bc7070611eadfff9d6",
+     "dims_sha256": "74615ec7bf4ba41d13dd089c5a7d4062f721ce8d3e2420efd420a46e14f22788"
+    },
+    "output_bytes": 14817203
+   }
+  },
+  {
+   "file": "04_轻小说_混排密集/魔法禁书目录 外典书库1.epub",
+   "category": "04_轻小说_混排密集",
+   "reason": "smallest mixed-dense",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 24288 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "04_轻小说_混排密集/魔法禁书目录 外典书库1.epub",
+   "category": "04_轻小说_混排密集",
+   "reason": "smallest mixed-dense",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 18,
+    "skipped": 0,
+    "logs": [
+     "      插图页 5（旋转 0）· 图集页 0 · 混排页 22（内嵌图 12）· 封面 1 · 文字页 6 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 68,
+     "text_count": 34,
+     "image_count": 29,
+     "valid_image_count": 29,
+     "entries_sha256": "8974632f3f0e18bbbd9c28fd9f72610c15d067e036c8db06c0d95cfbf6dd2afc",
+     "text_sha256": "4942131ee22f6b03e4ed6be84e2cd98c149e043c806065cdbcad1eb8e7d6c02e",
+     "dims_sha256": "ab841c432304f069f9854d2de23ad53fd549ad1fd70f33ae18a19a90a8014b6f"
+    },
+    "output_bytes": 11839117
+   }
+  },
+  {
+   "file": "04_轻小说_混排密集/GAMERS电玩咖！动画放送纪念推特连载小说.epub",
+   "category": "04_轻小说_混排密集",
+   "reason": "smallest mixed-dense",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 20687 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "04_轻小说_混排密集/GAMERS电玩咖！动画放送纪念推特连载小说.epub",
+   "category": "04_轻小说_混排密集",
+   "reason": "smallest mixed-dense",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      插图页 0（旋转 0）· 图集页 0 · 混排页 34（内嵌图 0）· 封面 1 · 文字页 4 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 78,
+     "text_count": 39,
+     "image_count": 35,
+     "valid_image_count": 35,
+     "entries_sha256": "08f21c879c29436f3a2597d5e0d045a42d4ad3efc950141ed79a0263cc3ea98b",
+     "text_sha256": "05673eab722ba2be3f4b20615749c5c218124a1088581fd28d0c4ed6b90f6c8a",
+     "dims_sha256": "01d352abe55369531240123e5978187bb92aca88e8cb10cf6db458a6e61f49a5"
+    },
+    "output_bytes": 1955813
+   }
+  },
+  {
+   "file": "05_轻小说_纯文字与免处理/约会大作战DATE A LIVE 短篇2.epub",
+   "category": "05_轻小说_纯文字与免处理",
+   "reason": "need=0 (1 image)",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 38416 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "05_轻小说_纯文字与免处理/约会大作战DATE A LIVE 短篇2.epub",
+   "category": "05_轻小说_纯文字与免处理",
+   "reason": "need=0 (1 image)",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "已适配，无需处理",
+    "done": 0,
+    "skipped": 2,
+    "logs": [
+     "      插图页 2（旋转 0）· 图集页 0 · 混排页 1（内嵌图 0）· 封面 0 · 文字页 11 · 跳过小图 2"
+    ],
+    "output": {
+     "entries_count": 21,
+     "text_count": 16,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "a9f863518c4bd53f7eafa824206edcdf586eb282c485559bdb93e71cb67a8de5",
+     "text_sha256": "c59804f1c37a40a5d63aca2bf5aa935cdf18751443b39ca9536aa334c3fbaf45",
+     "dims_sha256": "6ecaa4842502f42bd069884cf9484243e2bcd8a0c041010326a71a3117d0e11c"
+    },
+    "output_bytes": 130725
+   }
+  },
+  {
+   "file": "05_轻小说_纯文字与免处理/机巧少女不会受伤 短篇.epub",
+   "category": "05_轻小说_纯文字与免处理",
+   "reason": "need=0 (>=3 images)",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 30847 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "05_轻小说_纯文字与免处理/机巧少女不会受伤 短篇.epub",
+   "category": "05_轻小说_纯文字与免处理",
+   "reason": "need=0 (>=3 images)",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "已适配，无需处理",
+    "done": 0,
+    "skipped": 1,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 3（内嵌图 0）· 封面 0 · 文字页 3 · 跳过小图 1"
+    ],
+    "output": {
+     "entries_count": 15,
+     "text_count": 8,
+     "image_count": 3,
+     "valid_image_count": 3,
+     "entries_sha256": "9891b65ecc2da3e9c8c1ad0f7824d875e894093ea9aec4d7846c873e8028378b",
+     "text_sha256": "08f0edbc9e7ce39e0df3c6a9b1837d569b3ba9df458e31a9aaa3a275d81cb170",
+     "dims_sha256": "06c25f0bc14b9e780ba34a453be8d03dcf3a8d4b2e9fc8398d51bf958679f182"
+    },
+    "output_bytes": 171574
+   }
+  },
+  {
+   "file": "06_轻小说_固定版式/我家的食客掌握世界！14.epub",
+   "category": "06_轻小说_固定版式",
+   "reason": "smallest fixed-layout",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 20127 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "06_轻小说_固定版式/我家的食客掌握世界！14.epub",
+   "category": "06_轻小说_固定版式",
+   "reason": "smallest fixed-layout",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 9,
+    "skipped": 0,
+    "logs": [
+     "      插图页 9（旋转 0）· 图集页 0 · 混排页 7（内嵌图 0）· 封面 0 · 文字页 11 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 52,
+     "text_count": 32,
+     "image_count": 16,
+     "valid_image_count": 16,
+     "entries_sha256": "ee5a53c2acd4e7ab516826c1c087c2fd370b9a21c76437fc8d37ac038f034aa3",
+     "text_sha256": "349ad91cd64d0ecd320edd251cf786bf0c4f86a1031285d9149b53c7d45017d6",
+     "dims_sha256": "9fb8da7b0328839ea5e78f18bfcdfe7912a487866dc3b7381fb391fdbd58bee1"
+    },
+    "output_bytes": 3753017
+   }
+  },
+  {
+   "file": "06_轻小说_固定版式/谎言蜜唇遇爱瓦解 01.epub",
+   "category": "06_轻小说_固定版式",
+   "reason": "smallest fixed-layout",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 30020 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "06_轻小说_固定版式/谎言蜜唇遇爱瓦解 01.epub",
+   "category": "06_轻小说_固定版式",
+   "reason": "smallest fixed-layout",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 14,
+    "skipped": 1,
+    "logs": [
+     "      插图页 15（旋转 3）· 图集页 0 · 混排页 6（内嵌图 0）· 封面 0 · 文字页 14 · 跳过小图 1"
+    ],
+    "output": {
+     "entries_count": 66,
+     "text_count": 40,
+     "image_count": 21,
+     "valid_image_count": 21,
+     "entries_sha256": "e3fa4403c7b8aac8b8d543686d0a3dfba93adac8157c51489926352dd706f92e",
+     "text_sha256": "7d847da8eb75915b1a02e885b14dcd823d292add762ea91ab9ab790a8c12f8d7",
+     "dims_sha256": "7f375370beca378df317d03b0c4ae06d31b5eaa024f0c34fdb783337e755ec3b"
+    },
+    "output_bytes": 5511288
+   }
+  },
+  {
+   "file": "07_路径编码与引用边界/不正经的魔术讲师与番外插话.epub",
+   "category": "07_路径编码与引用边界",
+   "reason": "percent_refs>0 (smallest)",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 21842 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "07_路径编码与引用边界/不正经的魔术讲师与番外插话.epub",
+   "category": "07_路径编码与引用边界",
+   "reason": "percent_refs>0 (smallest)",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 3,
+    "skipped": 0,
+    "logs": [
+     "      插图页 3（旋转 0）· 图集页 0 · 混排页 2（内嵌图 0）· 封面 0 · 文字页 15 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 42,
+     "text_count": 24,
+     "image_count": 5,
+     "valid_image_count": 5,
+     "entries_sha256": "ae29efa256efb9df4d36c470ca71a309a896d01ac3a7237264ebd8d9dedfb7ea",
+     "text_sha256": "8569ad8938bf8545b821eede3e21f89c49e9d281a13e8024a8376081447d1f49",
+     "dims_sha256": "926691738923eb6739984e52278b501cb6edffd4f4335410b7450863e918c73c"
+    },
+    "output_bytes": 1886186
+   }
+  },
+  {
+   "file": "07_路径编码与引用边界/有五个姐姐的我就注定要单身了啊 01.epub",
+   "category": "07_路径编码与引用边界",
+   "reason": "dead_refs>0 (smallest)",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 37590 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "07_路径编码与引用边界/有五个姐姐的我就注定要单身了啊 01.epub",
+   "category": "07_路径编码与引用边界",
+   "reason": "dead_refs>0 (smallest)",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 3,
+    "skipped": 1,
+    "logs": [
+     "      插图页 3（旋转 0）· 图集页 0 · 混排页 5（内嵌图 1）· 封面 0 · 文字页 4 · 跳过小图 1"
+    ],
+    "output": {
+     "entries_count": 25,
+     "text_count": 14,
+     "image_count": 7,
+     "valid_image_count": 7,
+     "entries_sha256": "2ff6da58a982aa2ca1f716117e1f7f9ed815aa71ca2e49bf8f7ebf1113b7f681",
+     "text_sha256": "1c86ef8759a51cf2d2380a3ced40c18cec549ad89b7813f408f8f1e31e5e90d7",
+     "dims_sha256": "13c189ce2b3af36266f2b1bb0d48da479c89fd0e577fe82e8edec44bd8500711"
+    },
+    "output_bytes": 1908695
+   }
+  },
+  {
+   "file": "08_资源边界与未识别/平凡职业造就世界最强 后日谈 雫.epub",
+   "category": "08_资源边界与未识别",
+   "reason": "cover_only_opf (1 image)",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 29606 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "08_资源边界与未识别/平凡职业造就世界最强 后日谈 雫.epub",
+   "category": "08_资源边界与未识别",
+   "reason": "cover_only_opf (1 image)",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      插图页 0（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 1 · 文字页 5 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 10,
+     "text_count": 5,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "4779bfd9d060f6f511ed46ddf0cce8e1836941ceeaadff4cd37efcd6ab5104a5",
+     "text_sha256": "79e564180f809abe1249c8dfafd485f9fb2b30e2b7332673313aa9efe828da5d",
+     "dims_sha256": "18f492abca25f543efca99c48644e68b7ae43ba59668b642dd0fde98c62c8c9e"
+    },
+    "output_bytes": 140622
+   }
+  },
+  {
+   "file": "08_资源边界与未识别/在地铁拯救美少女后默默离去的我，成了举国知名的英雄。 03.epub",
+   "category": "08_资源边界与未识别",
+   "reason": "webp>0 (smallest)",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 21560 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "08_资源边界与未识别/在地铁拯救美少女后默默离去的我，成了举国知名的英雄。 03.epub",
+   "category": "08_资源边界与未识别",
+   "reason": "webp>0 (smallest)",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 14,
+    "skipped": 0,
+    "logs": [
+     "      插图页 6（旋转 4）· 图集页 0 · 混排页 7（内嵌图 7）· 封面 1 · 文字页 21 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 70,
+     "text_count": 37,
+     "image_count": 17,
+     "valid_image_count": 17,
+     "entries_sha256": "9995c766b46c8fa00a5bbd0db3fae6d6be15f5534750c9a4f2987f00271aea5a",
+     "text_sha256": "784cae18b9438f61fddf6e969f3f3e8b9f029e7836fdfa343a0cda4a99ba734a",
+     "dims_sha256": "3164098dcc39d1c5ebccd3e0bdf4ea44f82f49c75eb3e8625349340c2bd9ad38"
+    },
+    "output_bytes": 4740580
+   }
+  },
+  {
+   "file": "09_体积极端/末日乐园的葬花少女 短篇.epub",
+   "category": "09_体积极端",
+   "reason": "smallest",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 22688 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "09_体积极端/末日乐园的葬花少女 短篇.epub",
+   "category": "09_体积极端",
+   "reason": "smallest",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "已适配，无需处理",
+    "done": 0,
+    "skipped": 1,
+    "logs": [
+     "      插图页 1（旋转 0）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 2 · 跳过小图 1"
+    ],
+    "output": {
+     "entries_count": 8,
+     "text_count": 3,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "7030d6532338740f416e179e3a4ce68a2459ea7524b80a92a2e4fd848ce15099",
+     "text_sha256": "b0da17e334f23c7d88bb829d9a3849ed76258d87d42a8e62d56c0a556b82caea",
+     "dims_sha256": "c9779a648684102b27b70939a88489cf6e279db7a7f26044b59e1ab1c7b9d98e"
+    },
+    "output_bytes": 55644
+   }
+  },
+  {
+   "file": "09_体积极端/我的姐姐有中二病07.epub",
+   "category": "09_体积极端",
+   "reason": "largest with <=15 images",
+   "case": "comic",
+   "result": {
+    "ok": false,
+    "msg": "文字版（正文约 27371 字），已跳过",
+    "done": 0,
+    "skipped": 0,
+    "logs": []
+   }
+  },
+  {
+   "file": "09_体积极端/我的姐姐有中二病07.epub",
+   "category": "09_体积极端",
+   "reason": "largest with <=15 images",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 12,
+    "skipped": 0,
+    "logs": [
+     "      插图页 4（旋转 0）· 图集页 0 · 混排页 6（内嵌图 8）· 封面 0 · 文字页 7 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 36,
+     "text_count": 19,
+     "image_count": 13,
+     "valid_image_count": 13,
+     "entries_sha256": "ac5c019f6bbba812125968d872ab9b4f784f8e3a3792940660b6cabca160c7fd",
+     "text_sha256": "b4bb98dffa4618f9c8490a9c6c7cf3e8746a02aa895f9f1902914179944b0799",
+     "dims_sha256": "8ce045e0ba6786eb9a07cf72545d2b8f2dd7346f61abf24cb4e0e178c393e40c"
+    },
+    "output_bytes": 10813168
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 短篇 某一年的生日.epub",
+   "category": "10_漫画模式",
+   "reason": "点对点",
+   "case": "comic",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 2 个样式/页面文件"
+    ],
+    "output": {
+     "entries_count": 8,
+     "text_count": 3,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "3cbc67620aff686027f431eedee3e3bd28cbc48179e7c8ba2b3b9b371334de52",
+     "text_sha256": "4b139e9fc74ca71aba9572ab3be2b944b96a3e5d4e3c67522fa00d4f57d0a1ed",
+     "dims_sha256": "344b0531b63b8cced9a044d59d49d1c485542b30a8f120b1b97695cf30890232"
+    },
+    "output_bytes": 343024
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 短篇 某一年的生日.epub",
+   "category": "10_漫画模式",
+   "reason": "点对点",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      插图页 0（旋转 0）· 图集页 0 · 混排页 1（内嵌图 1）· 封面 0 · 文字页 1 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 8,
+     "text_count": 3,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "3cbc67620aff686027f431eedee3e3bd28cbc48179e7c8ba2b3b9b371334de52",
+     "text_sha256": "9f5a7e494c23284e095d76d9f6e928d896565e079dc1803c5a786c2ac294765e",
+     "dims_sha256": "cff907955b56b5475dacf8c09498f59dd91d71867a47c2ff6d0c0f1f7affc966"
+    },
+    "output_bytes": 352600
+   }
+  },
+  {
+   "file": "10_漫画模式/电波女与青春男 外传 请让我回家.epub",
+   "category": "10_漫画模式",
+   "reason": "wide 需放大 (smallest)",
+   "case": "comic",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "e1c5ad769c960cfb41d6d32eec42195e1218084e29b9560c96f01538b832207b",
+     "text_sha256": "b942cabd62d553d30a6c5bfb234ebaf9b1aa882eb45c66f908bc7a3e1dbe68de",
+     "dims_sha256": "73b2438a79d66cf887861411d0907425f58034ca7ea2ff72209c372ddf0f8aeb"
+    },
+    "output_bytes": 264929
+   }
+  },
+  {
+   "file": "10_漫画模式/电波女与青春男 外传 请让我回家.epub",
+   "category": "10_漫画模式",
+   "reason": "wide 需放大 (smallest)",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      插图页 0（旋转 0）· 图集页 0 · 混排页 1（内嵌图 1）· 封面 0 · 文字页 2 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "e1c5ad769c960cfb41d6d32eec42195e1218084e29b9560c96f01538b832207b",
+     "text_sha256": "b40c33f6d5e3b9a6db49c60de953a082d10062c564ea6339a717363f3959308a",
+     "dims_sha256": "6166c8d2c68b7494629f6fa31c6bb86d8a71936065bd001f2e1bf70d5701622b"
+    },
+    "output_bytes": 231422
+   }
+  },
+  {
+   "file": "10_漫画模式/电波女与青春男 外传 请让我回家.epub",
+   "category": "10_漫画模式",
+   "reason": "wide 需放大 (smallest)",
+   "case": "comic_rotate_cw",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 1,
+    "skipped": 0,
+    "logs": [
+     "      图片 1 张，需处理 1 张，其中横跨页旋转 1 张",
+     "      改写 3 个样式/页面文件"
+    ],
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 1,
+     "valid_image_count": 1,
+     "entries_sha256": "e1c5ad769c960cfb41d6d32eec42195e1218084e29b9560c96f01538b832207b",
+     "text_sha256": "b942cabd62d553d30a6c5bfb234ebaf9b1aa882eb45c66f908bc7a3e1dbe68de",
+     "dims_sha256": "91dcc76fab4404451136276440a1756b16696cb8ff8ad022c09676e441fd1c6d"
+    },
+    "output_bytes": 328559
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 拂晓天空与繁星滑落之夜.epub",
+   "category": "10_漫画模式",
+   "reason": "wide 需缩小",
+   "case": "comic",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "bf573bf5b59254c590efc64c10852a672a896bdd49d74acaf7ed32e917b7f844",
+     "text_sha256": "61c3eb28594da06861c586ed38ab847b7f2fd88977c068e5ebf49b22d255d62c",
+     "dims_sha256": "cde998a56800faf3ad6121a239e813d5e019785fd464d5f85998e7e438f95c4f"
+    },
+    "output_bytes": 786335
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 拂晓天空与繁星滑落之夜.epub",
+   "category": "10_漫画模式",
+   "reason": "wide 需缩小",
+   "case": "novel",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      插图页 2（旋转 2）· 图集页 0 · 混排页 0（内嵌图 0）· 封面 0 · 文字页 2 · 跳过小图 0"
+    ],
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "bf573bf5b59254c590efc64c10852a672a896bdd49d74acaf7ed32e917b7f844",
+     "text_sha256": "4ebb02c03dd64afb4fe7503fe137afaa893e9a013bfcb904460676cb16108d88",
+     "dims_sha256": "0ba0a387f900ab6259f8db48327d4eda7532cf7432adbb9969e9ca6318ed09b9"
+    },
+    "output_bytes": 1402615
+   }
+  },
+  {
+   "file": "10_漫画模式/噬血狂袭 拂晓天空与繁星滑落之夜.epub",
+   "category": "10_漫画模式",
+   "reason": "wide 需缩小",
+   "case": "comic_rotate_cw",
+   "result": {
+    "ok": true,
+    "msg": "完成",
+    "done": 2,
+    "skipped": 0,
+    "logs": [
+     "      图片 2 张，需处理 2 张，其中横跨页旋转 2 张",
+     "      改写 4 个样式/页面文件"
+    ],
+    "output": {
+     "entries_count": 10,
+     "text_count": 4,
+     "image_count": 2,
+     "valid_image_count": 2,
+     "entries_sha256": "bf573bf5b59254c590efc64c10852a672a896bdd49d74acaf7ed32e917b7f844",
+     "text_sha256": "61c3eb28594da06861c586ed38ab847b7f2fd88977c068e5ebf49b22d255d62c",
+     "dims_sha256": "0ba0a387f900ab6259f8db48327d4eda7532cf7432adbb9969e9ca6318ed09b9"
+    },
+    "output_bytes": 1403112
+   }
+  }
+ ]
+}

@@ -253,7 +253,6 @@ fn real_books_two_pass_idempotency_matches_baseline() {
     let target = NovelTarget::new(1440, 1920, 1300, true, 1);
     let mut opts = Options::new("spline", 2);
     opts.workers = 1;
-    opts.ffmpeg = None;
     opts.calibre = None;
 
     let t0 = Instant::now();

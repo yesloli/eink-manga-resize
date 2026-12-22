@@ -84,7 +84,6 @@ fn options_for_case(case: &serde_json::Value) -> Options {
     let rotate_dir = case["rotate_dir"].as_i64().unwrap_or(1);
     let mut opts = Options::new("spline", 2).with_rotate(rotate_spread, rotate_dir);
     opts.workers = 1;
-    opts.ffmpeg = None;
     opts.calibre = None;
     opts
 }

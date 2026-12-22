@@ -2,7 +2,8 @@
 //!
 //! Baseline: `tools/oracle/baselines/image_backend.json` from
 //! `tools/oracle/export_image_backend.py` (quality table, Pillow sizes on a
-//! deterministic noise image, exact ffmpeg output hashes on fixture inputs).
+//! deterministic noise image). The old ffmpeg byte-parity cases are obsolete:
+//! v2.2 removed the ffmpeg backend and always uses the built-in encoder.
 
 use std::fmt::Write as _;
 use std::fs;
@@ -12,10 +13,9 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use image::{DynamicImage, ImageReader, Rgb, RgbImage};
 use mrz_core::comic::Options;
 use mrz_core::image_backend::{
-    native_jpeg_quality, pillow_quality, resize_image, resize_with_ffmpeg, resize_with_image,
-    rotate_and_resize, BackendUsed, PILLOW_QUALITY,
+    native_jpeg_quality, pillow_quality, resize_image, resize_with_image, rotate_and_resize,
+    NATIVE_JPEG_QUALITY, PILLOW_QUALITY,
 };
-use sha2::{Digest, Sha256};
 
 const BASELINE: &str = include_str!("../../../tools/oracle/baselines/image_backend.json");
 
@@ -50,17 +50,6 @@ fn repo_root() -> PathBuf {
 
 fn baseline() -> serde_json::Value {
     serde_json::from_str(BASELINE).expect("image backend baseline JSON")
-}
-
-fn sha256_hex(bytes: &[u8]) -> String {
-    let mut hasher = Sha256::new();
-    hasher.update(bytes);
-    let digest = hasher.finalize();
-    let mut s = String::with_capacity(digest.len() * 2);
-    for b in digest.iter() {
-        let _ = write!(s, "{b:02x}");
-    }
-    s
 }
 
 fn noise_image() -> RgbImage {
@@ -109,6 +98,14 @@ fn pillow_quality_matches_python_baseline() {
 }
 
 #[test]
+fn native_jpeg_quality_matches_pillow_table() {
+    assert_eq!(NATIVE_JPEG_QUALITY, PILLOW_QUALITY);
+    for q in 1..=8i64 {
+        assert_eq!(native_jpeg_quality(q), pillow_quality(q), "q={q}");
+    }
+}
+
+#[test]
 fn native_jpeg_quality_tiers_monotonic_and_noise_ratio_sanity() {
     let doc = baseline();
     let td = TempDir::new("jpeg");
@@ -146,20 +143,19 @@ fn native_jpeg_quality_tiers_monotonic_and_noise_ratio_sanity() {
             "JPEG size must not grow when quality tier gets lower:\n{table}"
         );
     }
-    // The native JPEG table is calibrated on real illustrations (size ~1.03x,
-    // PSNR within ~1 dB of Pillow, see image_backend.rs). Pure random noise is
-    // the encoder's worst case for the baseline 4:2:2/no-optimize Rust encoder,
-    // so its size ratio is expected around 1.5–1.85x; the band still catches
-    // regressions to the old noise-calibrated low-quality table (~0.9–1.0x).
+    // Both encoders now use the same quality numbers (Pillow's table) and
+    // 4:2:0 chroma; `jpeg-encoder`'s baseline + off-by-default Huffman
+    // optimization is slightly larger than Pillow's optimize+progressive
+    // output, so the pure-noise size ratio sits a little above 1.0.
     for (idx, ratio) in ratios.iter().enumerate() {
         assert!(
-            *ratio > 1.30 && *ratio < 2.10,
-            "q{} noise size ratio {ratio:.3} out of sanity range [1.30, 2.10]\n{table}",
+            *ratio > 0.90 && *ratio < 1.35,
+            "q{} noise size ratio {ratio:.3} out of sanity range [0.90, 1.35]\n{table}",
             idx + 1
         );
     }
     // make the measured table visible with `--nocapture`
-    eprintln!("native JPEG sizes (480x360 noise, quality tier -> re-calibrated q):\n{table}");
+    eprintln!("native JPEG sizes (480x360 noise, quality tier -> Pillow q):\n{table}");
 }
 
 #[test]
@@ -230,123 +226,34 @@ fn webp_output_is_valid_and_size_reasonable() {
     );
 }
 
-/// `ffmpeg` on PATH is an optional external tool (README: 没有 ffmpeg 时自动使用
-/// 内置缩放). Tests that need real ffmpeg byte-parity skip when it is absent
-/// (e.g. a clean CI runner), matching the real-corpus `#[ignore]` convention.
-fn ffmpeg_available() -> bool {
-    std::process::Command::new("ffmpeg")
-        .arg("-version")
-        .output()
-        .map(|o| o.status.success())
-        .unwrap_or(false)
-}
-
+/// v2.2: `resize_image` always uses the built-in backend and maps
+/// `Options.quality` through the Pillow-matching table.
 #[test]
-fn ffmpeg_cases_match_python_output_bytes() {
-    if !ffmpeg_available() {
-        eprintln!(
-            "SKIP: ffmpeg not available in PATH; node 7 ffmpeg byte-parity baseline requires it"
-        );
-        return;
-    }
-    let doc = baseline();
-    let root = repo_root();
-    let td = TempDir::new("ffmpeg");
-    for case in doc["ffmpeg_cases"].as_array().expect("ffmpeg_cases array") {
-        let name = case["name"].as_str().unwrap();
-        let input = root.join(case["input"].as_str().unwrap());
-        let tw = case["tw"].as_u64().unwrap() as u32;
-        let th = case["th"].as_u64().unwrap() as u32;
-        let fmt = case["fmt"].as_str().unwrap();
-        let filter = case["filter"].as_str().unwrap();
-        let quality = case["quality"].as_i64().unwrap();
-        let rot = case["rot"].as_u64().unwrap() as u8;
-        let opts = Options::new(filter, quality);
-        let out = td.path().join(format!("{name}.{}", fmt.to_lowercase()));
-        resize_with_ffmpeg("ffmpeg", &input, &out, tw, th, &opts, fmt, rot)
-            .unwrap_or_else(|e| panic!("{name}: {e}"));
-        let bytes = fs::read(&out).unwrap();
-        assert_eq!(
-            bytes.len() as u64,
-            case["size_bytes"].as_u64().unwrap(),
-            "{name}: size mismatch"
-        );
-        assert_eq!(
-            sha256_hex(&bytes),
-            case["output_sha256"].as_str().unwrap(),
-            "{name}: output bytes differ from Python ffmpeg baseline"
-        );
-    }
-}
-
-#[test]
-fn resize_image_prefers_ffmpeg_and_falls_back_to_native() {
-    if !ffmpeg_available() {
-        eprintln!("SKIP: ffmpeg not available in PATH; preferring-ffmpeg dispatch requires it");
-        return;
-    }
+fn resize_image_always_uses_native_backend() {
     let root = repo_root();
     let src = root.join("fixtures/images/sample_png_640x480.png");
     let opts = Options::new("spline", 2);
     let td = TempDir::new("dispatch");
 
-    let out_ff = td.path().join("ff.png");
-    let used = resize_image(Some("ffmpeg"), &src, &out_ff, 320, 240, &opts, 0).unwrap();
-    assert_eq!(used, BackendUsed::Ffmpeg);
-    let img = decode(&out_ff);
+    let out = td.path().join("native.png");
+    resize_image(&src, &out, 320, 240, &opts, 0).unwrap();
+    let img = decode(&out);
     assert_eq!((img.width(), img.height()), (320, 240));
 
-    // invalid ffmpeg path -> native fallback, PNG source stays PNG
-    let out_native = td.path().join("native.png");
-    let used = resize_image(
-        Some("Z:/definitely/no-such/ffmpeg.exe"),
-        &src,
-        &out_native,
-        320,
-        240,
-        &opts,
-        0,
-    )
-    .unwrap();
-    assert_eq!(used, BackendUsed::Native);
-    let img = decode(&out_native);
+    // JPEG source keeps JPEG output with the mapped Pillow-style tier
+    // quality (tier 2 = q92) and the built-in jpeg-encoder.
+    let src_jpg = root.join("fixtures/images/sample_jpg_641x481.jpg");
+    let out_jpg = td.path().join("native.jpg");
+    resize_image(&src_jpg, &out_jpg, 320, 240, &opts, 0).unwrap();
+    let bytes = fs::read(&out_jpg).unwrap();
+    assert_eq!(&bytes[..2], &[0xFF, 0xD8], "JPEG magic");
+    let img = decode(&out_jpg);
     assert_eq!((img.width(), img.height()), (320, 240));
 
-    let out_none = td.path().join("none.png");
-    assert_eq!(
-        resize_image(None, &src, &out_none, 100, 80, &opts, 0).unwrap(),
-        BackendUsed::Native
-    );
-    assert_eq!(decode(&out_none).width(), 100);
-}
-
-/// In-place EPUB jobs write to `<orig>.mrz_tmp`: ffmpeg must still succeed
-/// through an explicit `-f` muxer instead of failing and falling back.
-#[test]
-fn ffmpeg_writes_mrz_tmp_destination_for_all_formats() {
-    if !ffmpeg_available() {
-        eprintln!("SKIP: ffmpeg not available in PATH; mrz_tmp ffmpeg test requires it");
-        return;
-    }
-    let root = repo_root();
-    let src = root.join("fixtures/images/sample_png_640x480.png");
-    let opts = Options::new("spline", 2);
-    let td = TempDir::new("fftmp");
-    for (fmt, ext, want) in [
-        ("JPEG", "jpg", image::ImageFormat::Jpeg),
-        ("PNG", "png", image::ImageFormat::Png),
-        ("WEBP", "webp", image::ImageFormat::WebP),
-        ("GIF", "gif", image::ImageFormat::Gif),
-    ] {
-        let dst = td.path().join(format!("out.{ext}.mrz_tmp"));
-        resize_with_ffmpeg("ffmpeg", &src, &dst, 320, 240, &opts, fmt, 0)
-            .unwrap_or_else(|e| panic!("{fmt} to .mrz_tmp failed: {e}"));
-        let bytes = fs::read(&dst).unwrap();
-        assert!(bytes.len() > 100, "{fmt} output too small");
-        let img = decode(&dst);
-        assert_eq!((img.width(), img.height()), (320, 240), "{fmt} dims");
-        assert_eq!(image::guess_format(&bytes).ok(), Some(want), "{fmt} format");
-    }
+    // Unknown/garbled source falls back to JPEG format name (same dispatch).
+    let garbage = td.path().join("garbage.bin");
+    fs::write(&garbage, b"not an image").unwrap();
+    assert!(resize_image(&garbage, &td.path().join("x.jpg"), 100, 80, &opts, 0).is_err());
 }
 
 #[test]

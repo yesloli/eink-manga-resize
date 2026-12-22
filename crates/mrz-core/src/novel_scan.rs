@@ -482,7 +482,7 @@ pub fn scan_novel_paths(
     target: &NovelTarget,
     threads: usize,
 ) -> Vec<NovelScanInfo> {
-    let threads = threads.clamp(1, 2);
+    let threads = threads.clamp(1, 16);
     if threads <= 1 || paths.len() <= 1 {
         return paths.iter().map(|p| scan_novel(p, target)).collect();
     }

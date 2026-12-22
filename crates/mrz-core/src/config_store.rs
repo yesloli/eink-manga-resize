@@ -1,6 +1,7 @@
 //! Configuration persistence, sanitisation and migration (node 23).
 //!
 //! Mirrors the shared Python config at `%APPDATA%\MangaResize\config.json`
+//! (v2.2: `ffmpeg` key dropped, `workers` tier added; see `config.rs`).
 //! (`manga_resize.py::config_path/load_cfg/save_cfg` and
 //! `studio/backend.py::_sanitize_cfg/_as_int/_as_bool/...`):
 //! - `load_config` reads JSON (corrupt / non-object / missing -> defaults),
@@ -40,8 +41,7 @@ use crate::comic::FILTERS;
 use crate::config::{Config, CONFIG_KEYS};
 
 const STR_KEYS: &[&str] = &[
-    "mode", "brand", "model", "filter", "out_mode", "out_dir", "ffmpeg", "calibre", "geom",
-    "module",
+    "mode", "brand", "model", "filter", "out_mode", "out_dir", "calibre", "geom", "module",
 ];
 const INT_KEYS: &[&str] = &[
     "width",
@@ -52,6 +52,7 @@ const INT_KEYS: &[&str] = &[
     "nv_h",
     "nv_col",
     "nv_rot",
+    "workers",
 ];
 const BOOL_KEYS: &[&str] = &["scan_subdirs", "overwrite", "rotate_spread", "nv_rot_on"];
 
@@ -220,7 +221,6 @@ pub fn sanitize_cfg(raw: &Value, base: &Config) -> Config {
                 "filter" => c.filter = s,
                 "out_mode" => c.out_mode = s,
                 "out_dir" => c.out_dir = s,
-                "ffmpeg" => c.ffmpeg = s,
                 "calibre" => c.calibre = s,
                 "geom" => c.geom = s,
                 "module" => c.module = s,
@@ -258,6 +258,7 @@ pub fn sanitize_cfg(raw: &Value, base: &Config) -> Config {
                 "nv_h" => base.nv_h,
                 "nv_col" => base.nv_col,
                 "nv_rot" => base.nv_rot,
+                "workers" => base.workers,
                 _ => 0,
             };
             let n = as_int(v, fallback);
@@ -270,6 +271,7 @@ pub fn sanitize_cfg(raw: &Value, base: &Config) -> Config {
                 "nv_h" => c.nv_h = n,
                 "nv_col" => c.nv_col = n,
                 "nv_rot" => c.nv_rot = n,
+                "workers" => c.workers = n,
                 _ => {}
             }
         }
@@ -294,6 +296,7 @@ pub fn sanitize_cfg(raw: &Value, base: &Config) -> Config {
     c.nv_h = c.nv_h.clamp(200, 20_000);
     c.nv_col = c.nv_col.clamp(100, 20_000);
     c.nv_rot = if c.nv_rot == 2 { 2 } else { 1 };
+    c.workers = crate::config::normalize_workers(c.workers);
     // Python `_sanitize_cfg` never copies `custom_devices` from `raw`; the
     // base config's dict is kept (Studio settings apply keeps the catalog's
     // custom devices; custom-device editing goes through `set_custom_devices`).
@@ -348,7 +351,8 @@ pub fn load_config(path: &Path) -> ConfigState {
     let unknown = obj
         .map(|o| {
             o.iter()
-                .filter(|(k, _)| !is_known(k))
+                // v2.2: legacy `ffmpeg` keys are dropped (neither typed nor preserved).
+                .filter(|(k, _)| !is_known(k) && k.as_str() != "ffmpeg")
                 .map(|(k, v)| (k.clone(), v.clone()))
                 .collect()
         })
