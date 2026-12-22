@@ -6,7 +6,7 @@
     <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
     <img alt="rust" src="https://img.shields.io/badge/rust-1.95%2B-orange">
     <img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-lightgrey">
-    <img alt="version" src="https://img.shields.io/badge/version-v2.1-blue">
+    <img alt="version" src="https://img.shields.io/badge/version-v2.1.1-blue">
   </p>
 </div>
 
@@ -56,8 +56,8 @@
 ## 快速开始
 
 1. 到 [Releases](../../releases) 下载最新版本：
-   - `eink-manga-resize-v2.1.0-windows-x64.exe`（单文件，约 27 MB，双击即用）
-   - `eink-manga-resize-v2.1.0-windows-x64-portable.zip`（含 `mrz-gui.exe`、`mrz-cli.exe` 与第三方许可证 / 声明）
+   - `eink-manga-resize-v2.1.1-windows-x64.exe`（单文件，约 27 MB，双击即用）
+   - `eink-manga-resize-v2.1.1-windows-x64-portable.zip`（含 `mrz-gui.exe`、`mrz-cli.exe` 与第三方许可证 / 声明）
 2. 拖动电子书或文件夹到窗口，或点「添加文件 / 添加文件夹」。
 3. 选择目标设备（或手动填屏幕宽高）、轻小说版心、输出方式，点「预演扫描」确认，再点「开始处理」。
 
@@ -67,7 +67,7 @@
 
 ## 与 v1.x（Python 版）的关系
 
-| | v2.1（Rust 原生，当前） | v1.4（Python 旧版，保留） |
+| | v2.1.1（Rust 原生，当前） | v1.4（Python 旧版，保留） |
 |---|---|---|
 | 下载 | 本 Release | `v1.4` Release（经典版 + Studio 版） |
 | 运行时 | **单 EXE，无额外运行时** | 经典版无依赖；Studio 需 WebView2 + .NET Framework 4.7.2+ |

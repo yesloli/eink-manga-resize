@@ -49,6 +49,63 @@ pub fn probe_cjk(ctx: &egui::Context) -> (bool, f32) {
     })
 }
 
+/// Load the Apple-like system UI fonts (Segoe UI + Microsoft YaHei, plus a
+/// bold/semibold family `"bold"`, supplied by `widgets::bold`).
+fn system_ui_defs() -> Option<(FontDefinitions, Option<String>)> {
+    let windir = std::env::var("WINDIR").unwrap_or_else(|_| "C:\\Windows".to_owned());
+    let dir = PathBuf::from(windir).join("Fonts");
+    let read = |name: &str| fs::read(dir.join(name)).ok();
+    let mut defs = FontDefinitions::default();
+    let mut prop_keys: Vec<String> = Vec::new();
+    let mut fallback: Option<String> = None;
+    for name in ["segoeui.ttf", "msyh.ttc", "Deng.ttf", "simhei.ttf"] {
+        if let Some(bytes) = read(name) {
+            let key = format!("mrz-{}", name.to_ascii_lowercase().replace('.', "-"));
+            defs.font_data
+                .insert(key.clone(), Arc::new(FontData::from_owned(bytes)));
+            prop_keys.push(key);
+            if fallback.is_none() && ["msyh.ttc", "Deng.ttf", "simhei.ttf"].contains(&name) {
+                fallback = Some(dir.join(name).display().to_string());
+            }
+            if name == "msyh.ttc"
+                || (name == "segoeui.ttf" && prop_keys.len() == 1 && read("msyh.ttc").is_none())
+            {
+                // once we have a CJK font there is no need to also load Deng/simhei
+                if name == "msyh.ttc" {
+                    break;
+                }
+            }
+        }
+    }
+    if prop_keys.is_empty() {
+        return None;
+    }
+    let prop = defs.families.entry(FontFamily::Proportional).or_default();
+    for key in prop_keys.iter().rev() {
+        prop.insert(0, key.clone());
+    }
+    // Bold family: Segoe UI Bold + YaHei Bold; fall back to regular fonts if missing.
+    let mut bold_keys: Vec<String> = Vec::new();
+    for name in ["segoeuib.ttf", "msyhbd.ttc"] {
+        if let Some(bytes) = read(name) {
+            let key = format!("mrz-{}", name.to_ascii_lowercase().replace('.', "-"));
+            defs.font_data
+                .insert(key.clone(), Arc::new(FontData::from_owned(bytes)));
+            bold_keys.push(key);
+        }
+    }
+    if bold_keys.is_empty() {
+        bold_keys = defs
+            .families
+            .get(&FontFamily::Proportional)
+            .cloned()
+            .unwrap_or_default();
+    }
+    defs.families
+        .insert(FontFamily::Name(Arc::from("bold")), bold_keys);
+    Some((defs, fallback))
+}
+
 /// Install fonts on `ctx` and report whether Chinese glyphs are available.
 ///
 /// `add_system_provider` should be `true` for standalone headless contexts;
@@ -61,11 +118,22 @@ pub fn install(ctx: &egui::Context, add_system_provider: bool) -> FontInstall {
         ));
     }
 
+    let ui_fallback = match system_ui_defs() {
+        Some((defs, fb)) => {
+            ctx.set_fonts(defs);
+            // Apply pending font definitions before measuring (discard pending
+            // textures; headless callers have no GPU uploader).
+            let mut pass = ctx.run_ui(egui::RawInput::default(), |_| {});
+            pass.textures_delta.clear();
+            fb
+        }
+        None => None,
+    };
     let (ok, width) = probe_cjk(ctx);
     if ok {
         return FontInstall {
             system_provider: add_system_provider,
-            fallback: None,
+            fallback: ui_fallback,
             cjk_ok: true,
             sample_width: width,
         };
@@ -88,10 +156,6 @@ pub fn install(ctx: &egui::Context, add_system_provider: bool) -> FontInstall {
             .or_default()
             .push(name);
         ctx.set_fonts(defs);
-        // `set_fonts` schedules the new definitions for the next pass. Our
-        // probe above already laid out text in this pass, so run one empty
-        // pass to apply the pending fonts before measuring again. Headless
-        // callers have no GPU uploader, so discard the texture deltas.
         let mut pass = ctx.run_ui(egui::RawInput::default(), |_| {});
         pass.textures_delta.clear();
         let (ok, width) = probe_cjk(ctx);

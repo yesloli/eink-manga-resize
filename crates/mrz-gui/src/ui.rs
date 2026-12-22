@@ -518,7 +518,7 @@ fn draw_topbar(app: &mut GuiApp, ui: &Ui, painter: &egui::Painter, t: &Tokens, t
         Pos2::new(title_x, cy - 9.0),
         Align2::LEFT_CENTER,
         "文件库",
-        widgets::font(20.0),
+        widgets::bold(20.0),
         t.text_primary,
     );
     let title_w = widgets::text_width(&ctx, "文件库", 20.0);
@@ -785,7 +785,7 @@ fn draw_stats(
             Pos2::new(r.min.x + 62.0, r.center().y - 9.0),
             Align2::LEFT_CENTER,
             num,
-            widgets::font(23.0),
+            widgets::bold(23.0),
             t.text_primary,
         );
         painter.text(
@@ -1233,7 +1233,7 @@ fn draw_empty_state(app: &mut GuiApp, ui: &Ui, painter: &egui::Painter, t: &Toke
         Pos2::new(cx, ill.max.y + 34.0),
         Align2::CENTER_CENTER,
         "从书库开始，给每一页找对像素",
-        widgets::font(19.0),
+        widgets::bold(19.0),
         t.text_primary,
     );
     for (i, line) in [
@@ -1953,7 +1953,7 @@ fn section_header(
         Pos2::new(rect.min.x + 48.0, cy),
         Align2::LEFT_CENTER,
         title,
-        widgets::font(14.0),
+        widgets::bold(14.0),
         t.text_primary,
     );
     cy
@@ -2090,7 +2090,7 @@ fn draw_target_card(app: &mut GuiApp, ui: &Ui, t: &Tokens, rect: Rect) {
             Pos2::new(tx, dev_box.min.y + 26.0),
             Align2::LEFT_CENTER,
             &res_text,
-            widgets::font(20.0),
+            widgets::bold(20.0),
             t.text_primary,
         );
         let meta = dv.meta.clone();
@@ -2453,14 +2453,14 @@ fn draw_output_card(app: &mut GuiApp, ui: &mut Ui, t: &Tokens, rect: Rect) {
             resp.hovered() && !active,
             0.12,
         );
-        let idle_fill = widgets::mix_color(t.input_fill, t.accent_soft, h * 0.9);
+        let idle_fill = widgets::mix_color(t.input_fill, t.accent_soft, h);
         let fill = widgets::mix_color(idle_fill, t.accent, p);
         painter.add(
             egui::Shadow {
                 offset: [0, 3],
                 blur: 10,
                 spread: 0,
-                color: widgets::fade_color(Color32::from_rgb(0, 122, 255), 0.28 * p),
+                color: widgets::fade_color(Color32::from_rgb(0, 122, 255), 0.30 * p),
             }
             .as_shape(r, t.tile()),
         );
@@ -2469,39 +2469,26 @@ fn draw_output_card(app: &mut GuiApp, ui: &mut Ui, t: &Tokens, rect: Rect) {
             r,
             t.tile(),
             Stroke::new(
-                1.0 + 0.8 * p,
+                1.0 + 0.6 * p,
                 widgets::mix_color(widgets::mix_color(t.input_stroke, t.accent, h), t.accent, p),
             ),
             StrokeKind::Inside,
         );
-        let dot = Pos2::new(r.min.x + 16.0, r.min.y + 18.0);
-        let ring = widgets::mix_color(
-            widgets::mix_color(t.text_muted, t.accent, h),
-            t.text_on_accent,
-            p,
-        );
-        painter.circle_filled(
-            dot,
-            6.0,
-            widgets::mix_color(t.input_fill, t.text_on_accent, p * 0.18),
-        );
-        if p > 0.01 {
-            painter.circle_filled(dot, 2.2, widgets::fade_color(t.text_on_accent, p));
-        }
-        painter.circle_stroke(dot, 6.0, Stroke::new(1.2, ring));
+        // Apple-style selection card: solid accent fill + white semibold title;
+        // no inline radio dot so the full label fits the narrow inspector column.
         painter.text(
-            Pos2::new(dot.x + 12.0, dot.y),
+            Pos2::new(r.min.x + 10.0, r.min.y + 17.0),
             Align2::LEFT_CENTER,
-            widgets::fit_text(&ctx, title, 12.0, tw - 38.0),
-            widgets::font(12.0),
+            widgets::fit_text(&ctx, title, 12.0, tw - 18.0),
+            widgets::bold(12.0),
             widgets::mix_color(t.text_primary, t.text_on_accent, p),
         );
         painter.text(
-            Pos2::new(r.min.x + 12.0, r.min.y + 42.0),
+            Pos2::new(r.min.x + 10.0, r.min.y + 42.0),
             Align2::LEFT_CENTER,
-            widgets::fit_text(&ctx, sub, 10.0, tw - 20.0),
-            widgets::font(10.0),
-            widgets::mix_color(t.text_muted, t.text_on_accent, p),
+            widgets::fit_text(&ctx, sub, 9.5, tw - 16.0),
+            widgets::font(9.5),
+            widgets::mix_color(t.text_secondary, t.text_on_accent, p),
         );
     }
     y += 62.0 + 10.0;
@@ -3186,7 +3173,7 @@ fn draw_modal(app: &mut GuiApp, ctx: &egui::Context, screen: Rect, t: &Tokens) -
                 Pos2::new(card.min.x + 22.0, card.min.y + 28.0),
                 Align2::LEFT_CENTER,
                 widgets::fit_text(ctx, &modal.title, 15.0, inner_w),
-                widgets::font(15.0),
+                widgets::bold(15.0),
                 t.text_primary,
             );
             let mut y = card.min.y + 50.0;

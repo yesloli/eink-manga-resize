@@ -89,6 +89,12 @@ pub fn font(size: f32) -> FontId {
     FontId::new(size, FontFamily::Proportional)
 }
 
+/// Semibold family (Segoe UI Bold + Microsoft YaHei Bold when present on Windows;
+/// falls back to the default proportional family if unavailable).
+pub fn bold(size: f32) -> FontId {
+    FontId::new(size, FontFamily::Name(std::sync::Arc::from("bold")))
+}
+
 pub fn mono(size: f32) -> FontId {
     FontId::new(size, FontFamily::Monospace)
 }
@@ -245,40 +251,45 @@ pub fn pill_button(
     let radius = Tokens::pill();
     let (bg, fg, stroke) = match spec.kind {
         PillKind::Primary => {
+            // Apple filled button: solid accent, subtle drop shadow, hover lighten.
             let bg = if !spec.enabled {
                 with_alpha(t.accent, 0.42)
             } else {
                 mix_color(t.accent, t.accent_hover, hov)
             };
+            if spec.enabled {
+                painter.add(
+                    egui::Shadow {
+                        offset: [0, 2],
+                        blur: 8,
+                        spread: 0,
+                        color: with_alpha(
+                            Color32::BLACK,
+                            if t.mode == crate::theme::ThemeMode::Dark {
+                                0.35
+                            } else {
+                                0.16
+                            },
+                        ),
+                    }
+                    .as_shape(rect, radius),
+                );
+            }
             (bg, t.text_on_accent, Stroke::NONE)
         }
         PillKind::Ghost => {
-            // Clear secondary-button affordance: tinted grey fill + visible border
-            // at rest, accent-tinted fill + accent border on hover.
-            let idle_bg = with_alpha(t.text_primary, 0.085);
-            let idle_stroke = with_alpha(t.text_primary, 0.24);
+            // Apple grey secondary button: visible neutral fill at rest, accent tint on hover.
             let bg = if !spec.enabled {
-                with_alpha(t.text_primary, 0.02)
+                with_alpha(t.text_primary, 0.03)
             } else {
-                mix_color(idle_bg, t.accent_soft, hov)
+                mix_color(t.neutral_soft, with_alpha(t.accent, 0.16), hov)
             };
             let fg = if spec.enabled {
                 t.text_primary
             } else {
                 t.text_muted
             };
-            let stroke = Stroke::new(
-                1.0,
-                mix_color(
-                    if spec.enabled {
-                        idle_stroke
-                    } else {
-                        t.input_stroke
-                    },
-                    t.accent,
-                    hov,
-                ),
-            );
+            let stroke = Stroke::new(1.0, with_alpha(t.accent, 0.55 * hov));
             (bg, fg, stroke)
         }
         PillKind::Quiet => {
@@ -317,7 +328,7 @@ pub fn pill_button(
         rect.center(),
         Align2::CENTER_CENTER,
         spec.label,
-        font(13.0),
+        bold(13.0),
         fg,
     );
     resp.clicked() && spec.enabled
@@ -330,22 +341,25 @@ fn with_alpha(c: Color32, alpha: f32) -> Color32 {
 /// Linear interpolation of two colours (straight-alpha channels).
 pub fn mix_color(a: Color32, b: Color32, t: f32) -> Color32 {
     let t = t.clamp(0.0, 1.0);
+    let ca = a.to_srgba_unmultiplied();
+    let cb = b.to_srgba_unmultiplied();
     let m = |x: u8, y: u8| (x as f32 + (y as f32 - x as f32) * t).round() as u8;
     Color32::from_rgba_unmultiplied(
-        m(a.r(), b.r()),
-        m(a.g(), b.g()),
-        m(a.b(), b.b()),
-        m(a.a(), b.a()),
+        m(ca[0], cb[0]),
+        m(ca[1], cb[1]),
+        m(ca[2], cb[2]),
+        m(ca[3], cb[3]),
     )
 }
 
 /// Multiply the alpha of a colour (used for fade/slide animations).
 pub fn fade_color(c: Color32, factor: f32) -> Color32 {
+    let ca = c.to_srgba_unmultiplied();
     Color32::from_rgba_unmultiplied(
-        c.r(),
-        c.g(),
-        c.b(),
-        ((c.a() as f32) * factor.clamp(0.0, 1.0)).round() as u8,
+        ca[0],
+        ca[1],
+        ca[2],
+        ((ca[3] as f32) * factor.clamp(0.0, 1.0)).round() as u8,
     )
 }
 
@@ -373,10 +387,13 @@ pub fn segmented(
 ) -> Option<usize> {
     let pill = Tokens::pill();
     let (track_fill, track_stroke) = match tone {
-        SegTone::Glass => (t.glass_strong, Stroke::new(1.0, t.glass_stroke)),
+        SegTone::Glass => (
+            t.neutral_soft,
+            Stroke::new(1.0, with_alpha(t.text_primary, 0.06)),
+        ),
         SegTone::Subtle => (
-            with_alpha(t.text_primary, 0.06),
-            Stroke::new(1.0, t.input_stroke),
+            t.neutral_soft,
+            Stroke::new(1.0, with_alpha(t.text_primary, 0.06)),
         ),
     };
     painter.rect_filled(rect, pill, track_fill);
@@ -444,9 +461,10 @@ pub fn segmented(
         } else if i == active {
             t.text_on_accent
         } else {
-            t.text_secondary
+            t.text_primary
         };
-        painter.text(r.center(), Align2::CENTER_CENTER, *label, font(12.5), fg);
+        let fid = if i == active { bold(12.5) } else { font(12.5) };
+        painter.text(r.center(), Align2::CENTER_CENTER, *label, fid, fg);
         if resp.clicked() && enabled {
             clicked = Some(i);
         }
@@ -485,7 +503,7 @@ pub fn switch(
     let bg = if !enabled {
         with_alpha(t.switch_off, 0.5)
     } else {
-        mix_color(t.switch_off, t.success, p)
+        mix_color(t.switch_off, t.switch_on, p)
     };
     painter.rect_filled(track_rect, radius, bg);
     let r = track_rect.height() * 0.5 - 3.0;
@@ -582,8 +600,8 @@ pub fn slider(
     let frac = ((value - min) as f32 / span).clamp(0.0, 1.0);
     let track_y = rect.center().y;
     let track = Rect::from_min_max(
-        Pos2::new(rect.min.x + 6.0, track_y - 2.0),
-        Pos2::new(rect.max.x - 6.0, track_y + 2.0),
+        Pos2::new(rect.min.x + 7.0, track_y - 2.0),
+        Pos2::new(rect.max.x - 7.0, track_y + 2.0),
     );
     painter.rect_filled(track, Tokens::pill(), t.track);
     let fill_w = track.width() * frac;
@@ -591,10 +609,28 @@ pub fn slider(
         let fill = Rect::from_min_size(track.min, Vec2::new(fill_w.max(4.0), track.height()));
         painter.rect_filled(fill, Tokens::pill(), t.accent);
     }
+    // Apple-style knob: white disc with soft shadow, grows slightly on hover/drag.
+    let active = enabled && (resp.hovered() || resp.dragged());
+    let grow = ui
+        .ctx()
+        .animate_bool_with_time(egui::Id::unique(("slider.grow", id)), active, 0.12);
     let knob_x = track.min.x + fill_w;
     let knob = Pos2::new(knob_x, track_y);
-    painter.circle_filled(knob, 8.0, Color32::WHITE);
-    painter.circle_stroke(knob, 8.0, Stroke::new(1.5, t.accent));
+    let kr = 8.0 + 1.2 * grow;
+    painter.add(
+        egui::Shadow {
+            offset: [0, 1],
+            blur: 5,
+            spread: 0,
+            color: with_alpha(Color32::BLACK, 0.28),
+        }
+        .as_shape(
+            Rect::from_center_size(knob, Vec2::splat(kr * 2.0)),
+            Tokens::pill(),
+        ),
+    );
+    painter.circle_filled(knob, kr, Color32::WHITE);
+    painter.circle_stroke(knob, kr, Stroke::new(1.0, with_alpha(t.text_primary, 0.12)));
     if enabled && (resp.clicked() || resp.dragged()) {
         if let Some(pos) = ui.ctx().pointer_interact_pos() {
             let ratio = ((pos.x - track.min.x) / track.width().max(1.0)).clamp(0.0, 1.0);
